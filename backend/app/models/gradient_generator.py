@@ -2,12 +2,12 @@
 Gradient generator models
 """
 
-from enum import Enum
+from enum import StrEnum
 
 from pydantic import BaseModel, Field
 
 
-class GradientType(str, Enum):
+class GradientType(StrEnum):
     """Enum for gradient types"""
 
     LINEAR = "linear"

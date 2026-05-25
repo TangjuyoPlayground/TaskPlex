@@ -2,12 +2,12 @@
 Case converter models
 """
 
-from enum import Enum
+from enum import StrEnum
 
 from pydantic import BaseModel, Field
 
 
-class CaseType(str, Enum):
+class CaseType(StrEnum):
     """Available case conversion types"""
 
     LOWERCASE = "lowercase"

@@ -2,12 +2,12 @@
 Palette generator models
 """
 
-from enum import Enum
+from enum import StrEnum
 
 from pydantic import BaseModel, Field
 
 
-class PaletteScheme(str, Enum):
+class PaletteScheme(StrEnum):
     """Enum for palette generation schemes"""
 
     MONOCHROMATIC = "monochromatic"
