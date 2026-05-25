@@ -31,7 +31,7 @@ pyzbar>=0.1.9
 python-barcode>=0.15.1
 
 # Code formatting and minification
-jsbeautifier>=1.15.1
+jsbeautifier>=1.15.4
 rcssmin>=1.1.2
 rjsmin>=1.2.5
 
