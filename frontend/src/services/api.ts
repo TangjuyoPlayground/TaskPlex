@@ -156,345 +156,264 @@ interface TaskResponse {
   task_id: string;
 }
 
+type FormValue = string | number | boolean | File | File[] | null | undefined;
+
+interface PostFormOptions {
+  signal?: AbortSignal;
+}
+
+/**
+ * Re-throw an axios error with the server-provided detail/message as the Error
+ * message. For endpoints whose UI surfaces the backend's explanation verbatim.
+ */
+function rethrowDetail(error: unknown): unknown {
+  if (axios.isAxiosError(error)) {
+    const axiosError = error as AxiosError<{ detail?: string; message?: string }>;
+    const detail = axiosError.response?.data?.detail ?? axiosError.response?.data?.message;
+    if (detail) return new Error(detail);
+  }
+  return error;
+}
+
+/**
+ * POST a multipart/form-data request. Null/undefined fields are skipped, booleans
+ * become 'true'/'false', numbers are stringified, arrays append the key multiple
+ * times (the FastAPI list convention).
+ */
+async function postForm<T>(
+  path: string,
+  fields: Record<string, FormValue>,
+  options: PostFormOptions = {}
+): Promise<T> {
+  const formData = new FormData();
+  for (const [key, value] of Object.entries(fields)) {
+    if (value === null || value === undefined) continue;
+    if (Array.isArray(value)) {
+      value.forEach((item) => formData.append(key, item));
+    } else if (typeof value === 'boolean') {
+      formData.append(key, value ? 'true' : 'false');
+    } else if (typeof value === 'number') {
+      formData.append(key, value.toString());
+    } else {
+      formData.append(key, value);
+    }
+  }
+  const response = await api.post<T>(path, formData, options);
+  return response.data;
+}
+
 export const ApiService = {
   // Video - Synchronous (existing, for backwards compatibility)
-  compressVideo: async (file: File, quality: string) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('quality', quality);
-    const response = await api.post<VideoProcessingResponse>('/video/compress', formData);
-    return response.data;
-  },
+  compressVideo: (file: File, quality: string) =>
+    postForm<VideoProcessingResponse>('/video/compress', { file, quality }),
 
   // Video - Asynchronous with SSE progress tracking
-  compressVideoAsync: async (file: File, quality: string, signal?: AbortSignal) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('quality', quality);
-    const response = await api.post<TaskResponse>('/video/compress/async', formData, { signal });
-    return response.data;
-  },
+  compressVideoAsync: (file: File, quality: string, signal?: AbortSignal) =>
+    postForm<TaskResponse>('/video/compress/async', { file, quality }, { signal }),
 
-  convertVideoAsync: async (file: File, outputFormat: string, quality: string, signal?: AbortSignal) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('output_format', outputFormat);
-    formData.append('quality', quality);
-    const response = await api.post<TaskResponse>('/video/convert/async', formData, { signal });
-    return response.data;
-  },
+  convertVideoAsync: (file: File, outputFormat: string, quality: string, signal?: AbortSignal) =>
+    postForm<TaskResponse>(
+      '/video/convert/async',
+      { file, output_format: outputFormat, quality },
+      { signal }
+    ),
 
-  convertVideo: async (file: File, outputFormat: string, quality: string) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('output_format', outputFormat);
-    formData.append('quality', quality);
-    const response = await api.post<VideoProcessingResponse>('/video/convert', formData);
-    return response.data;
-  },
+  convertVideo: (file: File, outputFormat: string, quality: string) =>
+    postForm<VideoProcessingResponse>('/video/convert', {
+      file,
+      output_format: outputFormat,
+      quality,
+    }),
 
-  rotateVideo: async (file: File, angle: number) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('angle', angle.toString());
-    const response = await api.post<VideoProcessingResponse>('/video/rotate', formData);
-    return response.data;
-  },
+  rotateVideo: (file: File, angle: number) =>
+    postForm<VideoProcessingResponse>('/video/rotate', { file, angle }),
 
-  videoToGif: async (file: File, options: VideoToGifOptions = {}) => {
-    const formData = new FormData();
-    formData.append('file', file);
+  videoToGif: (file: File, options: VideoToGifOptions = {}) =>
+    postForm<VideoProcessingResponse>('/video/to-gif', {
+      file,
+      start_time: options.start_time,
+      duration: options.duration,
+      width: options.width,
+      fps: options.fps,
+      loop: options.loop,
+    }),
 
-    if (options.start_time !== undefined) {
-      formData.append('start_time', options.start_time.toString());
-    }
-    if (options.duration !== undefined) {
-      formData.append('duration', options.duration.toString());
-    }
-    if (options.width !== undefined) {
-      formData.append('width', options.width.toString());
-    }
-    if (options.fps !== undefined) {
-      formData.append('fps', options.fps.toString());
-    }
-    if (options.loop !== undefined) {
-      formData.append('loop', options.loop ? 'true' : 'false');
-    }
+  extractAudio: (file: File, options: VideoExtractAudioOptions = {}) =>
+    postForm<VideoProcessingResponse>('/video/extract-audio', {
+      file,
+      output_format: options.output_format,
+      bitrate: options.bitrate,
+    }),
 
-    const response = await api.post<VideoProcessingResponse>('/video/to-gif', formData);
-    return response.data;
-  },
+  mergeVideos: (
+    files: File[],
+    outputFormat: string = 'mp4',
+    quality: string = 'medium',
+    mergeMode: 'fast' | 'quality' = 'quality'
+  ) =>
+    postForm<VideoProcessingResponse>('/video/merge', {
+      files,
+      output_format: outputFormat,
+      quality,
+      merge_mode: mergeMode,
+    }),
 
-  extractAudio: async (file: File, options: VideoExtractAudioOptions = {}) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    if (options.output_format) formData.append('output_format', options.output_format);
-    if (options.bitrate) formData.append('bitrate', options.bitrate);
-    const response = await api.post<VideoProcessingResponse>('/video/extract-audio', formData);
-    return response.data;
-  },
-
-  mergeVideos: async (files: File[], outputFormat: string = 'mp4', quality: string = 'medium', mergeMode: 'fast' | 'quality' = 'quality') => {
-    const formData = new FormData();
-    files.forEach(file => formData.append('files', file));
-    formData.append('output_format', outputFormat);
-    formData.append('quality', quality);
-    formData.append('merge_mode', mergeMode);
-    const response = await api.post<VideoProcessingResponse>('/video/merge', formData);
-    return response.data;
-  },
-
-  mergeVideosAsync: async (files: File[], outputFormat: string = 'mp4', quality: string = 'medium', mergeMode: 'fast' | 'quality' = 'quality', signal?: AbortSignal) => {
-    const formData = new FormData();
-    files.forEach(file => formData.append('files', file));
-    formData.append('output_format', outputFormat);
-    formData.append('quality', quality);
-    formData.append('merge_mode', mergeMode);
-    const response = await api.post<TaskResponse>('/video/merge/async', formData, { signal });
-    return response.data;
-  },
+  mergeVideosAsync: (
+    files: File[],
+    outputFormat: string = 'mp4',
+    quality: string = 'medium',
+    mergeMode: 'fast' | 'quality' = 'quality',
+    signal?: AbortSignal
+  ) =>
+    postForm<TaskResponse>(
+      '/video/merge/async',
+      { files, output_format: outputFormat, quality, merge_mode: mergeMode },
+      { signal }
+    ),
 
   // PDF
-  compressPDF: async (file: File) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    const response = await api.post<PDFProcessingResponse>('/pdf/compress', formData);
-    return response.data;
-  },
+  compressPDF: (file: File) =>
+    postForm<PDFProcessingResponse>('/pdf/compress', { file }),
 
-  pdfToWord: async (file: File) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    const response = await api.post<PDFProcessingResponse>('/pdf/to-word', formData);
-    return response.data;
-  },
+  pdfToWord: (file: File) =>
+    postForm<PDFProcessingResponse>('/pdf/to-word', { file }),
 
-  wordToPdf: async (file: File) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    const response = await api.post<PDFProcessingResponse>('/pdf/word-to-pdf', formData);
-    return response.data;
-  },
+  wordToPdf: (file: File) =>
+    postForm<PDFProcessingResponse>('/pdf/word-to-pdf', { file }),
 
-  mergePDFs: async (files: File[]) => {
-    const formData = new FormData();
-    files.forEach(file => formData.append('files', file));
-    const response = await api.post<PDFProcessingResponse>('/pdf/merge', formData);
-    return response.data;
-  },
+  mergePDFs: (files: File[]) =>
+    postForm<PDFProcessingResponse>('/pdf/merge', { files }),
 
-  splitPDF: async (file: File, pages?: string, pageRanges?: string) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    if (pages) formData.append('pages', pages);
-    if (pageRanges) formData.append('page_ranges', pageRanges);
-    const response = await api.post<PDFProcessingResponse>('/pdf/split', formData);
-    return response.data;
-  },
+  splitPDF: (file: File, pages?: string, pageRanges?: string) =>
+    postForm<PDFProcessingResponse>('/pdf/split', {
+      file,
+      pages,
+      page_ranges: pageRanges,
+    }),
 
-  reorganizePDF: async (file: File, pageOrder: string) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('page_order', pageOrder);
-    const response = await api.post<PDFProcessingResponse>('/pdf/reorganize', formData);
-    return response.data;
-  },
+  reorganizePDF: (file: File, pageOrder: string) =>
+    postForm<PDFProcessingResponse>('/pdf/reorganize', { file, page_order: pageOrder }),
 
-  extractTextOCR: async (file: File, language: string = 'eng') => {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('language', language);
-    const response = await api.post<PDFProcessingResponse>('/pdf/ocr', formData);
-    return response.data;
-  },
+  extractTextOCR: (file: File, language: string = 'eng') =>
+    postForm<PDFProcessingResponse>('/pdf/ocr', { file, language }),
 
-  extractTextOCRAsync: async (file: File, language: string = 'eng', signal?: AbortSignal) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('language', language);
-    const response = await api.post<TaskResponse>('/pdf/ocr/async', formData, { signal });
-    return response.data;
-  },
+  extractTextOCRAsync: (file: File, language: string = 'eng', signal?: AbortSignal) =>
+    postForm<TaskResponse>('/pdf/ocr/async', { file, language }, { signal }),
 
-  passwordPDF: async (file: File, action: 'add' | 'remove', password: string) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('action', action);
-    formData.append('password', password);
-    const response = await api.post<PDFProcessingResponse>('/pdf/password', formData);
-    return response.data;
-  },
+  passwordPDF: (file: File, action: 'add' | 'remove', password: string) =>
+    postForm<PDFProcessingResponse>('/pdf/password', { file, action, password }),
 
-  pdfToImages: async (file: File, imageFormat: string = 'png', dpi: number = 150) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('image_format', imageFormat);
-    formData.append('dpi', dpi.toString());
-    const response = await api.post<PDFProcessingResponse>('/pdf/to-images', formData);
-    return response.data;
-  },
+  pdfToImages: (file: File, imageFormat: string = 'png', dpi: number = 150) =>
+    postForm<PDFProcessingResponse>('/pdf/to-images', {
+      file,
+      image_format: imageFormat,
+      dpi,
+    }),
 
-  imagesToPDF: async (files: File[], pageSize?: string) => {
-    const formData = new FormData();
-    files.forEach(file => formData.append('files', file));
-    if (pageSize) formData.append('page_size', pageSize);
-    const response = await api.post<PDFProcessingResponse>('/pdf/images-to-pdf', formData);
-    return response.data;
-  },
+  imagesToPDF: (files: File[], pageSize?: string) =>
+    postForm<PDFProcessingResponse>('/pdf/images-to-pdf', { files, page_size: pageSize }),
 
   // Image
-  compressImage: async (file: File, quality: string) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('quality', quality);
-    const response = await api.post<ImageProcessingResponse>('/image/compress', formData);
-    return response.data;
-  },
+  compressImage: (file: File, quality: string) =>
+    postForm<ImageProcessingResponse>('/image/compress', { file, quality }),
 
-  convertImage: async (file: File, outputFormat: string, quality: string) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('output_format', outputFormat);
-    formData.append('quality', quality);
-    const response = await api.post<ImageProcessingResponse>('/image/convert', formData);
-    return response.data;
-  },
+  convertImage: (file: File, outputFormat: string, quality: string) =>
+    postForm<ImageProcessingResponse>('/image/convert', {
+      file,
+      output_format: outputFormat,
+      quality,
+    }),
 
-  rotateImage: async (file: File, angle: number) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('angle', angle.toString());
-    const response = await api.post<ImageProcessingResponse>('/image/rotate', formData);
-    return response.data;
-  },
+  rotateImage: (file: File, angle: number) =>
+    postForm<ImageProcessingResponse>('/image/rotate', { file, angle }),
 
-  flipImage: async (file: File, direction: string) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('direction', direction);
-    const response = await api.post<ImageProcessingResponse>('/image/flip', formData);
-    return response.data;
-  },
+  flipImage: (file: File, direction: string) =>
+    postForm<ImageProcessingResponse>('/image/flip', { file, direction }),
 
-  extractColors: async (file: File, maxColors: number = 6) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('max_colors', maxColors.toString());
-    const response = await api.post<ColorExtractionResponse>('/image/extract-colors', formData);
-    return response.data;
-  },
+  extractColors: (file: File, maxColors: number = 6) =>
+    postForm<ColorExtractionResponse>('/image/extract-colors', {
+      file,
+      max_colors: maxColors,
+    }),
 
-  adjustImage: async (
+  adjustImage: (
     file: File,
     brightness: number = 1.0,
     contrast: number = 1.0,
     saturation: number = 1.0
-  ) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('brightness', brightness.toString());
-    formData.append('contrast', contrast.toString());
-    formData.append('saturation', saturation.toString());
-    const response = await api.post<ImageProcessingResponse>('/image/adjust', formData);
-    return response.data;
-  },
+  ) =>
+    postForm<ImageProcessingResponse>('/image/adjust', {
+      file,
+      brightness,
+      contrast,
+      saturation,
+    }),
 
-  resizeImage: async (
+  resizeImage: (
     file: File,
     width?: number,
     height?: number,
     maintainAspectRatio: boolean = true,
     resample: string = 'lanczos'
-  ) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    if (width !== undefined && width !== null) {
-      formData.append('width', width.toString());
-    }
-    if (height !== undefined && height !== null) {
-      formData.append('height', height.toString());
-    }
-    formData.append('maintain_aspect_ratio', maintainAspectRatio.toString());
-    formData.append('resample', resample);
-    const response = await api.post<ImageProcessingResponse>('/image/resize', formData);
-    return response.data;
-  },
+  ) =>
+    postForm<ImageProcessingResponse>('/image/resize', {
+      file,
+      width,
+      height,
+      maintain_aspect_ratio: maintainAspectRatio,
+      resample,
+    }),
 
-  filterImage: async (file: File, filter: string) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('filter_name', filter);
-    const response = await api.post<ImageProcessingResponse>('/image/filters', formData);
-    return response.data;
-  },
+  filterImage: (file: File, filter: string) =>
+    postForm<ImageProcessingResponse>('/image/filters', { file, filter_name: filter }),
 
-  createCollage: async (files: File[], rows: number, cols: number, imageOrder: number[]) => {
-    const formData = new FormData();
-    // Append all files with the same key 'files' for FastAPI to accept as list
-    files.forEach((file) => {
-      formData.append('files', file);
-    });
-    formData.append('rows', rows.toString());
-    formData.append('cols', cols.toString());
-    formData.append('image_order', imageOrder.join(','));
-    const response = await api.post<ImageProcessingResponse>('/image/collage', formData);
-    return response.data;
-  },
+  createCollage: (files: File[], rows: number, cols: number, imageOrder: number[]) =>
+    postForm<ImageProcessingResponse>('/image/collage', {
+      files,
+      rows,
+      cols,
+      image_order: imageOrder.join(','),
+    }),
 
-  createIcon: async (file: File, size: number = 256) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('size', size.toString());
-    const response = await api.post<ImageProcessingResponse>('/image/to-icon', formData);
-    return response.data;
-  },
+  createIcon: (file: File, size: number = 256) =>
+    postForm<ImageProcessingResponse>('/image/to-icon', { file, size }),
 
   // Audio
-  convertAudio: async (file: File, outputFormat: string, quality: string = 'medium', bitrate: string = '192k') => {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('output_format', outputFormat);
-    formData.append('quality', quality);
-    formData.append('bitrate', bitrate);
-    const response = await api.post<AudioProcessingResponse>('/audio/convert', formData);
-    return response.data;
-  },
+  convertAudio: (
+    file: File,
+    outputFormat: string,
+    quality: string = 'medium',
+    bitrate: string = '192k'
+  ) =>
+    postForm<AudioProcessingResponse>('/audio/convert', {
+      file,
+      output_format: outputFormat,
+      quality,
+      bitrate,
+    }),
 
-  compressAudio: async (file: File, quality: string = 'medium', targetBitrate: string = '128k') => {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('quality', quality);
-    formData.append('target_bitrate', targetBitrate);
-    const response = await api.post<AudioProcessingResponse>('/audio/compress', formData);
-    return response.data;
-  },
+  compressAudio: (file: File, quality: string = 'medium', targetBitrate: string = '128k') =>
+    postForm<AudioProcessingResponse>('/audio/compress', {
+      file,
+      quality,
+      target_bitrate: targetBitrate,
+    }),
 
-  mergeAudio: async (files: File[], outputFormat: string = 'mp3', quality: string = 'medium', bitrate: string = '192k') => {
-    const formData = new FormData();
-    files.forEach((file) => {
-      formData.append('files', file);
-    });
-    formData.append('output_format', outputFormat);
-    formData.append('quality', quality);
-    formData.append('bitrate', bitrate);
-    const response = await api.post<AudioProcessingResponse>('/audio/merge', formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
-    });
-    return response.data;
-  },
+  mergeAudio: (
+    files: File[],
+    outputFormat: string = 'mp3',
+    quality: string = 'medium',
+    bitrate: string = '192k'
+  ) =>
+    postForm<AudioProcessingResponse>('/audio/merge', {
+      files,
+      output_format: outputFormat,
+      quality,
+      bitrate,
+    }),
 
-  getAudioMetadata: async (file: File) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    const response = await api.post<AudioMetadataResponse>('/audio/metadata', formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
-    });
-    return response.data;
-  },
+  getAudioMetadata: (file: File) =>
+    postForm<AudioMetadataResponse>('/audio/metadata', { file }),
 
   // Regex
   testRegex: async (pattern: string, text: string, flags: string) => {
@@ -528,16 +447,7 @@ export const ApiService = {
   },
 
   // QR Code Reader
-  readQRCode: async (file: File) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    const response = await api.post<QRCodeReadResponse>('/qrcode/read', formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
-    });
-    return response.data;
-  },
+  readQRCode: (file: File) => postForm<QRCodeReadResponse>('/qrcode/read', { file }),
 
   // Number Converter
   convertNumber: async (
@@ -855,61 +765,26 @@ export const ApiService = {
   },
 
   // File Hash
-  hashFile: async (
+  hashFile: (
     file: File,
     algorithm: 'md5' | 'sha1' | 'sha256' | 'sha512' = 'sha256',
     uppercase: boolean = false
-  ) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('algorithm', algorithm);
-    formData.append('uppercase', uppercase.toString());
-    const response = await api.post<FileHashResponse>('/security/file-hash', formData);
-    return response.data;
-  },
+  ) => postForm<FileHashResponse>('/security/file-hash', { file, algorithm, uppercase }),
 
   // File Encryption
   encryptFile: async (file: File, password: string) => {
     try {
-      const formData = new FormData();
-      formData.append('file', file);
-      formData.append('password', password);
-      const response = await api.post<EncryptionResponse>('/security/encrypt', formData);
-      return response.data;
+      return await postForm<EncryptionResponse>('/security/encrypt', { file, password });
     } catch (error) {
-      // Extract error message from HTTP response
-      if (axios.isAxiosError(error)) {
-        const axiosError = error as AxiosError<{ detail?: string; message?: string }>;
-        if (axiosError.response?.data?.detail) {
-          throw new Error(axiosError.response.data.detail);
-        }
-        if (axiosError.response?.data?.message) {
-          throw new Error(axiosError.response.data.message);
-        }
-      }
-      throw error;
+      throw rethrowDetail(error);
     }
   },
 
   decryptFile: async (file: File, password: string) => {
     try {
-      const formData = new FormData();
-      formData.append('file', file);
-      formData.append('password', password);
-      const response = await api.post<EncryptionResponse>('/security/decrypt', formData);
-      return response.data;
+      return await postForm<EncryptionResponse>('/security/decrypt', { file, password });
     } catch (error) {
-      // Extract error message from HTTP response
-      if (axios.isAxiosError(error)) {
-        const axiosError = error as AxiosError<{ detail?: string; message?: string }>;
-        if (axiosError.response?.data?.detail) {
-          throw new Error(axiosError.response.data.detail);
-        }
-        if (axiosError.response?.data?.message) {
-          throw new Error(axiosError.response.data.message);
-        }
-      }
-      throw error;
+      throw rethrowDetail(error);
     }
   },
 
@@ -948,27 +823,11 @@ export const ApiService = {
   },
   
   // CSV Converter
-  csvToJSON: async (file: File) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    const response = await api.post<CSVToJSONResponse>('/csv-converter/csv-to-json', formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
-    });
-    return response.data;
-  },
-  
-  jsonToCSV: async (file: File) => {
-    const formData = new FormData();
-    formData.append('file', file);
-    const response = await api.post<JSONToCSVResponse>('/csv-converter/json-to-csv', formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
-    });
-    return response.data;
-  },
+  csvToJSON: (file: File) =>
+    postForm<CSVToJSONResponse>('/csv-converter/csv-to-json', { file }),
+
+  jsonToCSV: (file: File) =>
+    postForm<JSONToCSVResponse>('/csv-converter/json-to-csv', { file }),
   
   // Helper for download URL
   getDownloadUrl: (path: string) => `${BASE_URL}${path}`,

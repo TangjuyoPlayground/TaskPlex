@@ -23,6 +23,6 @@ class CodeFormatterResponse(BaseModel):
 
     success: bool
     message: str
-    formatted_code: str = None
-    original_length: int = None
-    formatted_length: int = None
+    result: str = None
+    original_size: int = None
+    result_size: int = None

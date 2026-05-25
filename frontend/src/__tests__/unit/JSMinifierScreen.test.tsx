@@ -34,9 +34,9 @@ describe('JSMinifierScreen', () => {
     const mockResponse = {
       success: true,
       message: 'JavaScript minified successfully',
-      minified_js: 'function test(){return 1}',
+      result: 'function test(){return 1}',
       original_size: 30,
-      minified_size: 20,
+      result_size: 20,
       compression_ratio: 33.33,
     };
 
@@ -59,9 +59,9 @@ describe('JSMinifierScreen', () => {
     const mockResponse = {
       success: true,
       message: 'JavaScript minified successfully',
-      minified_js: 'function test(){return 1}',
+      result: 'function test(){return 1}',
       original_size: 30,
-      minified_size: 20,
+      result_size: 20,
       compression_ratio: 33.33,
     };
 
@@ -84,9 +84,9 @@ describe('JSMinifierScreen', () => {
     const mockResponse = {
       success: true,
       message: 'JavaScript minified successfully',
-      minified_js: 'function test(){return 1}',
+      result: 'function test(){return 1}',
       original_size: 30,
-      minified_size: 20,
+      result_size: 20,
       compression_ratio: 33.33,
     };
 

@@ -120,3 +120,4 @@ export const JSONToCSVScreen: React.FC = () => {
   );
 };
 
+export default JSONToCSVScreen;

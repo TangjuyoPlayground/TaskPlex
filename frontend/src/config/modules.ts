@@ -12,8 +12,6 @@ export type ModuleCategory =
   | 'files' 
   | 'utility';
 
-export type ModuleStatus = 'implemented' | 'placeholder';
-
 export interface ModuleDefinition {
   id: string;
   path: string;
@@ -21,18 +19,16 @@ export interface ModuleDefinition {
   labelKey: string;
   descriptionKey: string;
   category: ModuleCategory;
-  status: ModuleStatus;
   color: string; // Tailwind text color class
   isNew?: boolean;
 }
 
 /**
  * Complete list of all available modules in TaskPlex
- * Both implemented and placeholder modules
  */
 export const MODULES: ModuleDefinition[] = [
   // ============================================
-  // MEDIA - VIDEO (Implemented + Placeholder)
+  // MEDIA - VIDEO
   // ============================================
   {
     id: 'video-compress',
@@ -41,7 +37,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.video.compress.title',
     descriptionKey: 'modules.video.compress.description',
     category: 'media',
-    status: 'implemented',
     color: 'text-purple-600',
   },
   {
@@ -51,7 +46,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.video.convert.title',
     descriptionKey: 'modules.video.convert.description',
     category: 'media',
-    status: 'implemented',
     color: 'text-purple-600',
   },
   {
@@ -61,7 +55,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.video.extractAudio.title',
     descriptionKey: 'modules.video.extractAudio.description',
     category: 'media',
-    status: 'implemented',
     color: 'text-purple-600',
   },
   {
@@ -71,7 +64,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.video.merge.title',
     descriptionKey: 'modules.video.merge.description',
     category: 'media',
-    status: 'implemented',
     color: 'text-purple-600',
   },
   {
@@ -81,7 +73,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.video.rotate.title',
     descriptionKey: 'modules.video.rotate.description',
     category: 'media',
-    status: 'implemented',
     color: 'text-purple-600',
   },
   {
@@ -91,12 +82,11 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.video.toGif.title',
     descriptionKey: 'modules.video.toGif.description',
     category: 'media',
-    status: 'implemented',
     color: 'text-purple-600',
   },
 
   // ============================================
-  // MEDIA - AUDIO (Placeholder)
+  // MEDIA - AUDIO
   // ============================================
   {
     id: 'audio-convert',
@@ -105,7 +95,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.audio.convert.title',
     descriptionKey: 'modules.audio.convert.description',
     category: 'media',
-    status: 'implemented',
     color: 'text-pink-600',
   },
   {
@@ -115,7 +104,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.audio.compress.title',
     descriptionKey: 'modules.audio.compress.description',
     category: 'media',
-    status: 'implemented',
     color: 'text-pink-600',
   },
   {
@@ -125,7 +113,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.audio.merge.title',
     descriptionKey: 'modules.audio.merge.description',
     category: 'media',
-    status: 'implemented',
     color: 'text-pink-600',
   },
   {
@@ -135,12 +122,11 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.audio.metadata.title',
     descriptionKey: 'modules.audio.metadata.description',
     category: 'media',
-    status: 'implemented',
     color: 'text-pink-600',
   },
 
   // ============================================
-  // MEDIA - IMAGE (Implemented + Placeholder)
+  // MEDIA - IMAGE
   // ============================================
   {
     id: 'image-compress',
@@ -149,7 +135,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.image.compress.title',
     descriptionKey: 'modules.image.compress.description',
     category: 'media',
-    status: 'implemented',
     color: 'text-blue-600',
   },
   {
@@ -159,7 +144,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.image.convert.title',
     descriptionKey: 'modules.image.convert.description',
     category: 'media',
-    status: 'implemented',
     color: 'text-blue-600',
   },
   {
@@ -169,7 +153,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.image.resize.title',
     descriptionKey: 'modules.image.resize.description',
     category: 'media',
-    status: 'implemented',
     color: 'text-blue-600',
   },
   {
@@ -179,7 +162,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.image.rotate.title',
     descriptionKey: 'modules.image.rotate.description',
     category: 'media',
-    status: 'implemented',
     color: 'text-blue-600',
   },
   {
@@ -189,7 +171,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.image.flip.title',
     descriptionKey: 'modules.image.flip.description',
     category: 'media',
-    status: 'implemented',
     color: 'text-blue-600',
   },
   {
@@ -199,7 +180,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.image.filters.title',
     descriptionKey: 'modules.image.filters.description',
     category: 'media',
-    status: 'implemented',
     color: 'text-blue-600',
     isNew: true,
   },
@@ -210,7 +190,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.image.toIcon.title',
     descriptionKey: 'modules.image.toIcon.description',
     category: 'media',
-    status: 'implemented',
     color: 'text-blue-600',
   },
   {
@@ -220,7 +199,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.image.extractColors.title',
     descriptionKey: 'modules.image.extractColors.description',
     category: 'media',
-    status: 'implemented',
     color: 'text-blue-600',
   },
   {
@@ -230,7 +208,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.image.adjust.title',
     descriptionKey: 'modules.image.adjust.description',
     category: 'media',
-    status: 'implemented',
     color: 'text-blue-600',
   },
   {
@@ -240,12 +217,11 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.image.collage.title',
     descriptionKey: 'modules.image.collage.description',
     category: 'media',
-    status: 'implemented',
     color: 'text-blue-600',
   },
 
   // ============================================
-  // DOCUMENT - PDF (Implemented + Placeholder)
+  // DOCUMENT - PDF
   // ============================================
   {
     id: 'pdf-compress',
@@ -254,7 +230,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.pdf.compress.title',
     descriptionKey: 'modules.pdf.compress.description',
     category: 'document',
-    status: 'implemented',
     color: 'text-red-600',
   },
   {
@@ -264,7 +239,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.pdf.merge.title',
     descriptionKey: 'modules.pdf.merge.description',
     category: 'document',
-    status: 'implemented',
     color: 'text-red-600',
   },
   {
@@ -274,7 +248,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.pdf.split.title',
     descriptionKey: 'modules.pdf.split.description',
     category: 'document',
-    status: 'implemented',
     color: 'text-red-600',
   },
   {
@@ -284,7 +257,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.pdf.reorganize.title',
     descriptionKey: 'modules.pdf.reorganize.description',
     category: 'document',
-    status: 'implemented',
     color: 'text-red-600',
   },
   {
@@ -294,7 +266,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.pdf.toImages.title',
     descriptionKey: 'modules.pdf.toImages.description',
     category: 'document',
-    status: 'implemented',
     color: 'text-red-600',
   },
   {
@@ -304,7 +275,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.pdf.imagesToPdf.title',
     descriptionKey: 'modules.pdf.imagesToPdf.description',
     category: 'document',
-    status: 'implemented',
     color: 'text-red-600',
   },
   {
@@ -314,7 +284,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.pdf.password.title',
     descriptionKey: 'modules.pdf.password.description',
     category: 'document',
-    status: 'implemented',
     color: 'text-red-600',
   },
   {
@@ -324,12 +293,11 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.pdf.ocr.title',
     descriptionKey: 'modules.pdf.ocr.description',
     category: 'document',
-    status: 'implemented',
     color: 'text-red-600',
   },
 
   // ============================================
-  // DEVELOPER TOOLS (Implemented + Placeholder)
+  // DEVELOPER TOOLS
   // ============================================
   {
     id: 'regex',
@@ -338,7 +306,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.regex.title',
     descriptionKey: 'modules.dev.regex.description',
     category: 'code',
-    status: 'implemented',
     color: 'text-yellow-600',
   },
   {
@@ -348,7 +315,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.units.title',
     descriptionKey: 'modules.dev.units.description',
     category: 'convert',
-    status: 'implemented',
     color: 'text-green-600',
   },
   {
@@ -358,7 +324,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.jsonFormatter.title',
     descriptionKey: 'modules.dev.jsonFormatter.description',
     category: 'code',
-    status: 'implemented',
     color: 'text-green-600',
   },
   {
@@ -368,7 +333,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.jsonMinifier.title',
     descriptionKey: 'modules.dev.jsonMinifier.description',
     category: 'code',
-    status: 'implemented',
     color: 'text-green-600',
   },
   {
@@ -378,7 +342,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.xmlFormatter.title',
     descriptionKey: 'modules.dev.xmlFormatter.description',
     category: 'code',
-    status: 'implemented',
     color: 'text-green-600',
   },
   {
@@ -388,7 +351,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.hashGenerator.title',
     descriptionKey: 'modules.dev.hashGenerator.description',
     category: 'generators',
-    status: 'implemented',
     color: 'text-green-600',
     isNew: true,
   },
@@ -399,7 +361,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.base64.title',
     descriptionKey: 'modules.dev.base64.description',
     category: 'convert',
-    status: 'implemented',
     color: 'text-green-600',
     isNew: true,
   },
@@ -410,7 +371,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.base64Encode.title',
     descriptionKey: 'modules.dev.base64Encode.description',
     category: 'convert',
-    status: 'implemented',
     color: 'text-green-600',
     isNew: true,
   },
@@ -421,7 +381,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.base64Decode.title',
     descriptionKey: 'modules.dev.base64Decode.description',
     category: 'convert',
-    status: 'implemented',
     color: 'text-green-600',
     isNew: true,
   },
@@ -432,7 +391,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.urlEncoder.title',
     descriptionKey: 'modules.dev.urlEncoder.description',
     category: 'convert',
-    status: 'implemented',
     color: 'text-yellow-600',
   },
   {
@@ -442,7 +400,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.uuid.title',
     descriptionKey: 'modules.dev.uuid.description',
     category: 'generators',
-    status: 'implemented',
     color: 'text-yellow-600',
   },
   {
@@ -452,7 +409,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.passwordGenerator.title',
     descriptionKey: 'modules.dev.passwordGenerator.description',
     category: 'generators',
-    status: 'implemented',
     color: 'text-yellow-600',
   },
   {
@@ -462,7 +418,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.qrGenerator.title',
     descriptionKey: 'modules.dev.qrGenerator.description',
     category: 'generators',
-    status: 'implemented',
     color: 'text-yellow-600',
   },
   {
@@ -472,7 +427,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.qrReader.title',
     descriptionKey: 'modules.dev.qrReader.description',
     category: 'generators',
-    status: 'implemented',
     color: 'text-yellow-600',
   },
   {
@@ -482,7 +436,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.colorConverter.title',
     descriptionKey: 'modules.dev.colorConverter.description',
     category: 'convert',
-    status: 'implemented',
     color: 'text-yellow-600',
     isNew: true,
   },
@@ -493,7 +446,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.loremIpsum.title',
     descriptionKey: 'modules.dev.loremIpsum.description',
     category: 'generators',
-    status: 'implemented',
     color: 'text-purple-600',
   },
   {
@@ -503,7 +455,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.codeFormatter.title',
     descriptionKey: 'modules.dev.codeFormatter.description',
     category: 'code',
-    status: 'implemented',
     color: 'text-green-600',
   },
   {
@@ -513,7 +464,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.cssMinifier.title',
     descriptionKey: 'modules.dev.cssMinifier.description',
     category: 'code',
-    status: 'implemented',
     color: 'text-green-600',
   },
   {
@@ -523,7 +473,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.jsMinifier.title',
     descriptionKey: 'modules.dev.jsMinifier.description',
     category: 'code',
-    status: 'implemented',
     color: 'text-green-600',
   },
   {
@@ -533,7 +482,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.codeMinifier.title',
     descriptionKey: 'modules.dev.codeMinifier.description',
     category: 'code',
-    status: 'implemented',
     color: 'text-green-600',
   },
   {
@@ -543,7 +491,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.htmlFormatter.title',
     descriptionKey: 'modules.dev.htmlFormatter.description',
     category: 'code',
-    status: 'implemented',
     color: 'text-green-600',
   },
   {
@@ -553,7 +500,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.htmlMinifier.title',
     descriptionKey: 'modules.dev.htmlMinifier.description',
     category: 'code',
-    status: 'implemented',
     color: 'text-green-600',
   },
   {
@@ -563,7 +509,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.cssFormatter.title',
     descriptionKey: 'modules.dev.cssFormatter.description',
     category: 'code',
-    status: 'implemented',
     color: 'text-green-600',
   },
   {
@@ -573,7 +518,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.jsFormatter.title',
     descriptionKey: 'modules.dev.jsFormatter.description',
     category: 'code',
-    status: 'implemented',
     color: 'text-green-600',
   },
   {
@@ -583,7 +527,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.xmlMinifier.title',
     descriptionKey: 'modules.dev.xmlMinifier.description',
     category: 'code',
-    status: 'implemented',
     color: 'text-green-600',
   },
   {
@@ -593,7 +536,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.htmlValidator.title',
     descriptionKey: 'modules.dev.htmlValidator.description',
     category: 'code',
-    status: 'implemented',
     color: 'text-green-600',
   },
   {
@@ -603,7 +545,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.jsonValidator.title',
     descriptionKey: 'modules.dev.jsonValidator.description',
     category: 'code',
-    status: 'implemented',
     color: 'text-yellow-600',
   },
   {
@@ -613,7 +554,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.xmlValidator.title',
     descriptionKey: 'modules.dev.xmlValidator.description',
     category: 'code',
-    status: 'implemented',
     color: 'text-orange-600',
   },
   {
@@ -623,7 +563,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.jsValidator.title',
     descriptionKey: 'modules.dev.jsValidator.description',
     category: 'code',
-    status: 'implemented',
     color: 'text-yellow-600',
   },
   {
@@ -633,7 +572,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.pyValidator.title',
     descriptionKey: 'modules.dev.pyValidator.description',
     category: 'code',
-    status: 'implemented',
     color: 'text-blue-600',
   },
   {
@@ -643,7 +581,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.barcodeGenerator.title',
     descriptionKey: 'modules.dev.barcodeGenerator.description',
     category: 'generators',
-    status: 'implemented',
     color: 'text-yellow-600',
   },
   {
@@ -653,7 +590,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.numberConverter.title',
     descriptionKey: 'modules.dev.numberConverter.description',
     category: 'convert',
-    status: 'implemented',
     color: 'text-yellow-600',
   },
   {
@@ -663,12 +599,11 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.dev.fakeDataGenerator.title',
     descriptionKey: 'modules.dev.fakeDataGenerator.description',
     category: 'generators',
-    status: 'implemented',
     color: 'text-yellow-600',
   },
 
   // ============================================
-  // DATA & CONVERSION (Placeholder)
+  // DATA & CONVERSION
   // ============================================
   {
     id: 'csv-to-json',
@@ -677,7 +612,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.data.csvToJson.title',
     descriptionKey: 'modules.data.csvToJson.description',
     category: 'convert',
-    status: 'implemented',
     color: 'text-teal-600',
   },
   {
@@ -687,12 +621,11 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.data.jsonToCsv.title',
     descriptionKey: 'modules.data.jsonToCsv.description',
     category: 'convert',
-    status: 'implemented',
     color: 'text-teal-600',
   },
 
   // ============================================
-  // SECURITY (Placeholder)
+  // SECURITY
   // ============================================
   {
     id: 'file-encryption',
@@ -701,7 +634,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.security.fileEncryption.title',
     descriptionKey: 'modules.security.fileEncryption.description',
     category: 'security',
-    status: 'implemented',
     color: 'text-indigo-600',
   },
   {
@@ -711,7 +643,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.security.fileHash.title',
     descriptionKey: 'modules.security.fileHash.description',
     category: 'security',
-    status: 'implemented',
     color: 'text-indigo-600',
   },
   {
@@ -721,12 +652,11 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.security.passwordChecker.title',
     descriptionKey: 'modules.security.passwordChecker.description',
     category: 'security',
-    status: 'implemented',
     color: 'text-indigo-600',
   },
 
   // ============================================
-  // TEXT TOOLS (Placeholder)
+  // TEXT TOOLS
   // ============================================
   {
     id: 'text-format',
@@ -735,7 +665,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.text.textFormatter.title',
     descriptionKey: 'modules.text.textFormatter.description',
     category: 'text',
-    status: 'implemented',
     color: 'text-orange-700',
     isNew: true,
   },
@@ -746,7 +675,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.text.wordCounter.title',
     descriptionKey: 'modules.text.wordCounter.description',
     category: 'text',
-    status: 'implemented',
     color: 'text-blue-600',
   },
   {
@@ -756,7 +684,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.text.caseConverter.title',
     descriptionKey: 'modules.text.caseConverter.description',
     category: 'text',
-    status: 'implemented',
     color: 'text-orange-600',
   },
   {
@@ -766,7 +693,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.text.slugGenerator.title',
     descriptionKey: 'modules.text.slugGenerator.description',
     category: 'text',
-    status: 'implemented',
     color: 'text-orange-600',
   },
   {
@@ -776,7 +702,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.text.keywordExtractor.title',
     descriptionKey: 'modules.text.keywordExtractor.description',
     category: 'text',
-    status: 'implemented',
     color: 'text-purple-600',
   },
   {
@@ -786,7 +711,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.text.accentRemover.title',
     descriptionKey: 'modules.text.accentRemover.description',
     category: 'text',
-    status: 'implemented',
     color: 'text-blue-600',
   },
   {
@@ -796,7 +720,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.text.emailExtractor.title',
     descriptionKey: 'modules.text.emailExtractor.description',
     category: 'text',
-    status: 'implemented',
     color: 'text-blue-600',
   },
   {
@@ -806,16 +729,15 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.text.urlExtractor.title',
     descriptionKey: 'modules.text.urlExtractor.description',
     category: 'text',
-    status: 'implemented',
     color: 'text-green-600',
   },
 
   // ============================================
-  // FILE TOOLS (Placeholder)
+  // FILE TOOLS
   // ============================================
 
   // ============================================
-  // DESIGN TOOLS (Placeholder)
+  // DESIGN TOOLS
   // ============================================
   {
     id: 'palette-generator',
@@ -824,7 +746,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.design.paletteGenerator.title',
     descriptionKey: 'modules.design.paletteGenerator.description',
     category: 'design',
-    status: 'implemented',
     color: 'text-indigo-600',
   },
   {
@@ -834,7 +755,6 @@ export const MODULES: ModuleDefinition[] = [
     labelKey: 'modules.design.gradientGenerator.title',
     descriptionKey: 'modules.design.gradientGenerator.description',
     category: 'design',
-    status: 'implemented',
     color: 'text-cyan-600',
   },
 ];
@@ -868,20 +788,6 @@ export function getModuleById(id: string): ModuleDefinition | undefined {
  */
 export function getModulesByCategory(category: ModuleCategory): ModuleDefinition[] {
   return MODULES.filter(module => module.category === category);
-}
-
-/**
- * Helper function to get only implemented modules
- */
-export function getImplementedModules(): ModuleDefinition[] {
-  return MODULES.filter(module => module.status === 'implemented');
-}
-
-/**
- * Helper function to get only placeholder modules
- */
-export function getPlaceholderModules(): ModuleDefinition[] {
-  return MODULES.filter(module => module.status === 'placeholder');
 }
 
 /**

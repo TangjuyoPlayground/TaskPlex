@@ -25,6 +25,11 @@
     "themeDark": "Sombre",
     "themeSystem": "Système"
   },
+  "errorBoundary": {
+    "title": "Une erreur s’est produite",
+    "fallback": "Une erreur est survenue",
+    "reload": "Recharger la page"
+  },
   "download": {
     "inProgress": "Téléchargement...",
     "completed": "Téléchargement terminé",
@@ -47,18 +52,6 @@
       "finalizing": "Finalisation..."
     }
   },
-    "dev": {
-      "passwordGenerator": {
-        "title": "Générateur de mot de passe",
-        "description": "Générez des mots de passe robustes avec des options personnalisables."
-      }
-    },
-    "security": {
-      "passwordChecker": {
-        "title": "Vérificateur de mot de passe",
-        "description": "Vérifiez la robustesse d'un mot de passe et obtenez des suggestions pour l'améliorer."
-      }
-    },
   "sidebar": {
     "noFavorites": "Aucun favori pour le moment",
     "addFavoritesHint": "Ajoutez des favoris depuis le tableau de bord"
@@ -92,8 +85,7 @@
     "organizePdfDesc": "Réorganisez, supprimez ou faites pivoter les pages de vos fichiers PDF.",
     "convertImage": "Convertir image",
     "convertImageDesc": "Transformez les images en formats PNG, JPG, WEBP en quelques secondes.",
-    "new": "Nouveau",
-    "comingSoon": "Bientôt disponible"
+    "new": "Nouveau"
   },
   "settings": {
     "title": "Paramètres",
@@ -733,7 +725,7 @@
   },
   "jsonValidator": {
     "title": "Validateur JSON",
-    "description": "Vérifie votre JSON pour repérer les erreurs de syntaxe et les problèmes structurels.",
+    "description": "Valider la syntaxe et la structure JSON.",
     "inputLabel": "JSON à valider",
     "inputPlaceholder": "Collez ou saisissez votre JSON ici...",
     "inputHint": "Nous vérifions la syntaxe JSON valide.",
@@ -742,14 +734,14 @@
     "results": "Résultats",
     "resultsHint": "Les problèmes détectés seront listés avec leur ligne et colonne si disponibles.",
     "valid": "JSON valide",
-    "invalid": "Problèmes détectés",
-    "placeholder": "Les résultats de validation s'afficheront ici.",
-    "noErrors": "Aucun problème structurel détecté.",
+    "invalid": "JSON invalide",
+    "noErrors": "Aucune erreur trouvée. Votre JSON est valide !",
+    "placeholder": "Les résultats de validation s'afficheront ici...",
     "location": "Ligne {{line}}, colonne {{column}}"
   },
   "xmlValidator": {
     "title": "Validateur XML",
-    "description": "Vérifie votre XML pour repérer les erreurs de syntaxe et les problèmes structurels.",
+    "description": "Valider la syntaxe et la structure XML.",
     "inputLabel": "XML à valider",
     "inputPlaceholder": "Collez ou saisissez votre XML ici...",
     "inputHint": "Nous vérifions la syntaxe XML valide.",
@@ -758,14 +750,14 @@
     "results": "Résultats",
     "resultsHint": "Les problèmes détectés seront listés avec leur ligne et colonne si disponibles.",
     "valid": "XML valide",
-    "invalid": "Problèmes détectés",
-    "placeholder": "Les résultats de validation s'afficheront ici.",
-    "noErrors": "Aucun problème structurel détecté.",
+    "invalid": "XML invalide",
+    "noErrors": "Aucune erreur trouvée. Votre XML est valide !",
+    "placeholder": "Les résultats de validation s'afficheront ici...",
     "location": "Ligne {{line}}, colonne {{column}}"
   },
   "jsValidator": {
     "title": "Validateur JavaScript",
-    "description": "Vérifie votre code JavaScript pour repérer les erreurs de syntaxe.",
+    "description": "Valider la syntaxe JavaScript.",
     "inputLabel": "JavaScript à valider",
     "inputPlaceholder": "Collez ou saisissez votre code JavaScript ici...",
     "inputHint": "Nous vérifions la syntaxe JavaScript valide.",
@@ -774,14 +766,14 @@
     "results": "Résultats",
     "resultsHint": "Les problèmes détectés seront listés avec leur ligne et colonne si disponibles.",
     "valid": "JavaScript valide",
-    "invalid": "Problèmes détectés",
-    "placeholder": "Les résultats de validation s'afficheront ici.",
-    "noErrors": "Aucun problème structurel détecté.",
+    "invalid": "JavaScript invalide",
+    "noErrors": "Aucune erreur trouvée. Votre JavaScript est valide !",
+    "placeholder": "Les résultats de validation s'afficheront ici...",
     "location": "Ligne {{line}}, colonne {{column}}"
   },
   "pyValidator": {
     "title": "Validateur Python",
-    "description": "Vérifie votre code Python pour repérer les erreurs de syntaxe.",
+    "description": "Valider la syntaxe Python.",
     "inputLabel": "Python à valider",
     "inputPlaceholder": "Collez ou saisissez votre code Python ici...",
     "inputHint": "Nous vérifions la syntaxe Python valide.",
@@ -790,9 +782,9 @@
     "results": "Résultats",
     "resultsHint": "Les problèmes détectés seront listés avec leur ligne et colonne si disponibles.",
     "valid": "Python valide",
-    "invalid": "Problèmes détectés",
-    "placeholder": "Les résultats de validation s'afficheront ici.",
-    "noErrors": "Aucun problème structurel détecté.",
+    "invalid": "Python invalide",
+    "noErrors": "Aucune erreur trouvée. Votre code Python est valide !",
+    "placeholder": "Les résultats de validation s'afficheront ici...",
     "location": "Ligne {{line}}, colonne {{column}}"
   },
   "loremIpsum": {
@@ -981,70 +973,6 @@
     "successMessage": "Vos fichiers audio ont été combinés en un seul fichier.",
     "downloadResult": "Télécharger le fichier fusionné"
   },
-  "jsonValidator": {
-    "title": "Validateur JSON",
-    "description": "Valider la syntaxe et la structure JSON.",
-    "inputLabel": "JSON à valider",
-    "inputPlaceholder": "Collez ou saisissez votre JSON ici...",
-    "inputHint": "Nous vérifions la syntaxe JSON valide.",
-    "validateButton": "Valider le JSON",
-    "validating": "Validation...",
-    "results": "Résultats",
-    "resultsHint": "Les problèmes détectés seront listés avec leur ligne et colonne si disponibles.",
-    "valid": "JSON valide",
-    "invalid": "JSON invalide",
-    "noErrors": "Aucune erreur trouvée. Votre JSON est valide !",
-    "placeholder": "Les résultats de validation s'afficheront ici...",
-    "location": "Ligne {{line}}, colonne {{column}}"
-  },
-  "xmlValidator": {
-    "title": "Validateur XML",
-    "description": "Valider la syntaxe et la structure XML.",
-    "inputLabel": "XML à valider",
-    "inputPlaceholder": "Collez ou saisissez votre XML ici...",
-    "inputHint": "Nous vérifions la syntaxe XML valide.",
-    "validateButton": "Valider le XML",
-    "validating": "Validation...",
-    "results": "Résultats",
-    "resultsHint": "Les problèmes détectés seront listés avec leur ligne et colonne si disponibles.",
-    "valid": "XML valide",
-    "invalid": "XML invalide",
-    "noErrors": "Aucune erreur trouvée. Votre XML est valide !",
-    "placeholder": "Les résultats de validation s'afficheront ici...",
-    "location": "Ligne {{line}}, colonne {{column}}"
-  },
-  "jsValidator": {
-    "title": "Validateur JavaScript",
-    "description": "Valider la syntaxe JavaScript.",
-    "inputLabel": "JavaScript à valider",
-    "inputPlaceholder": "Collez ou saisissez votre code JavaScript ici...",
-    "inputHint": "Nous vérifions la syntaxe JavaScript valide.",
-    "validateButton": "Valider le JavaScript",
-    "validating": "Validation...",
-    "results": "Résultats",
-    "resultsHint": "Les problèmes détectés seront listés avec leur ligne et colonne si disponibles.",
-    "valid": "JavaScript valide",
-    "invalid": "JavaScript invalide",
-    "noErrors": "Aucune erreur trouvée. Votre JavaScript est valide !",
-    "placeholder": "Les résultats de validation s'afficheront ici...",
-    "location": "Ligne {{line}}, colonne {{column}}"
-  },
-  "pyValidator": {
-    "title": "Validateur Python",
-    "description": "Valider la syntaxe Python.",
-    "inputLabel": "Python à valider",
-    "inputPlaceholder": "Collez ou saisissez votre code Python ici...",
-    "inputHint": "Nous vérifions la syntaxe Python valide.",
-    "validateButton": "Valider le Python",
-    "validating": "Validation...",
-    "results": "Résultats",
-    "resultsHint": "Les problèmes détectés seront listés avec leur ligne et colonne si disponibles.",
-    "valid": "Python valide",
-    "invalid": "Python invalide",
-    "noErrors": "Aucune erreur trouvée. Votre code Python est valide !",
-    "placeholder": "Les résultats de validation s'afficheront ici...",
-    "location": "Ligne {{line}}, colonne {{column}}"
-  },
   "units": {
     "title": "Convertisseur d'unités",
     "from": "De",
@@ -1205,12 +1133,11 @@
   "codeFormatter": {
     "title": "Formateur de Code",
     "description": "Formater et embellir le code dans plusieurs langages",
-    "inputCode": "Code d'entrée",
-    "codePlaceholder": "Collez votre code ici...",
-    "formattedCode": "Code formaté",
-    "formattedPlaceholder": "Le code formaté apparaîtra ici...",
+    "inputLabel": "Code d'entrée",
+    "inputPlaceholder": "Collez votre code ici...",
+    "outputLabel": "Code formaté",
+    "outputPlaceholder": "Le code formaté apparaîtra ici...",
     "language": {
-      "label": "Langage",
       "auto": "Détection automatique",
       "javascript": "JavaScript",
       "json": "JSON",
@@ -1224,92 +1151,90 @@
     "tab": "Tabulation",
     "wrapLineLength": "Longueur de ligne",
     "noWrap": "Pas de retour à la ligne",
-    "formatting": "Formatage...",
-    "formatBtn": "Formater le code",
-    "characters": "caractères"
+    "actionInProgress": "Formatage...",
+    "actionLabel": "Formater le code",
+    "sizeUnit": "caractères",
+    "sizeOriginal": "Taille originale",
+    "sizeResult": "Taille résultat",
+    "languageLabel": "Langage"
   },
   "cssMinifier": {
     "title": "Minifieur CSS",
     "description": "Minifier le code CSS pour réduire la taille du fichier",
-    "inputCSS": "CSS d'entrée",
-    "cssPlaceholder": "Collez votre code CSS ici...",
-    "minifiedCSS": "CSS minifié",
-    "minifiedPlaceholder": "Le CSS minifié apparaîtra ici...",
-    "minifying": "Minification...",
-    "minifyBtn": "Minifier le CSS",
-    "originalSize": "Taille originale",
-    "minifiedSize": "Taille minifiée",
+    "inputLabel": "CSS d'entrée",
+    "inputPlaceholder": "Collez votre code CSS ici...",
+    "outputLabel": "CSS minifié",
+    "outputPlaceholder": "Le CSS minifié apparaîtra ici...",
+    "actionInProgress": "Minification...",
+    "actionLabel": "Minifier le CSS",
+    "sizeOriginal": "Taille originale",
+    "sizeResult": "Taille minifiée",
     "compressionRatio": "Taux de compression",
-    "characters": "caractères",
-    "bytes": "octets"
+    "sizeUnit": "octets"
   },
   "jsMinifier": {
     "title": "Minifieur JavaScript",
     "description": "Minifier le code JavaScript pour réduire la taille du fichier",
-    "inputJS": "JavaScript d'entrée",
-    "jsPlaceholder": "Collez votre code JavaScript ici...",
-    "minifiedJS": "JavaScript minifié",
-    "minifiedPlaceholder": "Le JavaScript minifié apparaîtra ici...",
-    "minifying": "Minification...",
-    "minifyBtn": "Minifier le JavaScript",
-    "originalSize": "Taille originale",
-    "minifiedSize": "Taille minifiée",
+    "inputLabel": "JavaScript d'entrée",
+    "inputPlaceholder": "Collez votre code JavaScript ici...",
+    "outputLabel": "JavaScript minifié",
+    "outputPlaceholder": "Le JavaScript minifié apparaîtra ici...",
+    "actionInProgress": "Minification...",
+    "actionLabel": "Minifier le JavaScript",
+    "sizeOriginal": "Taille originale",
+    "sizeResult": "Taille minifiée",
     "compressionRatio": "Taux de compression",
-    "characters": "caractères",
-    "bytes": "octets"
+    "sizeUnit": "octets"
   },
   "jsonFormatter": {
     "title": "Formateur JSON",
     "description": "Formater et embellir du code JSON",
-    "inputJSON": "JSON d'entrée",
-    "jsonPlaceholder": "Collez votre code JSON ici...",
-    "formattedJSON": "JSON formaté",
-    "formattedPlaceholder": "Le JSON formaté apparaîtra ici...",
+    "inputLabel": "JSON d'entrée",
+    "inputPlaceholder": "Collez votre code JSON ici...",
+    "outputLabel": "JSON formaté",
+    "outputPlaceholder": "Le JSON formaté apparaîtra ici...",
     "indentSize": "Taille d'indentation",
-    "formatting": "Formatage...",
-    "formatBtn": "Formater JSON",
-    "originalSize": "Taille originale",
-    "resultSize": "Taille du résultat",
-    "characters": "caractères",
-    "bytes": "octets"
+    "actionInProgress": "Formatage...",
+    "actionLabel": "Formater JSON",
+    "sizeOriginal": "Taille originale",
+    "sizeResult": "Taille du résultat",
+    "sizeUnit": "octets"
   },
   "jsonMinifier": {
     "title": "Minifieur JSON",
     "description": "Minifier du code JSON pour réduire la taille du fichier",
-    "inputJSON": "JSON d'entrée",
-    "jsonPlaceholder": "Collez votre code JSON ici...",
-    "minifiedJSON": "JSON minifié",
-    "minifiedPlaceholder": "Le JSON minifié apparaîtra ici...",
-    "minifying": "Minification...",
-    "minifyBtn": "Minifier JSON",
-    "originalSize": "Taille originale",
-    "minifiedSize": "Taille minifiée",
+    "inputLabel": "JSON d'entrée",
+    "inputPlaceholder": "Collez votre code JSON ici...",
+    "outputLabel": "JSON minifié",
+    "outputPlaceholder": "Le JSON minifié apparaîtra ici...",
+    "actionInProgress": "Minification...",
+    "actionLabel": "Minifier JSON",
+    "sizeOriginal": "Taille originale",
+    "sizeResult": "Taille minifiée",
     "compressionRatio": "Taux de compression",
-    "characters": "caractères",
-    "bytes": "octets"
+    "sizeUnit": "octets"
   },
   "xmlFormatter": {
     "title": "Formateur XML",
     "description": "Formater et embellir du code XML",
-    "inputXML": "XML d'entrée",
-    "xmlPlaceholder": "Collez votre code XML ici...",
-    "formattedXML": "XML formaté",
-    "formattedPlaceholder": "Le XML formaté apparaîtra ici...",
+    "inputLabel": "XML d'entrée",
+    "inputPlaceholder": "Collez votre code XML ici...",
+    "outputLabel": "XML formaté",
+    "outputPlaceholder": "Le XML formaté apparaîtra ici...",
     "indentSize": "Taille d'indentation",
-    "formatting": "Formatage...",
-    "formatBtn": "Formater XML",
-    "originalSize": "Taille originale",
-    "resultSize": "Taille du résultat",
-    "characters": "caractères",
-    "bytes": "octets"
+    "actionInProgress": "Formatage...",
+    "actionLabel": "Formater XML",
+    "sizeOriginal": "Taille originale",
+    "sizeResult": "Taille du résultat",
+    "sizeUnit": "octets"
   },
   "codeMinifier": {
     "title": "Minifieur de Code",
     "description": "Minifier du code dans plusieurs langages (HTML, CSS, JS, JSON, XML)",
-    "inputCode": "Code d'entrée",
-    "codePlaceholder": "Collez votre code ici...",
-    "minifiedCode": "Code minifié",
-    "minifiedPlaceholder": "Le code minifié apparaîtra ici...",
+    "inputLabel": "Code d'entrée",
+    "inputPlaceholder": "Collez votre code ici...",
+    "outputLabel": "Code minifié",
+    "outputPlaceholder": "Le code minifié apparaîtra ici...",
     "languageLabel": "Langage",
     "language": {
       "auto": "Détection automatique",
@@ -1319,90 +1244,93 @@
       "json": "JSON",
       "xml": "XML"
     },
-    "minifying": "Minification...",
-    "minifyBtn": "Minifier le code",
-    "originalSize": "Taille originale",
-    "minifiedSize": "Taille minifiée",
+    "actionInProgress": "Minification...",
+    "actionLabel": "Minifier le code",
+    "sizeOriginal": "Taille originale",
+    "sizeResult": "Taille minifiée",
     "compressionRatio": "Taux de compression",
-    "characters": "caractères",
-    "bytes": "octets"
+    "sizeUnit": "octets"
   },
   "htmlFormatter": {
     "title": "Formateur HTML",
     "description": "Formater et embellir du code HTML",
-    "inputHTML": "HTML d'entrée",
-    "htmlPlaceholder": "Collez votre code HTML ici...",
-    "formattedHTML": "HTML formaté",
-    "formattedPlaceholder": "Le HTML formaté apparaîtra ici...",
+    "inputLabel": "HTML d'entrée",
+    "inputPlaceholder": "Collez votre code HTML ici...",
+    "outputLabel": "HTML formaté",
+    "outputPlaceholder": "Le HTML formaté apparaîtra ici...",
     "indentSize": "Taille d'indentation",
     "indentChar": "Caractère d'indentation",
     "space": "Espace",
     "tab": "Tabulation",
-    "formatting": "Formatage...",
-    "formatBtn": "Formater HTML",
-    "characters": "caractères"
+    "actionInProgress": "Formatage...",
+    "actionLabel": "Formater HTML",
+    "sizeUnit": "caractères",
+    "sizeOriginal": "Taille originale",
+    "sizeResult": "Taille résultat"
   },
   "htmlMinifier": {
     "title": "Minifieur HTML",
     "description": "Minifier du code HTML pour réduire la taille du fichier",
-    "inputHTML": "HTML d'entrée",
-    "htmlPlaceholder": "Collez votre code HTML ici...",
-    "minifiedHTML": "HTML minifié",
-    "minifiedPlaceholder": "Le HTML minifié apparaîtra ici...",
-    "minifying": "Minification...",
-    "minifyBtn": "Minifier HTML",
-    "originalSize": "Taille originale",
-    "minifiedSize": "Taille minifiée",
+    "inputLabel": "HTML d'entrée",
+    "inputPlaceholder": "Collez votre code HTML ici...",
+    "outputLabel": "HTML minifié",
+    "outputPlaceholder": "Le HTML minifié apparaîtra ici...",
+    "actionInProgress": "Minification...",
+    "actionLabel": "Minifier HTML",
+    "sizeOriginal": "Taille originale",
+    "sizeResult": "Taille minifiée",
     "compressionRatio": "Taux de compression",
-    "characters": "caractères",
-    "bytes": "octets"
+    "sizeUnit": "octets"
   },
   "cssFormatter": {
     "title": "Formateur CSS",
     "description": "Formater et embellir du code CSS",
-    "inputCSS": "CSS d'entrée",
-    "cssPlaceholder": "Collez votre code CSS ici...",
-    "formattedCSS": "CSS formaté",
-    "formattedPlaceholder": "Le CSS formaté apparaîtra ici...",
+    "inputLabel": "CSS d'entrée",
+    "inputPlaceholder": "Collez votre code CSS ici...",
+    "outputLabel": "CSS formaté",
+    "outputPlaceholder": "Le CSS formaté apparaîtra ici...",
     "indentSize": "Taille d'indentation",
     "indentChar": "Caractère d'indentation",
     "space": "Espace",
     "tab": "Tabulation",
-    "formatting": "Formatage...",
-    "formatBtn": "Formater CSS",
-    "characters": "caractères"
+    "actionInProgress": "Formatage...",
+    "actionLabel": "Formater CSS",
+    "sizeUnit": "caractères",
+    "sizeOriginal": "Taille originale",
+    "sizeResult": "Taille résultat"
   },
   "jsFormatter": {
     "title": "Formateur JavaScript",
     "description": "Formater et embellir du code JavaScript",
-    "inputCode": "JavaScript d'entrée",
+    "inputLabel": "JavaScript d'entrée",
     "codePlaceholder": "Collez votre code JavaScript ici...",
-    "formattedCode": "JavaScript formaté",
-    "formattedPlaceholder": "Le JavaScript formaté apparaîtra ici...",
+    "outputLabel": "JavaScript formaté",
+    "outputPlaceholder": "Le JavaScript formaté apparaîtra ici...",
     "indentSize": "Taille d'indentation",
     "indentChar": "Caractère d'indentation",
     "space": "Espace",
     "tab": "Tabulation",
     "wrapLineLength": "Longueur de ligne",
     "noWrap": "Pas de retour à la ligne",
-    "formatting": "Formatage...",
-    "formatBtn": "Formater JavaScript",
-    "characters": "caractères"
+    "actionInProgress": "Formatage...",
+    "actionLabel": "Formater JavaScript",
+    "sizeUnit": "caractères",
+    "sizeOriginal": "Taille originale",
+    "sizeResult": "Taille résultat"
   },
   "xmlMinifier": {
     "title": "Minifieur XML",
     "description": "Minifier du code XML pour réduire la taille du fichier",
-    "inputXML": "XML d'entrée",
-    "xmlPlaceholder": "Collez votre code XML ici...",
-    "minifiedXML": "XML minifié",
-    "minifiedPlaceholder": "Le XML minifié apparaîtra ici...",
-    "minifying": "Minification...",
-    "minifyBtn": "Minifier XML",
-    "originalSize": "Taille originale",
-    "minifiedSize": "Taille minifiée",
+    "inputLabel": "XML d'entrée",
+    "inputPlaceholder": "Collez votre code XML ici...",
+    "outputLabel": "XML minifié",
+    "outputPlaceholder": "Le XML minifié apparaîtra ici...",
+    "actionInProgress": "Minification...",
+    "actionLabel": "Minifier XML",
+    "sizeOriginal": "Taille originale",
+    "sizeResult": "Taille minifiée",
     "compressionRatio": "Taux de compression",
-    "characters": "caractères",
-    "bytes": "octets"
+    "sizeUnit": "octets"
   },
   "categories": {
     "all": "Tous les outils",
@@ -1425,21 +1353,7 @@
     "convert": "Convertir",
     "generators": "Générateurs",
     "text": "Texte",
-    "more": "Plus d'outils",
-    "implemented": "Disponible",
-    "comingSoon": "Bientôt"
-  },
-  "placeholder": {
-    "comingSoon": "Bientôt disponible",
-    "comingSoonDesc": "Ce module est actuellement en développement. Nous travaillons dur pour vous apporter des fonctionnalités incroyables !",
-    "plannedFeatures": "Fonctionnalités prévues",
-    "feature1": "Traitement 100% local",
-    "feature2": "Interface rapide et intuitive",
-    "feature3": "Support de fichiers multiples",
-    "backToDashboard": "Retour au tableau de bord",
-    "moduleNotFound": "Module introuvable",
-    "moduleNotFoundDesc": "Le module demandé n'existe pas.",
-    "helpText": "Des suggestions ? Faites-nous savoir quelles fonctionnalités vous aimeriez voir !"
+    "more": "Plus d'outils"
   },
   "modules": {
     "video": {
@@ -1875,8 +1789,7 @@
         "description": "Extraire les URLs d'un texte"
       }
     },
-    "files": {
-    },
+    "files": {},
     "design": {
       "favicon": {
         "title": "Générateur de favicon",
@@ -1946,4 +1859,3 @@
     }
   }
 }
-

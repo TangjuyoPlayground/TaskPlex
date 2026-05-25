@@ -57,9 +57,9 @@ describe('CodeFormatterScreen', () => {
     const mockResponse = {
       success: true,
       message: 'Code formatted successfully',
-      formatted_code: '{\n  "test": "value"\n}',
-      original_length: 15,
-      formatted_length: 20,
+      result: '{\n  "test": "value"\n}',
+      original_size: 15,
+      result_size: 20,
     };
 
     vi.mocked(useCodeFormatter).mockReturnValue({

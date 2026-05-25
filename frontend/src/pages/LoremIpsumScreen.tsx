@@ -227,3 +227,4 @@ export const LoremIpsumScreen: React.FC = () => {
   );
 };
 
+export default LoremIpsumScreen;

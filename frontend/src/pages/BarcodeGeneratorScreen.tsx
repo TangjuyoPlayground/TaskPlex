@@ -207,3 +207,4 @@ export const BarcodeGeneratorScreen: React.FC = () => {
   );
 };
 
+export default BarcodeGeneratorScreen;

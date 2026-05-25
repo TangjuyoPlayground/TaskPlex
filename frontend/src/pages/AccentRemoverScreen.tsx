@@ -135,3 +135,4 @@ export const AccentRemoverScreen: React.FC = () => {
   );
 };
 
+export default AccentRemoverScreen;

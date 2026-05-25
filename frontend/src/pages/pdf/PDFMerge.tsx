@@ -138,3 +138,5 @@ export const PDFMerge: React.FC = () => {
     </div>
   );
 };
+
+export default PDFMerge;

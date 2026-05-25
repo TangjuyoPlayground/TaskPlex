@@ -180,3 +180,4 @@ export const FlipImageScreen: React.FC = () => {
   );
 };
 
+export default FlipImageScreen;

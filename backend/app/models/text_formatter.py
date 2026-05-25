@@ -18,6 +18,6 @@ class TextFormatResponse(BaseModel):
 
     success: bool
     message: str
-    formatted_text: str | None = None
-    original_length: int | None = None
-    formatted_length: int | None = None
+    result: str | None = None
+    original_size: int | None = None
+    result_size: int | None = None

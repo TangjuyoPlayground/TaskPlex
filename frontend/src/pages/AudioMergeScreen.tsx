@@ -212,3 +212,4 @@ export const AudioMergeScreen: React.FC = () => {
   );
 };
 
+export default AudioMergeScreen;

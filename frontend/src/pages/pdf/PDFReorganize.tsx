@@ -198,3 +198,5 @@ export const PDFReorganize: React.FC = () => {
     </div>
   );
 };
+
+export default PDFReorganize;

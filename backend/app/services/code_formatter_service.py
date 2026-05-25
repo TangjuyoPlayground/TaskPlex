@@ -39,12 +39,12 @@ def format_code(
         return CodeFormatterResponse(
             success=False,
             message="Code cannot be empty",
-            formatted_code="",
-            original_length=0,
-            formatted_length=0,
+            result="",
+            original_size=0,
+            result_size=0,
         )
 
-    original_length = len(code)
+    original_size = len(code)
 
     try:
         # Auto-detect language if needed
@@ -62,9 +62,9 @@ def format_code(
                 return CodeFormatterResponse(
                     success=False,
                     message=f"Invalid JSON: {str(e)}",
-                    formatted_code=code,
-                    original_length=original_length,
-                    formatted_length=original_length,
+                    result=code,
+                    original_size=original_size,
+                    result_size=original_size,
                 )
 
         # Handle XML
@@ -80,9 +80,9 @@ def format_code(
                 return CodeFormatterResponse(
                     success=False,
                     message=f"Invalid XML: {str(e)}",
-                    formatted_code=code,
-                    original_length=original_length,
-                    formatted_length=original_length,
+                    result=code,
+                    original_size=original_size,
+                    result_size=original_size,
                 )
 
         # Handle JavaScript with jsbeautifier
@@ -91,9 +91,9 @@ def format_code(
                 return CodeFormatterResponse(
                     success=False,
                     message="jsbeautifier not available. Please install: pip install jsbeautifier",
-                    formatted_code=code,
-                    original_length=original_length,
-                    formatted_length=original_length,
+                    result=code,
+                    original_size=original_size,
+                    result_size=original_size,
                 )
 
             opts = jsbeautifier.default_options()
@@ -115,37 +115,37 @@ def format_code(
             return CodeFormatterResponse(
                 success=False,
                 message=f"Unsupported language: {language}",
-                formatted_code=code,
-                original_length=original_length,
-                formatted_length=original_length,
+                result=code,
+                original_size=original_size,
+                result_size=original_size,
             )
 
         if formatted is None:
             return CodeFormatterResponse(
                 success=False,
                 message="Failed to format code",
-                formatted_code=code,
-                original_length=original_length,
-                formatted_length=original_length,
+                result=code,
+                original_size=original_size,
+                result_size=original_size,
             )
 
-        formatted_length = len(formatted)
+        result_size = len(formatted)
 
         return CodeFormatterResponse(
             success=True,
             message="Code formatted successfully",
-            formatted_code=formatted,
-            original_length=original_length,
-            formatted_length=formatted_length,
+            result=formatted,
+            original_size=original_size,
+            result_size=result_size,
         )
 
     except Exception as e:
         return CodeFormatterResponse(
             success=False,
             message=f"Error formatting code: {str(e)}",
-            formatted_code=code,
-            original_length=original_length,
-            formatted_length=original_length,
+            result=code,
+            original_size=original_size,
+            result_size=original_size,
         )
 
 

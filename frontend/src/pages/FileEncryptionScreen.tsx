@@ -184,3 +184,4 @@ export const FileEncryptionScreen: React.FC = () => {
   );
 };
 
+export default FileEncryptionScreen;

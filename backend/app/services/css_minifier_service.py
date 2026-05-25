@@ -26,9 +26,9 @@ def minify_css(css: str) -> CSSMinifierResponse:
         return CSSMinifierResponse(
             success=False,
             message="CSS cannot be empty",
-            minified_css="",
+            result="",
             original_size=0,
-            minified_size=0,
+            result_size=0,
             compression_ratio=0.0,
         )
 
@@ -36,27 +36,27 @@ def minify_css(css: str) -> CSSMinifierResponse:
         return CSSMinifierResponse(
             success=False,
             message="rcssmin not available. Please install: pip install rcssmin",
-            minified_css=css,
+            result=css,
             original_size=len(css),
-            minified_size=len(css),
+            result_size=len(css),
             compression_ratio=0.0,
         )
 
     try:
         original_size = len(css)
         minified = rcssmin.cssmin(css)
-        minified_size = len(minified)
+        result_size = len(minified)
 
         compression_ratio = (
-            ((original_size - minified_size) / original_size * 100) if original_size > 0 else 0.0
+            ((original_size - result_size) / original_size * 100) if original_size > 0 else 0.0
         )
 
         return CSSMinifierResponse(
             success=True,
             message="CSS minified successfully",
-            minified_css=minified,
+            result=minified,
             original_size=original_size,
-            minified_size=minified_size,
+            result_size=result_size,
             compression_ratio=round(compression_ratio, 2),
         )
 
@@ -64,8 +64,8 @@ def minify_css(css: str) -> CSSMinifierResponse:
         return CSSMinifierResponse(
             success=False,
             message=f"Error minifying CSS: {str(e)}",
-            minified_css=css,
+            result=css,
             original_size=len(css),
-            minified_size=len(css),
+            result_size=len(css),
             compression_ratio=0.0,
         )

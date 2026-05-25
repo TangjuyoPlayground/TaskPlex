@@ -220,3 +220,5 @@ export const UnitsScreen: React.FC = () => {
     </div>
   );
 };
+
+export default UnitsScreen;

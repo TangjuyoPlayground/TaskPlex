@@ -16,7 +16,7 @@ class CSSMinifierResponse(BaseModel):
 
     success: bool
     message: str
-    minified_css: str = None
+    result: str = None
     original_size: int = None
-    minified_size: int = None
+    result_size: int = None
     compression_ratio: float = None

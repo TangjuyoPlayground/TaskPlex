@@ -109,3 +109,4 @@ export const UUIDGeneratorScreen: React.FC = () => {
   );
 };
 
+export default UUIDGeneratorScreen;

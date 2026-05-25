@@ -129,3 +129,4 @@ export const URLExtractorScreen: React.FC = () => {
   );
 };
 
+export default URLExtractorScreen;

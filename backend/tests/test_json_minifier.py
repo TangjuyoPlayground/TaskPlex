@@ -18,9 +18,9 @@ def test_minify_json():
     assert response.status_code == 200
     data = response.json()
     assert data["success"] is True
-    assert "minified_json" in data
-    assert "\n" not in data["minified_json"]  # Should be minified (no newlines)
-    assert data["minified_length"] < data["original_length"]
+    assert "result" in data
+    assert "\n" not in data["result"]  # Should be minified (no newlines)
+    assert data["result_size"] < data["original_size"]
 
 
 def test_minify_json_invalid():

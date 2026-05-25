@@ -177,3 +177,4 @@ export const AudioMetadataScreen: React.FC = () => {
   );
 };
 
+export default AudioMetadataScreen;

@@ -202,3 +202,4 @@ export const VideoToGIFScreen: React.FC = () => {
   );
 };
 
+export default VideoToGIFScreen;

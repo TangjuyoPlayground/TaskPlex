@@ -204,3 +204,4 @@ const Badge: React.FC<{ active: boolean; children: React.ReactNode }> = ({ activ
   </span>
 );
 
+export default PasswordGeneratorScreen;

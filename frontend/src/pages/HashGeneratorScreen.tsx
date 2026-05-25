@@ -189,3 +189,4 @@ export const HashGeneratorScreen: React.FC = () => {
   );
 };
 
+export default HashGeneratorScreen;

@@ -19,8 +19,8 @@ def test_minify_json():
     assert response.status_code == 200
     data = response.json()
     assert data["success"] is True
-    assert "minified_code" in data
-    assert data["minified_length"] < data["original_length"]
+    assert "result" in data
+    assert data["result_size"] < data["original_size"]
 
 
 def test_minify_json_auto():
@@ -45,7 +45,7 @@ def test_minify_css():
     assert response.status_code == 200
     data = response.json()
     assert data["success"] is True
-    assert "minified_code" in data
+    assert "result" in data
 
 
 def test_minify_javascript():
@@ -58,7 +58,7 @@ def test_minify_javascript():
     assert response.status_code == 200
     data = response.json()
     assert data["success"] is True
-    assert "minified_code" in data
+    assert "result" in data
 
 
 def test_minify_html():
@@ -71,7 +71,7 @@ def test_minify_html():
     assert response.status_code == 200
     data = response.json()
     assert data["success"] is True
-    assert "minified_code" in data
+    assert "result" in data
 
 
 def test_minify_xml():
@@ -84,7 +84,7 @@ def test_minify_xml():
     assert response.status_code == 200
     data = response.json()
     assert data["success"] is True
-    assert "minified_code" in data
+    assert "result" in data
 
 
 def test_minify_empty():

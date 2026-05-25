@@ -129,3 +129,4 @@ export const EmailExtractorScreen: React.FC = () => {
   );
 };
 
+export default EmailExtractorScreen;

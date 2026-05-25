@@ -22,30 +22,28 @@ def minify_html(html: str) -> HTMLMinifierResponse:
         return HTMLMinifierResponse(
             success=False,
             message="HTML cannot be empty",
-            minified_html="",
-            original_length=0,
-            minified_length=0,
+            result="",
+            original_size=0,
+            result_size=0,
             compression_ratio=0.0,
         )
 
-    original_length = len(html)
+    original_size = len(html)
 
     try:
         minified = _minify_html(html)
-        minified_length = len(minified)
+        result_size = len(minified)
 
         compression_ratio = (
-            ((original_length - minified_length) / original_length * 100)
-            if original_length > 0
-            else 0.0
+            ((original_size - result_size) / original_size * 100) if original_size > 0 else 0.0
         )
 
         return HTMLMinifierResponse(
             success=True,
             message="HTML minified successfully",
-            minified_html=minified,
-            original_length=original_length,
-            minified_length=minified_length,
+            result=minified,
+            original_size=original_size,
+            result_size=result_size,
             compression_ratio=round(compression_ratio, 2),
         )
 
@@ -53,8 +51,8 @@ def minify_html(html: str) -> HTMLMinifierResponse:
         return HTMLMinifierResponse(
             success=False,
             message=f"Error minifying HTML: {str(e)}",
-            minified_html=html,
-            original_length=original_length,
-            minified_length=original_length,
+            result=html,
+            original_size=original_size,
+            result_size=original_size,
             compression_ratio=0.0,
         )

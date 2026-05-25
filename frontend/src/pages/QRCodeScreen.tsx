@@ -225,3 +225,4 @@ export const QRCodeScreen: React.FC = () => {
   );
 };
 
+export default QRCodeScreen;

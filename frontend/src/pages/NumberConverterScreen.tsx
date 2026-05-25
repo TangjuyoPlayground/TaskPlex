@@ -206,3 +206,4 @@ export const NumberConverterScreen: React.FC = () => {
   );
 };
 
+export default NumberConverterScreen;

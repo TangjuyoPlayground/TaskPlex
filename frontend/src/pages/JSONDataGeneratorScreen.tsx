@@ -228,3 +228,4 @@ export const JSONDataGeneratorScreen: React.FC = () => {
   );
 };
 
+export default JSONDataGeneratorScreen;

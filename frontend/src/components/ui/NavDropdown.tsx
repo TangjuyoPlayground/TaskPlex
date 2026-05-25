@@ -133,11 +133,6 @@ export const NavDropdown: React.FC<NavDropdownProps> = ({
             {isFavorite(module.id) && (
               <Star size={12} className="text-yellow-500 fill-yellow-500 flex-shrink-0" />
             )}
-            {module.status === 'placeholder' && (
-              <span className="text-[10px] px-1.5 py-0.5 bg-yellow-100 dark:bg-yellow-900/50 text-yellow-700 dark:text-yellow-300 rounded uppercase font-medium flex-shrink-0">
-                {t('home.comingSoon')}
-              </span>
-            )}
           </div>
         </div>
       </Link>

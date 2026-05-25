@@ -104,3 +104,4 @@ export const Base64EncodeScreen: React.FC = () => {
   );
 };
 
+export default Base64EncodeScreen;

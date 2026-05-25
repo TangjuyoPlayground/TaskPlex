@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useEffect } from 'react';
+import React, { useCallback, useRef } from 'react';
 import { Search, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -31,27 +31,14 @@ export const SearchBar: React.FC<SearchBarProps> = ({
     }
   }, [handleClear]);
 
-  // Keyboard shortcut: Ctrl+K or Cmd+K to focus search
-  useEffect(() => {
-    const handleGlobalKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        inputRef.current?.focus();
-      }
-    };
-
-    window.addEventListener('keydown', handleGlobalKeyDown);
-    return () => window.removeEventListener('keydown', handleGlobalKeyDown);
-  }, []);
-
   return (
     <div className={`relative ${className}`}>
       <div className="relative">
         {/* Search Icon */}
         <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-          <Search 
-            size={20} 
-            className="text-gray-400 dark:text-gray-500" 
+          <Search
+            size={20}
+            className="text-gray-400 dark:text-gray-500"
           />
         </div>
 
@@ -59,6 +46,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         <input
           ref={inputRef}
           type="text"
+          data-search-input
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={handleKeyDown}

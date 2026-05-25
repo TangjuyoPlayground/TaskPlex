@@ -34,9 +34,9 @@ describe('CSSMinifierScreen', () => {
     const mockResponse = {
       success: true,
       message: 'CSS minified successfully',
-      minified_css: '.test{color:red}',
+      result: '.test{color:red}',
       original_size: 20,
-      minified_size: 15,
+      result_size: 15,
       compression_ratio: 25.0,
     };
 
@@ -59,9 +59,9 @@ describe('CSSMinifierScreen', () => {
     const mockResponse = {
       success: true,
       message: 'CSS minified successfully',
-      minified_css: '.test{color:red}',
+      result: '.test{color:red}',
       original_size: 20,
-      minified_size: 15,
+      result_size: 15,
       compression_ratio: 25.0,
     };
 
@@ -84,9 +84,9 @@ describe('CSSMinifierScreen', () => {
     const mockResponse = {
       success: true,
       message: 'CSS minified successfully',
-      minified_css: '.test{color:red}',
+      result: '.test{color:red}',
       original_size: 20,
-      minified_size: 15,
+      result_size: 15,
       compression_ratio: 25.0,
     };
 

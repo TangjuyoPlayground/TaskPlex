@@ -1,12 +1,16 @@
 import { useMutation } from '@tanstack/react-query';
 import { ApiService } from '../services/api';
-import type { PaletteGeneratorResponse, PaletteScheme } from '../services/api';
+import type { PaletteScheme } from '../types/api';
 
-export const usePaletteGenerator = () => {
-  return useMutation<PaletteGeneratorResponse, Error, { baseColor: string; scheme: PaletteScheme; count: number }>({
-    mutationFn: async ({ baseColor, scheme, count }) => {
-      return ApiService.generatePalette(baseColor, scheme, count);
-    },
+export const usePaletteGenerator = () =>
+  useMutation({
+    mutationFn: ({
+      baseColor,
+      scheme,
+      count,
+    }: {
+      baseColor: string;
+      scheme: PaletteScheme;
+      count: number;
+    }) => ApiService.generatePalette(baseColor, scheme, count),
   });
-};
-

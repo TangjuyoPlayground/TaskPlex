@@ -21,13 +21,13 @@ def minify_json_code(json_str: str) -> JSONMinifierResponse:
         return JSONMinifierResponse(
             success=False,
             message="JSON cannot be empty",
-            minified_json="",
-            original_length=0,
-            minified_length=0,
+            result="",
+            original_size=0,
+            result_size=0,
             compression_ratio=0.0,
         )
 
-    original_length = len(json_str)
+    original_size = len(json_str)
 
     try:
         # Parse JSON to validate
@@ -36,20 +36,18 @@ def minify_json_code(json_str: str) -> JSONMinifierResponse:
         # Minify by removing all whitespace
         minified = json.dumps(parsed, separators=(",", ":"), ensure_ascii=False)
 
-        minified_length = len(minified)
+        result_size = len(minified)
 
         compression_ratio = (
-            ((original_length - minified_length) / original_length * 100)
-            if original_length > 0
-            else 0.0
+            ((original_size - result_size) / original_size * 100) if original_size > 0 else 0.0
         )
 
         return JSONMinifierResponse(
             success=True,
             message="JSON minified successfully",
-            minified_json=minified,
-            original_length=original_length,
-            minified_length=minified_length,
+            result=minified,
+            original_size=original_size,
+            result_size=result_size,
             compression_ratio=round(compression_ratio, 2),
         )
 
@@ -57,17 +55,17 @@ def minify_json_code(json_str: str) -> JSONMinifierResponse:
         return JSONMinifierResponse(
             success=False,
             message=f"Invalid JSON: {str(e)}",
-            minified_json=json_str,
-            original_length=original_length,
-            minified_length=original_length,
+            result=json_str,
+            original_size=original_size,
+            result_size=original_size,
             compression_ratio=0.0,
         )
     except Exception as e:
         return JSONMinifierResponse(
             success=False,
             message=f"Error minifying JSON: {str(e)}",
-            minified_json=json_str,
-            original_length=original_length,
-            minified_length=original_length,
+            result=json_str,
+            original_size=original_size,
+            result_size=original_size,
             compression_ratio=0.0,
         )

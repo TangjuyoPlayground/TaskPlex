@@ -68,12 +68,6 @@ const ModuleCard = React.memo<ModuleCardProps>(({
         />
       </button>
 
-      {/* Placeholder Badge */}
-      {module.status === 'placeholder' && (
-        <span className="absolute bottom-4 left-4 px-2.5 py-1 bg-yellow-100 dark:bg-yellow-900/50 text-yellow-700 dark:text-yellow-300 text-[10px] font-bold uppercase tracking-wider rounded-full">
-          {t('home.comingSoon')}
-        </span>
-      )}
     </div>
   );
 });
@@ -203,3 +197,5 @@ export const HomeDashboard: React.FC = () => {
     </div>
   );
 };
+
+export default HomeDashboard;

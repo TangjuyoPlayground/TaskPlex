@@ -74,17 +74,7 @@ export function HotkeysProvider({ children }: { children: ReactNode }) {
         navigate(action.path);
         break;
       case 'focus_search': {
-        // Find the search input - try multiple selectors
-        let searchInput = document.querySelector('input[type="text"][placeholder*="Rechercher"]') as HTMLInputElement;
-        if (!searchInput) {
-          searchInput = document.querySelector('input[type="text"][placeholder*="Search"]') as HTMLInputElement;
-        }
-        if (!searchInput) {
-          searchInput = document.querySelector('input[type="text"][placeholder*="Buscar"]') as HTMLInputElement;
-        }
-        if (!searchInput) {
-          searchInput = document.querySelector('input[type="text"]') as HTMLInputElement;
-        }
+        const searchInput = document.querySelector<HTMLInputElement>('[data-search-input]');
         if (searchInput) {
           searchInput.focus();
           searchInput.select();

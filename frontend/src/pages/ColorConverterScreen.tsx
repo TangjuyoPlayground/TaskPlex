@@ -240,3 +240,4 @@ export const ColorConverterScreen: React.FC = () => {
   );
 };
 
+export default ColorConverterScreen;

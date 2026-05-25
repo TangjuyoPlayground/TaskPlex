@@ -255,3 +255,4 @@ export const ResizeImageScreen: React.FC = () => {
   );
 };
 
+export default ResizeImageScreen;

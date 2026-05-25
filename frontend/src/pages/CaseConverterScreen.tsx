@@ -172,3 +172,4 @@ export const CaseConverterScreen: React.FC = () => {
   );
 };
 
+export default CaseConverterScreen;

@@ -41,7 +41,7 @@ export const TextFormatterScreen: React.FC = () => {
   const result = formatMutation.data;
   const loading = formatMutation.isPending;
 
-  const formattedText = useMemo(() => result?.formatted_text ?? '', [result]);
+  const formattedText = useMemo(() => result?.result ?? '', [result]);
   const errorMessage = useMemo(() => {
     if (result && !result.success) return result.message;
     if (formatMutation.error instanceof Error) return formatMutation.error.message;
@@ -131,10 +131,10 @@ export const TextFormatterScreen: React.FC = () => {
           {result && (
             <div className="flex flex-wrap items-center gap-3 text-xs text-gray-600 dark:text-gray-400">
               <span className="px-2 py-1 rounded bg-gray-100 dark:bg-gray-800">
-                {t('textFormatter.stats.original', { count: result.original_length ?? 0 })}
+                {t('textFormatter.stats.original', { count: result.original_size ?? 0 })}
               </span>
               <span className="px-2 py-1 rounded bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-100">
-                {t('textFormatter.stats.formatted', { count: result.formatted_length ?? 0 })}
+                {t('textFormatter.stats.formatted', { count: result.result_size ?? 0 })}
               </span>
               {result.success && (
                 <span className="px-2 py-1 rounded bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100">
@@ -149,4 +149,4 @@ export const TextFormatterScreen: React.FC = () => {
   );
 };
 
-
+export default TextFormatterScreen;

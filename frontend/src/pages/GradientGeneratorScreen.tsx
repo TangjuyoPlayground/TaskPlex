@@ -421,3 +421,4 @@ export const GradientGeneratorScreen: React.FC = () => {
   );
 };
 
+export default GradientGeneratorScreen;

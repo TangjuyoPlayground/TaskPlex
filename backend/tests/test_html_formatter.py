@@ -19,8 +19,8 @@ def test_format_html():
     assert response.status_code == 200
     data = response.json()
     assert data["success"] is True
-    assert "formatted_html" in data
-    assert "\n" in data["formatted_html"]
+    assert "result" in data
+    assert "\n" in data["result"]
 
 
 def test_format_html_empty():

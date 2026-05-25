@@ -232,3 +232,4 @@ export const FileHashScreen: React.FC = () => {
   );
 };
 
+export default FileHashScreen;
