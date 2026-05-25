@@ -25,15 +25,6 @@
     "themeDark": "Dark",
     "themeSystem": "System"
   },
-  "profiles": {
-    "title": "Profiles",
-    "create": "Create profile",
-    "namePlaceholder": "Profile name...",
-    "selectAvatar": "Select avatar",
-    "delete": "Delete",
-    "deleteConfirm": "Are you sure you want to delete this profile? All its data will be lost.",
-    "switch": "Switch profile"
-  },
   "download": {
     "inProgress": "Downloading...",
     "completed": "Download complete",

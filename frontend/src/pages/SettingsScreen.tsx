@@ -6,7 +6,6 @@ import { useHotkeys } from '../contexts/HotkeysContext';
 import { getAllModules } from '../config/modules';
 import { HotkeyInput } from '../components/ui/HotkeyInput';
 import { formatHotkey, type Hotkey } from '../utils/hotkeyParser';
-import { useProfileLanguage } from '../hooks/useProfileLanguage';
 
 const SUPPORTED_LANGUAGES = [
   { code: 'en', name: 'English', nativeName: 'English' },
@@ -24,11 +23,11 @@ export const SettingsScreen: React.FC = () => {
   const { t, i18n } = useTranslation();
   const { theme, setTheme } = useTheme();
   const { hotkeys, addHotkey, removeHotkey, updateHotkey } = useHotkeys();
-  const { changeLanguage } = useProfileLanguage();
   const allModules = getAllModules();
 
   const handleLanguageChange = (langCode: string) => {
-    changeLanguage(langCode);
+    i18n.changeLanguage(langCode);
+    localStorage.setItem('taskplex_language', langCode);
   };
 
   // Get module hotkeys (exclude default ones like focus_search)
