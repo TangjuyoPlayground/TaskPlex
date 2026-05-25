@@ -2,9 +2,9 @@ name: CI (Tests + Quality)
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ main ]
   pull_request:
-    branches: [ main, develop ]
+    branches: [ main ]
 
 # Set minimal permissions for security
 permissions:
@@ -128,14 +128,6 @@ jobs:
         env:
           COVERAGE_FILE: .coverage
 
-      - name: Upload Coverage to Codecov
-        uses: codecov/codecov-action@v6
-        with:
-          file: ./backend/coverage.xml
-          flags: backend
-          name: backend-coverage
-          fail_ci_if_error: false
-
       - name: Upload Test Results
         uses: actions/upload-artifact@v7
         if: always()
@@ -179,14 +171,6 @@ jobs:
         env:
           CI: true
 
-      - name: Upload Coverage to Codecov
-        uses: codecov/codecov-action@v6
-        with:
-          file: ./frontend/coverage/coverage-final.json
-          flags: frontend
-          name: frontend-coverage
-          fail_ci_if_error: false
-
       - name: Upload Test Results
         uses: actions/upload-artifact@v7
         if: always()
@@ -197,11 +181,4 @@ jobs:
             frontend/coverage/
           retention-days: 7
 
-      - name: Analyze Bundle Size
-        run: |
-          cd frontend
-          npm run build
-          echo "📦 Bundle sizes:"
-          du -sh dist/assets/*.js | sort -h
-        continue-on-error: true
 
