@@ -4,8 +4,6 @@ Tests for JSON data generator service
 
 import json
 
-import pytest
-
 from app.services.json_data_generator_service import generate_json_data
 
 

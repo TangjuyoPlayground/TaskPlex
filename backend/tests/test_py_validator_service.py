@@ -2,7 +2,6 @@
 Tests for Python validator service
 """
 
-from app.models.py_validator import PyValidationResponse
 from app.services.py_validator_service import validate_python
 
 

@@ -3,13 +3,17 @@ File handling utilities for upload, download, and temporary file management
 """
 
 from datetime import datetime, timedelta
+import logging
 from pathlib import Path
-import shutil
 import uuid
 
-from fastapi import UploadFile
+from fastapi import HTTPException, UploadFile
 
-from app.config import TEMP_DIR, TEMP_FILE_CLEANUP_MINUTES
+from app.config import MAX_FILE_SIZE, TEMP_DIR, TEMP_FILE_CLEANUP_MINUTES
+
+logger = logging.getLogger(__name__)
+
+_UPLOAD_CHUNK_SIZE = 1024 * 1024  # 1 MiB
 
 
 def generate_unique_filename(original_filename: str) -> str:
@@ -38,21 +42,33 @@ def generate_unique_filename(original_filename: str) -> str:
 
 async def save_upload_file(upload_file: UploadFile, custom_filename: str = None) -> Path:
     """
-    Save an uploaded file to the temporary directory
+    Save an uploaded file to the temporary directory.
 
-    Args:
-        upload_file: FastAPI UploadFile object
-        custom_filename: Optional custom filename to use
-
-    Returns:
-        Path to the saved file
+    Streams the upload in chunks and aborts with 413 if it exceeds
+    MAX_FILE_SIZE — protects against chunked uploads without a
+    Content-Length header (the middleware can't catch those).
     """
     filename = custom_filename or generate_unique_filename(upload_file.filename)
     file_path = TEMP_DIR / filename
 
-    # Write file in chunks to handle large files
+    written = 0
     with open(file_path, "wb") as buffer:
-        shutil.copyfileobj(upload_file.file, buffer)
+        while True:
+            chunk = await upload_file.read(_UPLOAD_CHUNK_SIZE)
+            if not chunk:
+                break
+            written += len(chunk)
+            if written > MAX_FILE_SIZE:
+                buffer.close()
+                file_path.unlink(missing_ok=True)
+                raise HTTPException(
+                    status_code=413,
+                    detail=(
+                        f"Uploaded file too large. Maximum size is "
+                        f"{MAX_FILE_SIZE // (1024 * 1024)} MB."
+                    ),
+                )
+            buffer.write(chunk)
 
     return file_path
 
@@ -97,8 +113,8 @@ def cleanup_temp_files():
             if file_modified < cutoff_time:
                 try:
                     file_path.unlink()
-                except Exception as e:
-                    print(f"Error deleting file {file_path}: {e}")
+                except Exception:
+                    logger.exception("Error deleting file %s", file_path)
 
 
 def delete_file(file_path: Path):
@@ -111,8 +127,8 @@ def delete_file(file_path: Path):
     try:
         if file_path.exists() and file_path.is_file():
             file_path.unlink()
-    except Exception as e:
-        print(f"Error deleting file {file_path}: {e}")
+    except Exception:
+        logger.exception("Error deleting file %s", file_path)
 
 
 def get_file_size(file_path: Path) -> int:

@@ -3,11 +3,11 @@ PDF processing API endpoints
 """
 
 import asyncio
+import logging
 from pathlib import Path
 import shutil
-from typing import List, Optional
 
-from fastapi import APIRouter, BackgroundTasks, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 
 from app.config import TEMP_DIR
 from app.models.pdf import PDFInfoResponse, PDFProcessingResponse
@@ -32,6 +32,8 @@ from app.utils.file_handler import (
 )
 from app.utils.validators import validate_image_format, validate_pdf_format
 
+logger = logging.getLogger(__name__)
+
 router = APIRouter(prefix="/pdf", tags=["PDF"])
 
 
@@ -48,7 +50,7 @@ async def get_pdf_file_info(
     input_path = None
     try:
         input_path = await save_upload_file(file)
-        info = get_pdf_info(input_path)
+        info = await asyncio.to_thread(get_pdf_info, input_path)
 
         if not info:
             raise HTTPException(status_code=500, detail="Could not read PDF info")
@@ -61,9 +63,8 @@ async def get_pdf_file_info(
 
 @router.post("/merge", response_model=PDFProcessingResponse)
 async def merge_pdf_files(
-    files: List[UploadFile] = File(..., description="PDF files to merge (in order)"),
+    files: list[UploadFile] = File(..., description="PDF files to merge (in order)"),
 ):
-    # ... (reste inchangé) ...
     """
     Merge multiple PDF files into one
     """
@@ -89,7 +90,7 @@ async def merge_pdf_files(
         output_path = TEMP_DIR / output_filename
 
         # Merge PDFs
-        result = merge_pdfs(input_paths, output_path)
+        result = await asyncio.to_thread(merge_pdfs, input_paths, output_path)
 
         if not result.success:
             raise HTTPException(status_code=500, detail=result.message)
@@ -106,7 +107,6 @@ async def merge_pdf_files(
 async def compress_pdf_file(
     file: UploadFile = File(..., description="PDF file to compress"),
 ):
-    # ... (reste inchangé) ...
     """
     Compress a PDF file
     """
@@ -120,7 +120,7 @@ async def compress_pdf_file(
         input_path = await save_upload_file(file)
         output_filename = generate_unique_filename(f"compressed_{file.filename}")
         output_path = TEMP_DIR / output_filename
-        result = compress_pdf(input_path, output_path)
+        result = await asyncio.to_thread(compress_pdf, input_path, output_path)
 
         if not result.success:
             raise HTTPException(status_code=500, detail=result.message or "Failed to compress PDF")
@@ -128,8 +128,9 @@ async def compress_pdf_file(
         return result
     except HTTPException:
         raise
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Unexpected error compressing PDF: {str(e)}")
+    except Exception:
+        logger.exception("Unexpected error compressing PDF")
+        raise HTTPException(status_code=500, detail="Unexpected error compressing PDF") from None
     finally:
         if input_path:
             delete_file(input_path)
@@ -138,8 +139,8 @@ async def compress_pdf_file(
 @router.post("/split", response_model=PDFProcessingResponse)
 async def split_pdf_file(
     file: UploadFile = File(..., description="PDF file to split"),
-    pages: Optional[str] = Form(None, description="Comma-separated page numbers (e.g., '1,3,5')"),
-    page_ranges: Optional[str] = Form(
+    pages: str | None = Form(None, description="Comma-separated page numbers (e.g., '1,3,5')"),
+    page_ranges: str | None = Form(
         None, description="Comma-separated page ranges (e.g., '1-3,5-7')"
     ),
 ):
@@ -170,7 +171,7 @@ async def split_pdf_file(
         output_dir.mkdir(exist_ok=True)
 
         # Split PDF
-        result = split_pdf(input_path, output_dir, pages_list, ranges_list)
+        result = await asyncio.to_thread(split_pdf, input_path, output_dir, pages_list, ranges_list)
 
         if not result.success:
             shutil.rmtree(output_dir)
@@ -180,7 +181,9 @@ async def split_pdf_file(
         zip_filename = f"{dir_name}.zip"
         zip_path = TEMP_DIR / zip_filename
 
-        shutil.make_archive(str(zip_path.with_suffix("")), "zip", output_dir)
+        await asyncio.to_thread(
+            shutil.make_archive, str(zip_path.with_suffix("")), "zip", output_dir
+        )
 
         # Update result with zip info and individual file paths (prefixed with subdir)
         result.filename = zip_filename
@@ -200,7 +203,6 @@ async def reorganize_pdf_pages(
     file: UploadFile = File(..., description="PDF file to reorganize"),
     page_order: str = Form(..., description="Comma-separated new page order (e.g., '3,1,2,4')"),
 ):
-    # ... (reste inchangé) ...
     """
     Reorganize PDF pages
     """
@@ -215,7 +217,7 @@ async def reorganize_pdf_pages(
         input_path = await save_upload_file(file)
         output_filename = generate_unique_filename(f"reorganized_{file.filename}")
         output_path = TEMP_DIR / output_filename
-        result = reorganize_pdf(input_path, output_path, page_order_list)
+        result = await asyncio.to_thread(reorganize_pdf, input_path, output_path, page_order_list)
 
         if not result.success:
             raise HTTPException(status_code=500, detail=result.message)
@@ -245,20 +247,18 @@ async def extract_text_from_pdf_ocr(
         input_path = await save_upload_file(file)
         output_filename = generate_unique_filename(f"extracted_text_{file.filename}.txt")
         output_path = TEMP_DIR / output_filename
-        result = extract_text_with_ocr(input_path, output_path, language)
+        result = await asyncio.to_thread(extract_text_with_ocr, input_path, output_path, language)
 
         if not result.success:
-            # Log the error for debugging
-            print(f"OCR Error: {result.message}")
+            logger.error("OCR failed: %s", result.message)
             raise HTTPException(status_code=500, detail=result.message)
 
         return result
     except HTTPException:
         raise
-    except Exception as e:
-        error_msg = f"Unexpected error during OCR: {str(e)}"
-        print(f"OCR Exception: {error_msg}")
-        raise HTTPException(status_code=500, detail=error_msg)
+    except Exception:
+        logger.exception("Unexpected error during OCR")
+        raise HTTPException(status_code=500, detail="Unexpected error during OCR") from None
     finally:
         if input_path:
             delete_file(input_path)
@@ -280,7 +280,6 @@ async def run_ocr_task(task_id: str, input_path: Path, output_path: Path, langua
 
 @router.post("/ocr/async")
 async def extract_text_from_pdf_ocr_async(
-    background_tasks: BackgroundTasks,
     file: UploadFile = File(..., description="PDF file to extract text from (scanned PDF)"),
     language: str = Form("eng", description="Tesseract language code (e.g., 'eng', 'fra', 'spa')"),
 ):
@@ -345,11 +344,11 @@ async def password_pdf_file(
         if action == "add":
             output_filename = generate_unique_filename(f"protected_{file.filename}")
             output_path = TEMP_DIR / output_filename
-            result = add_password_pdf(input_path, output_path, password)
+            result = await asyncio.to_thread(add_password_pdf, input_path, output_path, password)
         else:  # remove
             output_filename = generate_unique_filename(f"unprotected_{file.filename}")
             output_path = TEMP_DIR / output_filename
-            result = remove_password_pdf(input_path, output_path, password)
+            result = await asyncio.to_thread(remove_password_pdf, input_path, output_path, password)
 
         if not result.success:
             raise HTTPException(status_code=500, detail=result.message)
@@ -357,8 +356,9 @@ async def password_pdf_file(
         return result
     except HTTPException:
         raise
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Unexpected error processing PDF: {str(e)}")
+    except Exception:
+        logger.exception("Unexpected error processing PDF password operation")
+        raise HTTPException(status_code=500, detail="Unexpected error processing PDF") from None
     finally:
         if input_path:
             delete_file(input_path)
@@ -397,7 +397,9 @@ async def convert_pdf_to_images(
         output_dir.mkdir(exist_ok=True)
 
         # Convert PDF to images
-        result = pdf_to_images(input_path, output_dir, image_format.lower(), dpi)
+        result = await asyncio.to_thread(
+            pdf_to_images, input_path, output_dir, image_format.lower(), dpi
+        )
 
         if not result.success:
             if output_dir.exists():
@@ -408,7 +410,9 @@ async def convert_pdf_to_images(
         zip_filename = f"{dir_name}.zip"
         zip_path = TEMP_DIR / zip_filename
 
-        shutil.make_archive(str(zip_path.with_suffix("")), "zip", output_dir)
+        await asyncio.to_thread(
+            shutil.make_archive, str(zip_path.with_suffix("")), "zip", output_dir
+        )
 
         # Cleanup output dir (we only keep the zip)
         shutil.rmtree(output_dir)
@@ -427,8 +431,8 @@ async def convert_pdf_to_images(
 
 @router.post("/images-to-pdf", response_model=PDFProcessingResponse)
 async def convert_images_to_pdf(
-    files: List[UploadFile] = File(..., description="Image files to convert to PDF"),
-    page_size: Optional[str] = Form(
+    files: list[UploadFile] = File(..., description="Image files to convert to PDF"),
+    page_size: str | None = Form(
         None, description="Page size (A4, Letter, Legal) or None to use image size"
     ),
 ):
@@ -467,7 +471,7 @@ async def convert_images_to_pdf(
         output_path = TEMP_DIR / output_filename
 
         # Convert images to PDF
-        result = images_to_pdf(input_paths, output_path, page_size)
+        result = await asyncio.to_thread(images_to_pdf, input_paths, output_path, page_size)
 
         if not result.success:
             raise HTTPException(status_code=500, detail=result.message)

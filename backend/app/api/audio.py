@@ -2,6 +2,7 @@
 Audio processing API endpoints
 """
 
+import asyncio
 from pathlib import Path
 
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
@@ -15,38 +16,9 @@ from app.services.audio_service import (
     merge_audio,
 )
 from app.utils.file_handler import delete_file, generate_unique_filename, save_upload_file
+from app.utils.validators import validate_audio_format
 
 router = APIRouter(prefix="/audio", tags=["Audio"])
-
-
-def validate_audio_format(filename: str) -> bool:
-    """
-    Validate if the uploaded file is a supported audio format
-
-    Args:
-        filename: Name of the uploaded file
-
-    Returns:
-        True if format is supported, False otherwise
-    """
-    if not filename:
-        return False
-
-    supported_formats = {
-        ".mp3",
-        ".wav",
-        ".flac",
-        ".ogg",
-        ".aac",
-        ".m4a",
-        ".wma",
-        ".opus",
-        ".mp4",  # Can contain audio
-        ".m4v",  # Can contain audio
-    }
-
-    file_ext = Path(filename).suffix.lower()
-    return file_ext in supported_formats
 
 
 @router.post("/convert", response_model=AudioProcessingResponse)
@@ -98,12 +70,8 @@ async def convert_audio_endpoint(
         output_filename = generate_unique_filename(f"{base_name}.{output_format}")
         output_path = TEMP_DIR / output_filename
 
-        result = convert_audio(
-            input_path=input_path,
-            output_path=output_path,
-            output_format=output_format,
-            quality=quality,
-            bitrate=bitrate,
+        result = await asyncio.to_thread(
+            convert_audio, input_path, output_path, output_format, quality, bitrate
         )
 
         if not result.success:
@@ -175,11 +143,8 @@ async def compress_audio_endpoint(
         output_filename = generate_unique_filename(f"{base_name}_compressed.{output_ext}")
         output_path = TEMP_DIR / output_filename
 
-        result = compress_audio(
-            input_path=input_path,
-            output_path=output_path,
-            quality=quality,
-            target_bitrate=target_bitrate,
+        result = await asyncio.to_thread(
+            compress_audio, input_path, output_path, quality, target_bitrate
         )
 
         if not result.success:
@@ -250,12 +215,8 @@ async def merge_audio_endpoint(
         output_filename = generate_unique_filename(f"{base_name}_merged.{output_format}")
         output_path = TEMP_DIR / output_filename
 
-        result = merge_audio(
-            input_paths=input_paths,
-            output_path=output_path,
-            output_format=output_format,
-            quality=quality,
-            bitrate=bitrate,
+        result = await asyncio.to_thread(
+            merge_audio, input_paths, output_path, output_format, quality, bitrate
         )
 
         if not result.success:
@@ -289,7 +250,7 @@ async def get_audio_metadata_endpoint(
         # Save uploaded file
         input_path = await save_upload_file(file)
 
-        result = extract_audio_metadata(input_path=input_path)
+        result = await asyncio.to_thread(extract_audio_metadata, input_path)
 
         if not result.success:
             raise HTTPException(status_code=500, detail=result.message)

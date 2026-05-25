@@ -4,7 +4,6 @@ Tests for JSON validator service
 
 import json
 
-from app.models.json_validator import JSONValidationResponse
 from app.services.json_validator_service import validate_json
 
 

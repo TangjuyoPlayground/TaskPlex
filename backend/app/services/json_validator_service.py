@@ -3,7 +3,6 @@ JSON validation service
 """
 
 import json
-from typing import List
 
 from app.models.json_validator import JSONError, JSONValidationResponse
 

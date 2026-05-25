@@ -2,7 +2,7 @@
 Barcode generation models
 """
 
-from typing import Literal, Optional
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
@@ -22,16 +22,16 @@ class BarcodeRequest(BaseModel):
         "code128",
         description="Type of barcode to generate",
     )
-    width: Optional[float] = Field(
+    width: float | None = Field(
         1.0,
         description="Width of the barcode bars in mm (default: 1.0, recommended: 1.0-2.0 for mobile scanning)",
         ge=0.5,
         le=10.0,
     )
-    height: Optional[float] = Field(
+    height: float | None = Field(
         50.0, description="Height of the barcode in mm (default: 50.0)", ge=10.0, le=200.0
     )
-    add_checksum: Optional[bool] = Field(
+    add_checksum: bool | None = Field(
         True, description="Add checksum digit if supported by barcode type (default: True)"
     )
 
@@ -41,5 +41,5 @@ class BarcodeResponse(BaseModel):
 
     success: bool
     message: str
-    barcode_url: Optional[str] = None
-    filename: Optional[str] = None
+    barcode_url: str | None = None
+    filename: str | None = None

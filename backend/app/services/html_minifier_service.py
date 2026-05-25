@@ -2,8 +2,6 @@
 HTML minification service
 """
 
-import re
-
 from app.models.html_minifier import HTMLMinifierResponse
 from app.services.code_minifier_service import _minify_html
 

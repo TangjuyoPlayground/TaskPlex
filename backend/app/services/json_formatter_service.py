@@ -3,7 +3,6 @@ JSON formatting and minification service
 """
 
 import json
-import re
 
 from app.models.json_formatter import JSONFormatterResponse
 

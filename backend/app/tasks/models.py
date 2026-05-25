@@ -5,7 +5,6 @@ Task models for background processing
 from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum
-from typing import Any, Optional
 import uuid
 
 
@@ -40,14 +39,14 @@ class TaskResult:
     """Result of a completed task"""
 
     success: bool = False
-    download_url: Optional[str] = None
-    filename: Optional[str] = None
-    original_size: Optional[int] = None
-    processed_size: Optional[int] = None
-    compression_ratio: Optional[float] = None
-    message: Optional[str] = None
-    error: Optional[str] = None
-    total_pages: Optional[int] = None  # For PDF operations
+    download_url: str | None = None
+    filename: str | None = None
+    original_size: int | None = None
+    processed_size: int | None = None
+    compression_ratio: float | None = None
+    message: str | None = None
+    error: str | None = None
+    total_pages: int | None = None  # For PDF operations
 
     def to_dict(self) -> dict:
         result = {
@@ -74,7 +73,7 @@ class Task:
     task_type: str = ""
     status: TaskStatus = TaskStatus.PENDING
     progress: TaskProgress = field(default_factory=TaskProgress)
-    result: Optional[TaskResult] = None
+    result: TaskResult | None = None
     created_at: datetime = field(default_factory=datetime.now)
     updated_at: datetime = field(default_factory=datetime.now)
     metadata: dict = field(default_factory=dict)

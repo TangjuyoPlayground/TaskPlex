@@ -2,7 +2,7 @@
 Video processing models
 """
 
-from typing import Literal, Optional
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
@@ -30,20 +30,18 @@ class VideoProcessingResponse(BaseModel):
     success: bool
     message: str
     filename: str
-    download_url: Optional[str] = None
-    original_size: Optional[int] = None
-    processed_size: Optional[int] = None
-    compression_ratio: Optional[float] = None
+    download_url: str | None = None
+    original_size: int | None = None
+    processed_size: int | None = None
+    compression_ratio: float | None = None
 
 
 class VideoToGifRequest(BaseModel):
     """Request model for converting video to GIF"""
 
     start_time: float = Field(default=0.0, ge=0, description="Start time in seconds")
-    duration: Optional[float] = Field(
-        default=None, gt=0, description="Duration in seconds (optional)"
-    )
-    width: Optional[int] = Field(default=None, ge=32, le=3840, description="Target width in pixels")
+    duration: float | None = Field(default=None, gt=0, description="Duration in seconds (optional)")
+    width: int | None = Field(default=None, ge=32, le=3840, description="Target width in pixels")
     fps: int = Field(default=12, ge=1, le=60, description="Frames per second for GIF")
     loop: bool = Field(default=True, description="Whether the GIF should loop")
 

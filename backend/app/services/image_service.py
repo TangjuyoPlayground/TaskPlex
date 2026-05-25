@@ -11,6 +11,22 @@ from app.models.image import ColorExtractionResponse, ColorInfo, ImageProcessing
 from app.utils.file_handler import calculate_compression_ratio, get_file_size
 
 
+def _flatten_to_rgb(img: Image.Image, background=(255, 255, 255)) -> Image.Image:
+    """
+    Return an RGB copy of `img`, compositing any alpha channel over a
+    solid background. No-op for images already in RGB mode.
+
+    JPEG doesn't support transparency, so every JPEG save path needs this.
+    """
+    if img.mode == "RGB":
+        return img
+    if img.mode == "RGBA":
+        rgb = Image.new("RGB", img.size, background)
+        rgb.paste(img, mask=img.split()[3])
+        return rgb
+    return img.convert("RGB")
+
+
 def compress_image(
     input_path: Path, output_path: Path, quality: str = "medium"
 ) -> ImageProcessingResponse:
@@ -31,11 +47,8 @@ def compress_image(
 
         # Open and compress image
         with Image.open(input_path) as img:
-            # Convert RGBA to RGB if saving as JPEG
-            if output_path.suffix.lower() in [".jpg", ".jpeg"] and img.mode == "RGBA":
-                rgb_img = Image.new("RGB", img.size, (255, 255, 255))
-                rgb_img.paste(img, mask=img.split()[3] if len(img.split()) == 4 else None)
-                img = rgb_img
+            if output_path.suffix.lower() in [".jpg", ".jpeg"]:
+                img = _flatten_to_rgb(img)
 
             # Get dimensions
             dimensions = {"width": img.width, "height": img.height}
@@ -97,11 +110,8 @@ def convert_image(
 
         # Open and convert image
         with Image.open(input_path) as img:
-            # Convert RGBA to RGB if saving as JPEG
-            if output_format.lower() in ["jpg", "jpeg"] and img.mode == "RGBA":
-                rgb_img = Image.new("RGB", img.size, (255, 255, 255))
-                rgb_img.paste(img, mask=img.split()[3] if len(img.split()) == 4 else None)
-                img = rgb_img
+            if output_format.lower() in ["jpg", "jpeg"]:
+                img = _flatten_to_rgb(img)
 
             # Get dimensions
             dimensions = {"width": img.width, "height": img.height}
@@ -161,9 +171,6 @@ def rotate_image(input_path: Path, output_path: Path, angle: int) -> ImageProces
 
         # Open and rotate image
         with Image.open(input_path) as img:
-            # Get original dimensions
-            original_dimensions = {"width": img.width, "height": img.height}
-
             # Rotate image (expand=True to avoid cropping)
             rotated_img = img.rotate(-angle, expand=True)
 
@@ -172,18 +179,8 @@ def rotate_image(input_path: Path, output_path: Path, angle: int) -> ImageProces
 
             # Preserve original format
             output_format = img.format or "PNG"
-            if output_format == "JPEG":
-                # Convert RGBA to RGB if saving as JPEG
-                if rotated_img.mode == "RGBA":
-                    rgb_img = Image.new("RGB", rotated_img.size, (255, 255, 255))
-                    rgb_img.paste(
-                        rotated_img,
-                        mask=rotated_img.split()[3] if len(rotated_img.split()) == 4 else None,
-                    )
-                    rotated_img = rgb_img
-
-            # Save rotated image
             if output_format in ["JPEG", "JPG"]:
+                rotated_img = _flatten_to_rgb(rotated_img)
                 rotated_img.save(output_path, format=output_format, quality=95, optimize=True)
             else:
                 rotated_img.save(output_path, format=output_format, optimize=True)
@@ -290,12 +287,8 @@ def adjust_image(
                 work = ImageEnhance.Color(work).enhance(saturation)
 
             output_format = img.format or "PNG"
-            if output_format in ["JPEG", "JPG"] and work.mode == "RGBA":
-                rgb_img = Image.new("RGB", work.size, (255, 255, 255))
-                rgb_img.paste(work, mask=work.split()[3] if len(work.split()) == 4 else None)
-                work = rgb_img
-
             if output_format in ["JPEG", "JPG"]:
+                work = _flatten_to_rgb(work)
                 work.save(output_path, format=output_format, quality=95, optimize=True)
             else:
                 work.save(output_path, format=output_format, optimize=True)
@@ -417,8 +410,6 @@ def resize_image(
 
         # Open and resize image
         with Image.open(input_path) as img:
-            # Get original dimensions
-            original_dimensions = {"width": img.width, "height": img.height}
             original_width, original_height = img.size
 
             # Calculate target dimensions
@@ -457,18 +448,8 @@ def resize_image(
 
             # Preserve original format
             output_format = img.format or "PNG"
-            if output_format == "JPEG":
-                # Convert RGBA to RGB if saving as JPEG
-                if resized_img.mode == "RGBA":
-                    rgb_img = Image.new("RGB", resized_img.size, (255, 255, 255))
-                    rgb_img.paste(
-                        resized_img,
-                        mask=resized_img.split()[3] if len(resized_img.split()) == 4 else None,
-                    )
-                    resized_img = rgb_img
-
-            # Save resized image
             if output_format in ["JPEG", "JPG"]:
+                resized_img = _flatten_to_rgb(resized_img)
                 resized_img.save(output_path, format=output_format, quality=95, optimize=True)
             else:
                 resized_img.save(output_path, format=output_format, optimize=True)
@@ -531,18 +512,8 @@ def flip_image(
 
             # Preserve original format
             output_format = img.format or "PNG"
-            if output_format == "JPEG":
-                # Convert RGBA to RGB if saving as JPEG
-                if flipped_img.mode == "RGBA":
-                    rgb_img = Image.new("RGB", flipped_img.size, (255, 255, 255))
-                    rgb_img.paste(
-                        flipped_img,
-                        mask=flipped_img.split()[3] if len(flipped_img.split()) == 4 else None,
-                    )
-                    flipped_img = rgb_img
-
-            # Save flipped image
             if output_format in ["JPEG", "JPG"]:
+                flipped_img = _flatten_to_rgb(flipped_img)
                 flipped_img.save(output_path, format=output_format, quality=95, optimize=True)
             else:
                 flipped_img.save(output_path, format=output_format, optimize=True)
@@ -622,18 +593,7 @@ def create_collage(
         for img_path in image_paths:
             try:
                 with Image.open(img_path) as img:
-                    # Convert to RGB if necessary
-                    if img.mode != "RGB":
-                        rgb_img = Image.new("RGB", img.size, (255, 255, 255))
-                        if img.mode == "RGBA":
-                            rgb_img.paste(
-                                img, mask=img.split()[3] if len(img.split()) == 4 else None
-                            )
-                        else:
-                            rgb_img.paste(img)
-                        images.append(rgb_img.copy())
-                    else:
-                        images.append(img.copy())
+                    images.append(_flatten_to_rgb(img).copy())
             except Exception as e:
                 return ImageProcessingResponse(
                     success=False,
@@ -757,9 +717,6 @@ def create_icon(
                     rgba_img = Image.new("RGBA", img.size, (255, 255, 255, 255))
                     rgba_img.paste(img)
                     img = rgba_img
-
-            # Get original dimensions
-            original_dimensions = {"width": img.width, "height": img.height}
 
             # Resize image to square (ICO files typically use square icons)
             icon_img = img.resize((size, size), Image.LANCZOS)

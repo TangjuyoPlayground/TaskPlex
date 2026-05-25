@@ -2,7 +2,7 @@
 Image processing models
 """
 
-from typing import Literal, Optional
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
@@ -30,11 +30,11 @@ class ImageProcessingResponse(BaseModel):
     success: bool
     message: str
     filename: str
-    download_url: Optional[str] = None
-    original_size: Optional[int] = None
-    processed_size: Optional[int] = None
-    compression_ratio: Optional[float] = None
-    dimensions: Optional[dict] = None
+    download_url: str | None = None
+    original_size: int | None = None
+    processed_size: int | None = None
+    compression_ratio: float | None = None
+    dimensions: dict | None = None
 
 
 class ColorInfo(BaseModel):

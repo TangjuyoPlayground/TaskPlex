@@ -3,9 +3,8 @@ Word counter service
 """
 
 import re
-from typing import List
 
-from app.models.word_counter import WordCounterRequest, WordCounterResponse
+from app.models.word_counter import WordCounterResponse
 
 
 def count_words(text: str) -> WordCounterResponse:

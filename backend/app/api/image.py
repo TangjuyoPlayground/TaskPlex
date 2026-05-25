@@ -2,6 +2,7 @@
 Image processing API endpoints
 """
 
+import asyncio
 from pathlib import Path
 
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
@@ -55,8 +56,8 @@ async def compress_image_endpoint(
         output_filename = generate_unique_filename(f"compressed_{file.filename}")
         output_path = TEMP_DIR / output_filename
 
-        # Compress image
-        result = compress_image(input_path, output_path, quality)
+        # Compress image (Pillow is sync — offload off the event loop)
+        result = await asyncio.to_thread(compress_image, input_path, output_path, quality)
 
         if not result.success:
             raise HTTPException(status_code=500, detail=result.message)
@@ -101,7 +102,9 @@ async def convert_image_endpoint(
         output_path = TEMP_DIR / output_filename
 
         # Convert image
-        result = convert_image(input_path, output_path, output_format, quality)
+        result = await asyncio.to_thread(
+            convert_image, input_path, output_path, output_format, quality
+        )
 
         if not result.success:
             raise HTTPException(status_code=500, detail=result.message)
@@ -138,7 +141,7 @@ async def extract_colors_endpoint(
         input_path = await save_upload_file(file)
 
         # Extract colors
-        result = extract_colors(input_path, max_colors=max_colors)
+        result = await asyncio.to_thread(extract_colors, input_path, max_colors)
 
         if not result.success:
             raise HTTPException(status_code=500, detail=result.message)
@@ -182,7 +185,7 @@ async def rotate_image_endpoint(
         output_path = TEMP_DIR / output_filename
 
         # Rotate image
-        result = rotate_image(input_path, output_path, angle)
+        result = await asyncio.to_thread(rotate_image, input_path, output_path, angle)
 
         if not result.success:
             raise HTTPException(status_code=500, detail=result.message)
@@ -247,13 +250,14 @@ async def resize_image_endpoint(
         output_path = TEMP_DIR / output_filename
 
         # Resize image
-        result = resize_image(
+        result = await asyncio.to_thread(
+            resize_image,
             input_path,
             output_path,
-            width=width,
-            height=height,
-            maintain_aspect_ratio=maintain_aspect_ratio,
-            resample=resample.lower(),
+            width,
+            height,
+            maintain_aspect_ratio,
+            resample.lower(),
         )
 
         if not result.success:
@@ -306,12 +310,8 @@ async def adjust_image_endpoint(
         output_path = TEMP_DIR / output_filename
 
         # Adjust image
-        result = adjust_image(
-            input_path,
-            output_path,
-            brightness=brightness,
-            contrast=contrast,
-            saturation=saturation,
+        result = await asyncio.to_thread(
+            adjust_image, input_path, output_path, brightness, contrast, saturation
         )
 
         if not result.success:
@@ -353,7 +353,7 @@ async def filter_image_endpoint(
         output_filename = generate_unique_filename(f"filtered_{file.filename}")
         output_path = TEMP_DIR / output_filename
 
-        result = apply_filter(input_path, output_path, filter_name)
+        result = await asyncio.to_thread(apply_filter, input_path, output_path, filter_name)
 
         if not result.success:
             raise HTTPException(status_code=500, detail=result.message)
@@ -396,7 +396,7 @@ async def flip_image_endpoint(
         output_path = TEMP_DIR / output_filename
 
         # Flip image
-        result = flip_image(input_path, output_path, direction)
+        result = await asyncio.to_thread(flip_image, input_path, output_path, direction)
 
         if not result.success:
             raise HTTPException(status_code=500, detail=result.message)
@@ -448,7 +448,7 @@ async def create_collage_endpoint(
         raise HTTPException(
             status_code=400,
             detail="Invalid image_order format. Use comma-separated integers (e.g., '0,1,2,3')",
-        )
+        ) from None
 
     if len(order_list) != total_cells:
         raise HTTPException(
@@ -478,7 +478,9 @@ async def create_collage_endpoint(
         output_path = TEMP_DIR / output_filename
 
         # Create collage
-        result = create_collage(input_paths, output_path, rows, cols, order_list)
+        result = await asyncio.to_thread(
+            create_collage, input_paths, output_path, rows, cols, order_list
+        )
 
         if not result.success:
             raise HTTPException(status_code=500, detail=result.message)
@@ -524,7 +526,7 @@ async def create_icon_endpoint(
         output_path = TEMP_DIR / output_filename
 
         # Create icon
-        result = create_icon(input_path, output_path, size)
+        result = await asyncio.to_thread(create_icon, input_path, output_path, size)
 
         if not result.success:
             raise HTTPException(status_code=500, detail=result.message)

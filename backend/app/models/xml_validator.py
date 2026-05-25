@@ -2,8 +2,6 @@
 XML validator models
 """
 
-from typing import List, Optional
-
 from pydantic import BaseModel, Field
 
 
@@ -11,8 +9,8 @@ class XMLError(BaseModel):
     """XML validation error"""
 
     message: str
-    line: Optional[int] = None
-    column: Optional[int] = None
+    line: int | None = None
+    column: int | None = None
 
 
 class XMLValidationRequest(BaseModel):
@@ -27,4 +25,4 @@ class XMLValidationResponse(BaseModel):
     success: bool
     message: str
     valid: bool
-    errors: List[XMLError] = []
+    errors: list[XMLError] = []

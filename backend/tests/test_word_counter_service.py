@@ -2,7 +2,6 @@
 Tests for word counter service
 """
 
-from app.models.word_counter import WordCounterRequest
 from app.services.word_counter_service import count_words
 
 

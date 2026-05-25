@@ -2,8 +2,6 @@
 Tests for QR code generation endpoint
 """
 
-from pathlib import Path
-
 from fastapi.testclient import TestClient
 
 from app.config import TEMP_DIR

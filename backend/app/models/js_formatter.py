@@ -4,13 +4,6 @@ JavaScript formatter models
 
 from pydantic import BaseModel, Field
 
-try:
-    import jsbeautifier
-
-    BEAUTIFIER_AVAILABLE = True
-except ImportError:
-    BEAUTIFIER_AVAILABLE = False
-
 
 class JSFormatterRequest(BaseModel):
     """Request model for JavaScript formatting"""

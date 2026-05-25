@@ -7,7 +7,7 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from app.tasks.models import Task, TaskProgress, TaskResult, TaskStatus
+from app.tasks.models import TaskResult, TaskStatus
 from app.tasks.store import TaskStore
 
 

@@ -2,8 +2,6 @@
 Text extractor models for keywords, emails, and URLs
 """
 
-from typing import List, Optional
-
 from pydantic import BaseModel, Field
 
 
@@ -18,7 +16,7 @@ class KeywordExtractorResponse(BaseModel):
 
     success: bool
     message: str
-    keywords: List[str] = []
+    keywords: list[str] = []
     count: int = 0
 
 
@@ -27,7 +25,7 @@ class EmailExtractorResponse(BaseModel):
 
     success: bool
     message: str
-    emails: List[str] = []
+    emails: list[str] = []
     count: int = 0
 
 
@@ -36,5 +34,5 @@ class URLExtractorResponse(BaseModel):
 
     success: bool
     message: str
-    urls: List[str] = []
+    urls: list[str] = []
     count: int = 0

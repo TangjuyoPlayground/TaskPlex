@@ -2,7 +2,6 @@
 Tests for XML validator service
 """
 
-from app.models.xml_validator import XMLValidationResponse
 from app.services.xml_validator_service import validate_xml
 
 

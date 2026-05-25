@@ -2,7 +2,7 @@
 QR Code generation and reading API endpoints
 """
 
-from pathlib import Path
+import asyncio
 
 from fastapi import APIRouter, File, HTTPException, UploadFile
 
@@ -63,8 +63,8 @@ async def read_qrcode_endpoint(
         # Save uploaded file
         input_path = await save_upload_file(file)
 
-        # Read QR code
-        result = read_qrcode(input_path)
+        # Read QR code (Pillow + pyzbar are blocking)
+        result = await asyncio.to_thread(read_qrcode, input_path)
 
         if not result.success:
             raise HTTPException(status_code=400, detail=result.message)

@@ -2,11 +2,9 @@
 Tests for QR code reader service
 """
 
-import io
 from pathlib import Path
 
 from PIL import Image
-import pytest
 import qrcode
 
 from app.config import TEMP_DIR

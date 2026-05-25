@@ -3,9 +3,9 @@ Validation utilities for file formats and inputs
 """
 
 from pathlib import Path
-from typing import List
 
 from app.config import (
+    SUPPORTED_AUDIO_FORMATS,
     SUPPORTED_DOCX_FORMAT,
     SUPPORTED_IMAGE_FORMATS,
     SUPPORTED_PDF_FORMAT,
@@ -13,7 +13,7 @@ from app.config import (
 )
 
 
-def validate_file_format(filename: str, allowed_formats: List[str]) -> bool:
+def validate_file_format(filename: str, allowed_formats: list[str]) -> bool:
     """
     Validate if a file has an allowed format
 
@@ -46,6 +46,13 @@ def validate_pdf_format(filename: str) -> bool:
 def validate_docx_format(filename: str) -> bool:
     """Validate if a file is a DOCX document"""
     return validate_file_format(filename, SUPPORTED_DOCX_FORMAT)
+
+
+def validate_audio_format(filename: str) -> bool:
+    """Validate if a file is a supported audio format"""
+    if not filename:
+        return False
+    return validate_file_format(filename, SUPPORTED_AUDIO_FORMATS)
 
 
 def get_file_extension(filename: str) -> str:

@@ -2,8 +2,6 @@
 Tests for gradient generator service
 """
 
-import pytest
-
 from app.models.gradient_generator import GradientGeneratorRequest, GradientType
 from app.services.gradient_generator_service import generate_gradient
 

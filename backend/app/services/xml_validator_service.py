@@ -2,7 +2,6 @@
 XML validation service
 """
 
-from typing import List
 import xml.etree.ElementTree as ET
 from xml.parsers.expat import ExpatError
 

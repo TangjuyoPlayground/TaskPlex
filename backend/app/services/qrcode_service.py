@@ -2,9 +2,6 @@
 QR Code generation service
 """
 
-import io
-from pathlib import Path
-
 import qrcode
 from qrcode.constants import ERROR_CORRECT_H, ERROR_CORRECT_L, ERROR_CORRECT_M, ERROR_CORRECT_Q
 

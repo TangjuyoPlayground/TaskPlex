@@ -5,7 +5,6 @@ Uses Tesseract OCR with progress updates for real-time feedback
 
 import asyncio
 from pathlib import Path
-from typing import Optional
 
 try:
     from pdf2image import convert_from_path

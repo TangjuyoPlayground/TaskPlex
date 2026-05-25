@@ -2,8 +2,6 @@
 Models for HTML validation.
 """
 
-from typing import List, Optional
-
 from pydantic import BaseModel, Field
 
 
@@ -11,9 +9,9 @@ class HTMLError(BaseModel):
     """Represents a validation issue found in HTML content."""
 
     message: str
-    line: Optional[int] = None
-    column: Optional[int] = None
-    context: Optional[str] = None
+    line: int | None = None
+    column: int | None = None
+    context: str | None = None
 
 
 class HTMLValidationRequest(BaseModel):
@@ -28,5 +26,5 @@ class HTMLValidationResponse(BaseModel):
     success: bool
     message: str
     valid: bool
-    errors: List[HTMLError]
-    warnings: Optional[List[str]] = None
+    errors: list[HTMLError]
+    warnings: list[str] | None = None

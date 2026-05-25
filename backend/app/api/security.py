@@ -2,6 +2,7 @@
 API routes for security features (file encryption/decryption)
 """
 
+import asyncio
 from pathlib import Path
 
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
@@ -42,8 +43,8 @@ async def encrypt_file_endpoint(
         output_filename = generate_unique_filename(f"{base_name}.encrypted")
         output_path = TEMP_DIR / output_filename
 
-        # Encrypt file
-        result = encrypt_file(input_path, output_path, password)
+        # Encrypt file (PBKDF2 + file read are blocking — offload)
+        result = await asyncio.to_thread(encrypt_file, input_path, output_path, password)
 
         if not result.success:
             raise HTTPException(status_code=500, detail=result.message)
@@ -87,7 +88,7 @@ async def decrypt_file_endpoint(
         output_path = TEMP_DIR / output_filename
 
         # Decrypt file
-        result = decrypt_file(input_path, output_path, password)
+        result = await asyncio.to_thread(decrypt_file, input_path, output_path, password)
 
         if not result.success:
             # Check if it's a password error (client error) or server error
@@ -133,8 +134,8 @@ async def hash_file_endpoint(
         # Save uploaded file
         input_path = await save_upload_file(file)
 
-        # Calculate hash
-        result = hash_file(input_path, algo_lower, uppercase)
+        # Calculate hash (file-wide digest is blocking — offload)
+        result = await asyncio.to_thread(hash_file, input_path, algo_lower, uppercase)
 
         if not result.success:
             raise HTTPException(status_code=500, detail=result.message)

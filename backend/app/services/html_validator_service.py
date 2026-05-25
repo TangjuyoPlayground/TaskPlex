@@ -3,7 +3,6 @@ HTML validation service.
 """
 
 from html.parser import HTMLParser
-from typing import List, Tuple
 
 from app.models.html_validator import HTMLError, HTMLValidationResponse
 
@@ -30,8 +29,8 @@ class _SimpleHTMLValidator(HTMLParser):
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
-        self.stack: List[Tuple[str, Tuple[int, int]]] = []
-        self.errors: List[HTMLError] = []
+        self.stack: list[tuple[str, tuple[int, int]]] = []
+        self.errors: list[HTMLError] = []
 
     def handle_starttag(self, tag: str, attrs) -> None:  # type: ignore[override]
         if tag in self.void_elements:

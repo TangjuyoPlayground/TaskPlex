@@ -3,7 +3,6 @@ Python validation service
 """
 
 import ast
-from typing import List
 
 from app.models.py_validator import PyError, PyValidationResponse
 

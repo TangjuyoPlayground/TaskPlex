@@ -2,8 +2,6 @@
 Unit conversion models
 """
 
-from typing import Optional
-
 from pydantic import BaseModel, Field
 
 
@@ -22,6 +20,6 @@ class UnitConversionResponse(BaseModel):
     message: str
     original_value: float
     original_unit: str
-    converted_value: Optional[float] = None
-    converted_unit: Optional[str] = None
-    conversion_formula: Optional[str] = None
+    converted_value: float | None = None
+    converted_unit: str | None = None
+    conversion_formula: str | None = None

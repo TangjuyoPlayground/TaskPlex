@@ -3,11 +3,9 @@ Tests for QR code reader API endpoints
 """
 
 import io
-from pathlib import Path
 
 from fastapi.testclient import TestClient
 from PIL import Image
-import pytest
 import qrcode
 
 from app.main import app

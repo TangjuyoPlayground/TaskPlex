@@ -3,7 +3,6 @@ Palette generator models
 """
 
 from enum import Enum
-from typing import List, Optional
 
 from pydantic import BaseModel, Field
 
@@ -35,7 +34,7 @@ class ColorInfo(BaseModel):
     hex: str
     rgb: str
     hsl: str
-    name: Optional[str] = None
+    name: str | None = None
 
 
 class PaletteGeneratorResponse(BaseModel):
@@ -43,6 +42,6 @@ class PaletteGeneratorResponse(BaseModel):
 
     success: bool
     message: str
-    colors: List[ColorInfo] = []
-    scheme: Optional[str] = None
-    base_color: Optional[str] = None
+    colors: list[ColorInfo] = []
+    scheme: str | None = None
+    base_color: str | None = None

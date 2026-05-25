@@ -2,8 +2,6 @@
 Tests for number converter service
 """
 
-import pytest
-
 from app.services.number_converter_service import convert_number
 
 

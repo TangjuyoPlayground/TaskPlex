@@ -2,11 +2,9 @@
 Tests for extract_colors endpoint
 """
 
-from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 from fastapi.testclient import TestClient
-import pytest
 
 from app.main import app
 

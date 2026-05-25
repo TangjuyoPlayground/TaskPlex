@@ -6,7 +6,6 @@ from __future__ import annotations
 
 import colorsys
 import re
-from typing import Tuple
 
 from app.models.color import (
     ColorComponents,
@@ -31,7 +30,7 @@ def clamp_rgb(value: float) -> int:
     return int(max(0, min(255, round(value))))
 
 
-def parse_hex(value: str) -> Tuple[int, int, int]:
+def parse_hex(value: str) -> tuple[int, int, int]:
     match = HEX_PATTERN.match(value.strip())
     if not match:
         raise ValueError("Invalid HEX value")
@@ -47,7 +46,7 @@ def parse_hex(value: str) -> Tuple[int, int, int]:
     return r, g, b
 
 
-def parse_rgb(value: str) -> Tuple[int, int, int]:
+def parse_rgb(value: str) -> tuple[int, int, int]:
     match = RGB_PATTERN.match(value.strip())
     if not match:
         raise ValueError("Invalid RGB value")
@@ -59,7 +58,7 @@ def parse_rgb(value: str) -> Tuple[int, int, int]:
     return r, g, b
 
 
-def parse_hsl(value: str) -> Tuple[int, int, int]:
+def parse_hsl(value: str) -> tuple[int, int, int]:
     match = HSL_PATTERN.match(value.strip())
     if not match:
         raise ValueError("Invalid HSL value")
@@ -76,13 +75,13 @@ def parse_hsl(value: str) -> Tuple[int, int, int]:
     return clamp_rgb(r_f * 255), clamp_rgb(g_f * 255), clamp_rgb(b_f * 255)
 
 
-def rgb_to_hsl(r: int, g: int, b: int) -> Tuple[float, float, float]:
+def rgb_to_hsl(r: int, g: int, b: int) -> tuple[float, float, float]:
     """Convert RGB to HSL (degrees, percentages)."""
     h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
     return h * 360, s * 100, l * 100
 
 
-def rgb_to_cmyk(r: int, g: int, b: int) -> Tuple[float, float, float, float]:
+def rgb_to_cmyk(r: int, g: int, b: int) -> tuple[float, float, float, float]:
     """Convert RGB to CMYK percentages."""
     if (r, g, b) == (0, 0, 0):
         return 0.0, 0.0, 0.0, 100.0
@@ -99,7 +98,7 @@ def rgb_to_cmyk(r: int, g: int, b: int) -> Tuple[float, float, float, float]:
     return c * 100, m * 100, y * 100, k * 100
 
 
-def detect_and_parse(color_value: str) -> tuple[Tuple[int, int, int], str]:
+def detect_and_parse(color_value: str) -> tuple[tuple[int, int, int], str]:
     """Detect the format and return RGB tuple + format name."""
     normalized = color_value.strip()
 

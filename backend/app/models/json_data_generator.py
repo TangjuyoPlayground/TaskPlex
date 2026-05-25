@@ -2,7 +2,7 @@
 JSON data generator models
 """
 
-from typing import Any, Optional
+from typing import Any
 
 from pydantic import BaseModel, Field
 
@@ -28,5 +28,5 @@ class JSONDataGeneratorResponse(BaseModel):
 
     success: bool
     message: str
-    generated_data: Optional[list[dict[str, Any]]] = None
-    count: Optional[int] = None
+    generated_data: list[dict[str, Any]] | None = None
+    count: int | None = None

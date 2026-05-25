@@ -2,12 +2,14 @@
 PDF processing service using pypdf and PyMuPDF
 """
 
+import logging
 from pathlib import Path
-from typing import List, Optional
 
 import fitz  # PyMuPDF
 from PIL import Image
 from pypdf import PdfReader, PdfWriter
+
+logger = logging.getLogger(__name__)
 
 try:
     from pdf2image import convert_from_path
@@ -18,10 +20,11 @@ except ImportError:
     OCR_AVAILABLE = False
 
 from app.models.pdf import PDFInfoResponse, PDFProcessingResponse
+from app.services.image_service import _flatten_to_rgb
 from app.utils.file_handler import get_file_size
 
 
-def get_pdf_info(input_path: Path) -> Optional[PDFInfoResponse]:
+def get_pdf_info(input_path: Path) -> PDFInfoResponse | None:
     """
     Get information about a PDF file
     """
@@ -48,13 +51,13 @@ def get_pdf_info(input_path: Path) -> Optional[PDFInfoResponse]:
             encrypted=encrypted,
             metadata=meta_dict,
         )
-    except Exception as e:
-        print(f"Error reading PDF info: {e}")
+    except Exception:
+        logger.exception("Error reading PDF info from %s", input_path)
         return None
 
 
 # ... (rest of the functions: merge_pdfs, compress_pdf, split_pdf, reorganize_pdf - keep existing)
-def merge_pdfs(input_paths: List[Path], output_path: Path) -> PDFProcessingResponse:
+def merge_pdfs(input_paths: list[Path], output_path: Path) -> PDFProcessingResponse:
     """
     Merge multiple PDF files into one
 
@@ -150,8 +153,8 @@ def compress_pdf(input_path: Path, output_path: Path) -> PDFProcessingResponse:
 def split_pdf(
     input_path: Path,
     output_dir: Path,
-    pages: Optional[List[int]] = None,
-    page_ranges: Optional[List[str]] = None,
+    pages: list[int] | None = None,
+    page_ranges: list[str] | None = None,
 ) -> PDFProcessingResponse:
     """
     Split a PDF file into multiple files
@@ -231,7 +234,7 @@ def split_pdf(
 
 
 def reorganize_pdf(
-    input_path: Path, output_path: Path, page_order: List[int]
+    input_path: Path, output_path: Path, page_order: list[int]
 ) -> PDFProcessingResponse:
     """
     Reorganize PDF pages according to specified order
@@ -578,7 +581,7 @@ def pdf_to_images(
 
 
 def images_to_pdf(
-    image_paths: List[Path], output_path: Path, page_size: Optional[str] = None
+    image_paths: list[Path], output_path: Path, page_size: str | None = None
 ) -> PDFProcessingResponse:
     """
     Convert multiple images to a single PDF
@@ -598,25 +601,12 @@ def images_to_pdf(
                 message="No images provided",
             )
 
-        # Open all images
+        # Open all images (PDF doesn't support RGBA — flatten to RGB)
         images = []
         for img_path in image_paths:
             try:
                 img = Image.open(img_path)
-                # Convert to RGB if necessary (PDF doesn't support RGBA)
-                if img.mode in ("RGBA", "LA", "P"):
-                    rgb_img = Image.new("RGB", img.size, (255, 255, 255))
-                    if img.mode == "P":
-                        img = img.convert("RGBA")
-                    if img.mode in ("RGBA", "LA"):
-                        rgb_img.paste(img, mask=img.split()[-1] if img.mode == "RGBA" else None)
-                    else:
-                        rgb_img.paste(img)
-                    img = rgb_img
-                elif img.mode != "RGB":
-                    img = img.convert("RGB")
-
-                images.append(img)
+                images.append(_flatten_to_rgb(img))
             except Exception as e:
                 return PDFProcessingResponse(
                     success=False,

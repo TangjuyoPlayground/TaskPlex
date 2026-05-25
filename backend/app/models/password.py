@@ -1,5 +1,3 @@
-from typing import List
-
 from pydantic import BaseModel, Field
 
 
@@ -32,5 +30,5 @@ class PasswordCheckResponse(BaseModel):
     has_uppercase: bool
     has_digits: bool
     has_symbols: bool
-    suggestions: List[str] = []
+    suggestions: list[str] = []
     entropy: float

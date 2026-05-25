@@ -3,42 +3,24 @@ Video processing service using FFmpeg
 """
 
 from pathlib import Path
-import subprocess
-from typing import Optional
+import tempfile
 
 import ffmpeg
 
 from app.config import VIDEO_COMPRESSION_PRESETS
 from app.models.video import VideoProcessingResponse
+from app.services._ffmpeg import get_available_h264_encoder
 from app.utils.file_handler import calculate_compression_ratio, get_file_size
 
-
-def get_available_h264_encoder():
-    """
-    Detect available H.264 encoder on the system
-    Returns the best available encoder in order of preference
-    """
-    # Simplified list of common encoders
-    encoders = [
-        "libx264",  # Most common, best quality
-        "libopenh264",  # Open source alternative
-        "h264_vaapi",  # Linux hardware encoder
-    ]
-
-    try:
-        # Get list of available encoders from ffmpeg
-        result = subprocess.run(["ffmpeg", "-encoders"], capture_output=True, text=True)
-        available_encoders = result.stdout
-
-        # Find first available encoder
-        for encoder in encoders:
-            if encoder in available_encoders:
-                return encoder
-
-        # If none found, return None
-        return None
-    except Exception:
-        return None
+__all__ = [
+    "get_available_h264_encoder",
+    "compress_video",
+    "convert_video",
+    "rotate_video",
+    "extract_audio",
+    "video_to_gif",
+    "merge_videos",
+]
 
 
 def compress_video(
@@ -353,8 +335,8 @@ def video_to_gif(
     input_path: Path,
     output_path: Path,
     start_time: float = 0.0,
-    duration: Optional[float] = None,
-    width: Optional[int] = None,
+    duration: float | None = None,
+    width: int | None = None,
     fps: int = 12,
     loop: bool = True,
 ) -> VideoProcessingResponse:
@@ -483,16 +465,19 @@ def merge_videos(
         # Calculate total original size
         total_original_size = sum(get_file_size(path) for path in input_paths)
 
-        # Create concat file for FFmpeg concat demuxer
-        # This is the most reliable method for merging videos
-        concat_file = output_path.parent / f"concat_{output_path.stem}.txt"
+        # Create concat file for FFmpeg concat demuxer.
+        # Use the system temp dir so the app-level periodic cleanup (which
+        # only scans TEMP_DIR) can't delete it mid-encode.
         try:
-            with open(concat_file, "w") as f:
+            tmp = tempfile.NamedTemporaryFile(
+                mode="w", suffix=".txt", prefix="ffmpeg_concat_", delete=False
+            )
+            with tmp as f:
                 for input_path in input_paths:
-                    # Use absolute path and escape single quotes
                     abs_path = input_path.resolve()
                     escaped_path = str(abs_path).replace("'", "'\\''")
                     f.write(f"file '{escaped_path}'\n")
+            concat_file = Path(tmp.name)
         except Exception as e:
             return VideoProcessingResponse(
                 success=False,

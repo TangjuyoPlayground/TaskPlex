@@ -4,8 +4,6 @@ Unit tests for file hash service
 
 from pathlib import Path
 
-import pytest
-
 from app.services.hash_service import hash_file
 
 

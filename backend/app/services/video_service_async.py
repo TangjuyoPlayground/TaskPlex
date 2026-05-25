@@ -4,35 +4,41 @@ Uses FFmpeg with progress parsing for real-time updates
 """
 
 import asyncio
-import os
 from pathlib import Path
-import re
 import subprocess
-from typing import Callable, Optional
+import tempfile
 
 from app.config import VIDEO_COMPRESSION_PRESETS
+from app.services._ffmpeg import get_available_h264_encoder
 from app.tasks.models import TaskResult, TaskStatus
 from app.tasks.store import task_store
 from app.utils.file_handler import calculate_compression_ratio, get_file_size
 
+__all__ = [
+    "get_available_h264_encoder",
+    "get_video_duration",
+    "compress_video_with_progress",
+    "convert_video_with_progress",
+    "merge_videos_with_progress",
+]
 
-def get_available_h264_encoder() -> Optional[str]:
-    """Detect available H.264 encoder on the system"""
-    encoders = ["libx264", "libopenh264", "h264_vaapi"]
 
+def _is_cancelled(task_id: str) -> bool:
+    """True if the task has been marked CANCELLED in the store."""
+    task = task_store.get_task(task_id)
+    return bool(task and task.status == TaskStatus.CANCELLED)
+
+
+async def _kill_process(process: asyncio.subprocess.Process) -> None:
+    """Best-effort kill of an FFmpeg subprocess; swallow OS errors."""
     try:
-        result = subprocess.run(["ffmpeg", "-encoders"], capture_output=True, text=True)
-        available_encoders = result.stdout
-
-        for encoder in encoders:
-            if encoder in available_encoders:
-                return encoder
-        return None
+        process.kill()
+        await process.wait()
     except Exception:
-        return None
+        pass
 
 
-def get_video_duration(input_path: Path) -> Optional[float]:
+def get_video_duration(input_path: Path) -> float | None:
     """Get video duration in seconds using ffprobe"""
     try:
         result = subprocess.run(
@@ -127,6 +133,11 @@ async def compress_video_with_progress(
         # Parse progress from stdout
         current_time = 0
         while True:
+            if _is_cancelled(task_id):
+                await _kill_process(process)
+                task_store.cancel_task(task_id)
+                return TaskResult(success=False, error="Task cancelled")
+
             line = await process.stdout.readline()
             if not line:
                 break
@@ -151,6 +162,10 @@ async def compress_video_with_progress(
 
         # Wait for process to complete
         _, stderr = await process.communicate()
+
+        if _is_cancelled(task_id):
+            task_store.cancel_task(task_id)
+            return TaskResult(success=False, error="Task cancelled")
 
         if process.returncode != 0:
             error_msg = stderr.decode() if stderr else "FFmpeg error"
@@ -242,6 +257,11 @@ async def convert_video_with_progress(
         )
 
         while True:
+            if _is_cancelled(task_id):
+                await _kill_process(process)
+                task_store.cancel_task(task_id)
+                return TaskResult(success=False, error="Task cancelled")
+
             line = await process.stdout.readline()
             if not line:
                 break
@@ -263,6 +283,10 @@ async def convert_video_with_progress(
                 break
 
         _, stderr = await process.communicate()
+
+        if _is_cancelled(task_id):
+            task_store.cancel_task(task_id)
+            return TaskResult(success=False, error="Task cancelled")
 
         if process.returncode != 0:
             error_msg = stderr.decode() if stderr else "FFmpeg error"
@@ -330,14 +354,18 @@ async def merge_videos_with_progress(
         if not total_duration:
             total_duration = 100  # Fallback
 
-        # Create concat file for FFmpeg concat demuxer
-        concat_file = output_path.parent / f"concat_{output_path.stem}.txt"
+        # Create concat file in the system temp dir so the app's periodic
+        # cleanup (which only scans TEMP_DIR) can't delete it mid-encode.
         try:
-            with open(concat_file, "w") as f:
+            tmp = tempfile.NamedTemporaryFile(
+                mode="w", suffix=".txt", prefix="ffmpeg_concat_", delete=False
+            )
+            with tmp as f:
                 for input_path in input_paths:
                     abs_path = input_path.resolve()
                     escaped_path = str(abs_path).replace("'", "'\\''")
                     f.write(f"file '{escaped_path}'\n")
+            concat_file = Path(tmp.name)
         except Exception as e:
             task_store.fail_task(task_id, f"Error creating concat file: {str(e)}")
             return TaskResult(success=False, error=f"Error creating concat file: {str(e)}")
@@ -371,22 +399,11 @@ async def merge_videos_with_progress(
             try:
                 _, stderr = await process.communicate()
             except asyncio.CancelledError:
-                # Kill the process if task is cancelled
-                try:
-                    process.kill()
-                    await process.wait()
-                except Exception:
-                    pass
+                await _kill_process(process)
                 raise
 
-            # Check if task was cancelled
-            task = task_store.get_task(task_id)
-            if task and task.status == TaskStatus.CANCELLED:
-                try:
-                    process.kill()
-                    await process.wait()
-                except Exception:
-                    pass
+            if _is_cancelled(task_id):
+                await _kill_process(process)
                 task_store.cancel_task(task_id)
                 return TaskResult(success=False, error="Task cancelled")
 
@@ -463,14 +480,8 @@ async def merge_videos_with_progress(
             # Parse progress from stdout
             current_time = 0
             while True:
-                # Check if task was cancelled
-                task = task_store.get_task(task_id)
-                if task and task.status == TaskStatus.CANCELLED:
-                    try:
-                        process.kill()
-                        await process.wait()
-                    except Exception:
-                        pass
+                if _is_cancelled(task_id):
+                    await _kill_process(process)
                     task_store.cancel_task(task_id)
                     return TaskResult(success=False, error="Task cancelled")
 
@@ -500,17 +511,10 @@ async def merge_videos_with_progress(
             try:
                 _, stderr = await process.communicate()
             except asyncio.CancelledError:
-                # Kill the process if task is cancelled
-                try:
-                    process.kill()
-                    await process.wait()
-                except Exception:
-                    pass
+                await _kill_process(process)
                 raise
 
-            # Check if task was cancelled after process completion
-            task = task_store.get_task(task_id)
-            if task and task.status == TaskStatus.CANCELLED:
+            if _is_cancelled(task_id):
                 task_store.cancel_task(task_id)
                 return TaskResult(success=False, error="Task cancelled")
 
