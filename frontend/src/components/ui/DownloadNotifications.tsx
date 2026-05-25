@@ -1,46 +1,18 @@
-import React, { useCallback, useState, useEffect } from 'react';
-import { Download, X, CheckCircle, AlertCircle, Loader2, FolderOpen } from 'lucide-react';
+import React, { useCallback } from 'react';
+import { Download, X, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useDownloadNotifications, type DownloadNotification } from '../../contexts/DownloadNotificationContext';
-
-// Check if running in Tauri - more reliable detection
-const checkIsTauri = (): boolean => {
-  try {
-    return typeof window !== 'undefined' && 
-           ('__TAURI_INTERNALS__' in window || '__TAURI__' in window);
-  } catch {
-    return false;
-  }
-};
-
-// Open Downloads folder using Tauri shell plugin
-const openDownloadsFolder = async (): Promise<boolean> => {
-  try {
-    const { open } = await import('@tauri-apps/plugin-shell');
-    const { downloadDir } = await import('@tauri-apps/api/path');
-    const downloadsPath = await downloadDir();
-    await open(downloadsPath);
-    return true;
-  } catch (error) {
-    console.error('Failed to open downloads folder:', error);
-    return false;
-  }
-};
 
 interface NotificationItemProps {
   notification: DownloadNotification;
   onDismiss: () => void;
   onRedownload: () => void;
-  onOpenFolder: () => void;
-  canOpenFolder: boolean;
 }
 
 const NotificationItem: React.FC<NotificationItemProps> = ({
   notification,
   onDismiss,
   onRedownload,
-  onOpenFolder,
-  canOpenFolder,
 }) => {
   const { t } = useTranslation();
 
@@ -96,21 +68,9 @@ const NotificationItem: React.FC<NotificationItemProps> = ({
               <Download className="w-3.5 h-3.5" />
               {t('download.redownload')}
             </button>
-            {canOpenFolder ? (
-              <button
-                onClick={onOpenFolder}
-                className="inline-flex items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400 
-                  hover:text-emerald-700 dark:hover:text-emerald-300 hover:underline transition-colors cursor-pointer"
-              >
-                <FolderOpen className="w-3.5 h-3.5" />
-                {t('download.savedToDownloads')}
-              </button>
-            ) : (
-              <span className="inline-flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
-                <FolderOpen className="w-3.5 h-3.5" />
+            <span className="inline-flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
                 {t('download.savedToDownloads')}
               </span>
-            )}
           </div>
         )}
       </div>
@@ -128,33 +88,14 @@ const NotificationItem: React.FC<NotificationItemProps> = ({
 
 export const DownloadNotifications: React.FC = () => {
   const { notifications, removeNotification } = useDownloadNotifications();
-  const [canOpenFolder, setCanOpenFolder] = useState(false);
-
-  // Check Tauri availability after component mounts (ensures window is fully loaded)
-  useEffect(() => {
-    // Small delay to ensure Tauri internals are injected
-    const timer = setTimeout(() => {
-      setCanOpenFolder(checkIsTauri());
-    }, 100);
-    return () => clearTimeout(timer);
-  }, []);
 
   const handleRedownload = useCallback((notification: DownloadNotification) => {
-    // Create a temporary link and trigger download
     const link = document.createElement('a');
     link.href = notification.downloadUrl;
     link.download = notification.filename;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-  }, []);
-
-  const handleOpenFolder = useCallback(async () => {
-    const success = await openDownloadsFolder();
-    if (!success) {
-      // If opening folder failed, disable the button
-      setCanOpenFolder(false);
-    }
   }, []);
 
   if (notifications.length === 0) return null;
@@ -167,8 +108,6 @@ export const DownloadNotifications: React.FC = () => {
           notification={notification}
           onDismiss={() => removeNotification(notification.id)}
           onRedownload={() => handleRedownload(notification)}
-          onOpenFolder={handleOpenFolder}
-          canOpenFolder={canOpenFolder}
         />
       ))}
     </div>

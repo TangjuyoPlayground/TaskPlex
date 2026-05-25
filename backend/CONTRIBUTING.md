@@ -1,14 +1,14 @@
-# Contributing to AnyTools API
+# Contributing to TaskPlex
 
-Thank you for your interest in contributing to AnyTools API! This document provides guidelines for contributing to the project.
+Thank you for your interest in contributing to TaskPlex! This document provides guidelines for contributing to the project.
 
 ## Getting Started
 
 1. **Fork the repository** on GitHub
 2. **Clone your fork** locally:
    ```bash
-   git clone https://github.com/your-username/AnyTools.git
-   cd AnyTools
+   git clone https://github.com/your-username/TaskPlex.git
+   cd TaskPlex
    ```
 3. **Create a virtual environment** and install dependencies:
    ```bash
@@ -171,5 +171,5 @@ If you have questions about contributing, feel free to:
 - Check existing issues and pull requests
 - Review the project documentation
 
-Thank you for contributing to AnyTools API! 🚀
+Thank you for contributing to TaskPlex! 🚀
 

@@ -9,7 +9,6 @@ import { FavoritesProvider } from './contexts/FavoritesContext';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { DownloadNotificationProvider } from './contexts/DownloadNotificationContext';
 import { HotkeysProvider } from './contexts/HotkeysContext';
-import { ProfilesProvider } from './contexts/ProfilesContext';
 import { DownloadNotifications } from './components/ui';
 import { getAllModules } from './config/modules';
 
@@ -224,43 +223,41 @@ function App() {
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
-        <ProfilesProvider>
-          <ThemeProvider>
-            <FavoritesProvider>
-              <DownloadNotificationProvider>
-                <BrowserRouter>
-                  <HotkeysProvider>
-                  <Suspense fallback={<LoadingFallback />}>
-                    <Routes>
-                      <Route path="/" element={<Layout />}>
-                        <Route index element={<HomeDashboard />} />
-                        
-                        {/* Dynamically generate routes from module registry */}
-                        {allModules.map((module) => {
-                          // Get the component for this module (either implemented or placeholder)
-                          const Component = componentMap[module.id] || PlaceholderScreen;
-                          
-                          return (
-                            <Route 
-                              key={module.id} 
-                              path={module.path} 
-                              element={<Component />} 
-                            />
-                          );
-                        })}
+        <ThemeProvider>
+          <FavoritesProvider>
+            <DownloadNotificationProvider>
+              <BrowserRouter>
+                <HotkeysProvider>
+                <Suspense fallback={<LoadingFallback />}>
+                  <Routes>
+                    <Route path="/" element={<Layout />}>
+                      <Route index element={<HomeDashboard />} />
 
-                        <Route path="settings" element={<SettingsScreen />} />
-                      </Route>
-                    </Routes>
-                  </Suspense>
-                  {/* Download notifications toast */}
-                  <DownloadNotifications />
-                  </HotkeysProvider>
-                </BrowserRouter>
-              </DownloadNotificationProvider>
-            </FavoritesProvider>
-          </ThemeProvider>
-        </ProfilesProvider>
+                      {/* Dynamically generate routes from module registry */}
+                      {allModules.map((module) => {
+                        // Get the component for this module (either implemented or placeholder)
+                        const Component = componentMap[module.id] || PlaceholderScreen;
+
+                        return (
+                          <Route
+                            key={module.id}
+                            path={module.path}
+                            element={<Component />}
+                          />
+                        );
+                      })}
+
+                      <Route path="settings" element={<SettingsScreen />} />
+                    </Route>
+                  </Routes>
+                </Suspense>
+                {/* Download notifications toast */}
+                <DownloadNotifications />
+                </HotkeysProvider>
+              </BrowserRouter>
+            </DownloadNotificationProvider>
+          </FavoritesProvider>
+        </ThemeProvider>
         {/* Devtools only in development */}
         <ReactQueryDevtools initialIsOpen={false} />
       </QueryClientProvider>

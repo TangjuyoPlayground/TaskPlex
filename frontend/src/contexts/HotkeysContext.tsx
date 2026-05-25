@@ -2,9 +2,7 @@ import { createContext, useContext, useState, useEffect, useCallback } from 'rea
 import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { parseHotkeyFromString, hotkeyToString, type Hotkey } from '../utils/hotkeyParser';
-import { useProfiles } from './ProfilesContext';
-
-export type HotkeyAction = 
+export type HotkeyAction =
   | { type: 'navigate'; path: string }
   | { type: 'focus_search' }
   | { type: 'custom'; id: string };
@@ -16,7 +14,7 @@ export interface HotkeyBinding {
   label: string; // User-friendly label (e.g., "Open Video Compress")
 }
 
-const STORAGE_KEY_BASE = 'taskplex_hotkeys';
+const STORAGE_KEY = 'taskplex_hotkeys';
 
 // Default hotkeys
 const DEFAULT_HOTKEYS: HotkeyBinding[] = [
@@ -40,47 +38,34 @@ const HotkeysContext = createContext<HotkeysContextType | undefined>(undefined);
 
 export function HotkeysProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
-  const { getProfileStorageKey } = useProfiles();
-  const [hotkeys, setHotkeys] = useState<HotkeyBinding[]>(DEFAULT_HOTKEYS);
-
-  // Load hotkeys from localStorage on mount and when profile changes
-  useEffect(() => {
-    const storageKey = getProfileStorageKey(STORAGE_KEY_BASE);
+  const [hotkeys, setHotkeys] = useState<HotkeyBinding[]>(() => {
     try {
-      const stored = localStorage.getItem(storageKey);
+      const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
         const parsed = JSON.parse(stored);
-        // Convert string hotkeys back to Hotkey objects
-        const bindings: HotkeyBinding[] = parsed.map((item: { id: string; action: HotkeyAction; hotkeyString?: string; hotkey?: Hotkey; label: string }) => ({
+        return parsed.map((item: { id: string; action: HotkeyAction; hotkeyString?: string; hotkey?: Hotkey; label: string }) => ({
           ...item,
           hotkey: (item.hotkeyString ? parseHotkeyFromString(item.hotkeyString) : null) || item.hotkey || { ctrl: false, key: '' },
         }));
-        // Use setTimeout to avoid synchronous setState in effect
-        setTimeout(() => setHotkeys(bindings), 0);
-      } else {
-        // Reset to defaults if no stored hotkeys for this profile
-        setTimeout(() => setHotkeys(DEFAULT_HOTKEYS), 0);
       }
     } catch (error) {
       console.error('Failed to load hotkeys from storage:', error);
-      setTimeout(() => setHotkeys(DEFAULT_HOTKEYS), 0);
     }
-  }, [getProfileStorageKey]);
+    return DEFAULT_HOTKEYS;
+  });
 
   // Save hotkeys to localStorage whenever they change
   useEffect(() => {
-    const storageKey = getProfileStorageKey(STORAGE_KEY_BASE);
     try {
-      // Convert Hotkey objects to strings for storage
       const toStore = hotkeys.map(binding => ({
         ...binding,
         hotkeyString: hotkeyToString(binding.hotkey),
       }));
-      localStorage.setItem(storageKey, JSON.stringify(toStore));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(toStore));
     } catch (error) {
       console.error('Failed to save hotkeys to storage:', error);
     }
-  }, [hotkeys, getProfileStorageKey]);
+  }, [hotkeys]);
 
   // Handle hotkey execution
   const executeAction = useCallback((action: HotkeyAction) => {

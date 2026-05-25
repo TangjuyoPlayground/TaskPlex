@@ -3,24 +3,9 @@ import { defineConfig, configDefaults } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 
-// Environment configuration
-const testEnv = process.env.TEST_ENV || 'web';
-const testPlatform = process.env.TEST_PLATFORM || 'linux';
-
-// Configuration based on test environment
-const getSetupFiles = () => {
-  const baseSetup = './src/setupTests.ts';
-  
-  if (testEnv === 'tauri') {
-    return [baseSetup, './src/__tests__/setup/tauri.setup.ts'];
-  }
-  
-  return [baseSetup];
-};
-
 export default defineConfig({
   plugins: [react()],
-  
+
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
@@ -39,15 +24,9 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'jsdom',
-    setupFiles: getSetupFiles(),
+    setupFiles: './src/setupTests.ts',
     css: true,
-    
-    // Environment variables for tests
-    env: {
-      TEST_ENV: testEnv,
-      TEST_PLATFORM: testPlatform,
-    },
-    
+
     // Test file patterns
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
     exclude: [
@@ -55,14 +34,13 @@ export default defineConfig({
       'src/__tests__/e2e/**',
       'src/__tests__/benchmark/**',
     ],
-    
+
     // Coverage configuration
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html', 'lcov'],
       exclude: [
         'node_modules/',
-        'src-tauri/',
         '**/*.d.ts',
         '**/*.config.*',
         '**/mockData',

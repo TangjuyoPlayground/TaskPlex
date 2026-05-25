@@ -5,13 +5,10 @@ import { renderHook, act, waitFor } from '@testing-library/react';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import React from 'react';
 import { FavoritesProvider, useFavorites } from '../../../contexts/FavoritesContext';
-import { ProfilesProvider } from '../../../contexts/ProfilesContext';
 
 // Wrapper component for the hook
 const wrapper = ({ children }: { children: React.ReactNode }) => (
-  <ProfilesProvider>
-    <FavoritesProvider>{children}</FavoritesProvider>
-  </ProfilesProvider>
+  <FavoritesProvider>{children}</FavoritesProvider>
 );
 
 describe('useFavorites', () => {
@@ -120,8 +117,7 @@ describe('useFavorites', () => {
       await new Promise(resolve => setTimeout(resolve, 10));
     });
     
-    // localStorage key is now scoped by profile (default profile)
-    const stored = localStorage.getItem('taskplex_favorites_profile_default');
+    const stored = localStorage.getItem('taskplex_favorites');
     expect(stored).toBe(JSON.stringify(['pdf-compress']));
   });
 
@@ -134,14 +130,12 @@ describe('useFavorites', () => {
       await new Promise(resolve => setTimeout(resolve, 10));
     });
     
-    // localStorage key is now scoped by profile (default profile)
-    const stored = localStorage.getItem('taskplex_sidebar_collapsed_profile_default');
+    const stored = localStorage.getItem('taskplex_sidebar_collapsed');
     expect(stored).toBe('true');
   });
 
   it('loads favorites from localStorage on init', async () => {
-    // Pre-populate localStorage with profile-scoped key
-    localStorage.setItem('taskplex_favorites_profile_default', JSON.stringify(['video-compress', 'pdf-merge']));
+    localStorage.setItem('taskplex_favorites', JSON.stringify(['video-compress', 'pdf-merge']));
     
     const { result } = renderHook(() => useFavorites(), { wrapper });
     
@@ -152,8 +146,7 @@ describe('useFavorites', () => {
   });
 
   it('loads sidebar collapsed state from localStorage on init', async () => {
-    // Pre-populate localStorage with profile-scoped key
-    localStorage.setItem('taskplex_sidebar_collapsed_profile_default', 'true');
+    localStorage.setItem('taskplex_sidebar_collapsed', 'true');
     
     const { result } = renderHook(() => useFavorites(), { wrapper });
     
