@@ -39,9 +39,7 @@ def minify_json_code(json_str: str) -> JSONMinifierResponse:
         result_size = len(minified)
 
         compression_ratio = (
-            ((original_size - result_size) / original_size * 100)
-            if original_size > 0
-            else 0.0
+            ((original_size - result_size) / original_size * 100) if original_size > 0 else 0.0
         )
 
         return JSONMinifierResponse(
