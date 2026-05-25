@@ -26,8 +26,8 @@ def test_minify_css_success():
     if response.status_code == 200:
         data = response.json()
         assert data["success"] is True
-        assert "minified_css" in data
-        assert data["minified_size"] <= data["original_size"]
+        assert "result" in data
+        assert data["result_size"] <= data["original_size"]
         assert "compression_ratio" in data
 
 

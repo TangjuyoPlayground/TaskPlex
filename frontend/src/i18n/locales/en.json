@@ -80,8 +80,7 @@
     "organizePdfDesc": "Rearrange, delete or rotate pages in your PDF files.",
     "convertImage": "Convert Image",
     "convertImageDesc": "Transform images to PNG, JPG, WEBP formats in seconds.",
-    "new": "New",
-    "comingSoon": "Coming Soon"
+    "new": "New"
   },
   "settings": {
     "title": "Settings",
@@ -1129,12 +1128,11 @@
   "codeFormatter": {
     "title": "Code Formatter",
     "description": "Format and beautify code in multiple languages",
-    "inputCode": "Input Code",
-    "codePlaceholder": "Paste your code here...",
-    "formattedCode": "Formatted Code",
-    "formattedPlaceholder": "Formatted code will appear here...",
+    "inputLabel": "Input Code",
+    "inputPlaceholder": "Paste your code here...",
+    "outputLabel": "Formatted Code",
+    "outputPlaceholder": "Formatted code will appear here...",
     "language": {
-      "label": "Language",
       "auto": "Auto-detect",
       "javascript": "JavaScript",
       "json": "JSON",
@@ -1148,92 +1146,90 @@
     "tab": "Tab",
     "wrapLineLength": "Wrap Line Length",
     "noWrap": "No wrap",
-    "formatting": "Formatting...",
-    "formatBtn": "Format Code",
-    "characters": "characters"
+    "actionInProgress": "Formatting...",
+    "actionLabel": "Format Code",
+    "sizeUnit": "characters",
+    "sizeOriginal": "Original Size",
+    "sizeResult": "Result Size",
+    "languageLabel": "Language"
   },
   "cssMinifier": {
     "title": "CSS Minifier",
     "description": "Minify CSS code to reduce file size",
-    "inputCSS": "Input CSS",
-    "cssPlaceholder": "Paste your CSS code here...",
-    "minifiedCSS": "Minified CSS",
-    "minifiedPlaceholder": "Minified CSS will appear here...",
-    "minifying": "Minifying...",
-    "minifyBtn": "Minify CSS",
-    "originalSize": "Original Size",
-    "minifiedSize": "Minified Size",
+    "inputLabel": "Input CSS",
+    "inputPlaceholder": "Paste your CSS code here...",
+    "outputLabel": "Minified CSS",
+    "outputPlaceholder": "Minified CSS will appear here...",
+    "actionInProgress": "Minifying...",
+    "actionLabel": "Minify CSS",
+    "sizeOriginal": "Original Size",
+    "sizeResult": "Minified Size",
     "compressionRatio": "Compression Ratio",
-    "characters": "characters",
-    "bytes": "bytes"
+    "sizeUnit": "bytes"
   },
   "jsMinifier": {
     "title": "JavaScript Minifier",
     "description": "Minify JavaScript code to reduce file size",
-    "inputJS": "Input JavaScript",
-    "jsPlaceholder": "Paste your JavaScript code here...",
-    "minifiedJS": "Minified JavaScript",
-    "minifiedPlaceholder": "Minified JavaScript will appear here...",
-    "minifying": "Minifying...",
-    "minifyBtn": "Minify JavaScript",
-    "originalSize": "Original Size",
-    "minifiedSize": "Minified Size",
+    "inputLabel": "Input JavaScript",
+    "inputPlaceholder": "Paste your JavaScript code here...",
+    "outputLabel": "Minified JavaScript",
+    "outputPlaceholder": "Minified JavaScript will appear here...",
+    "actionInProgress": "Minifying...",
+    "actionLabel": "Minify JavaScript",
+    "sizeOriginal": "Original Size",
+    "sizeResult": "Minified Size",
     "compressionRatio": "Compression Ratio",
-    "characters": "characters",
-    "bytes": "bytes"
+    "sizeUnit": "bytes"
   },
   "jsonFormatter": {
     "title": "JSON Formatter",
     "description": "Format and beautify JSON code",
-    "inputJSON": "Input JSON",
-    "jsonPlaceholder": "Paste your JSON code here...",
-    "formattedJSON": "Formatted JSON",
-    "formattedPlaceholder": "Formatted JSON will appear here...",
+    "inputLabel": "Input JSON",
+    "inputPlaceholder": "Paste your JSON code here...",
+    "outputLabel": "Formatted JSON",
+    "outputPlaceholder": "Formatted JSON will appear here...",
     "indentSize": "Indent Size",
-    "formatting": "Formatting...",
-    "formatBtn": "Format JSON",
-    "originalSize": "Original Size",
-    "resultSize": "Result Size",
-    "characters": "characters",
-    "bytes": "bytes"
+    "actionInProgress": "Formatting...",
+    "actionLabel": "Format JSON",
+    "sizeOriginal": "Original Size",
+    "sizeResult": "Result Size",
+    "sizeUnit": "bytes"
   },
   "jsonMinifier": {
     "title": "JSON Minifier",
     "description": "Minify JSON code to reduce file size",
-    "inputJSON": "Input JSON",
-    "jsonPlaceholder": "Paste your JSON code here...",
-    "minifiedJSON": "Minified JSON",
-    "minifiedPlaceholder": "Minified JSON will appear here...",
-    "minifying": "Minifying...",
-    "minifyBtn": "Minify JSON",
-    "originalSize": "Original Size",
-    "minifiedSize": "Minified Size",
+    "inputLabel": "Input JSON",
+    "inputPlaceholder": "Paste your JSON code here...",
+    "outputLabel": "Minified JSON",
+    "outputPlaceholder": "Minified JSON will appear here...",
+    "actionInProgress": "Minifying...",
+    "actionLabel": "Minify JSON",
+    "sizeOriginal": "Original Size",
+    "sizeResult": "Minified Size",
     "compressionRatio": "Compression Ratio",
-    "characters": "characters",
-    "bytes": "bytes"
+    "sizeUnit": "bytes"
   },
   "xmlFormatter": {
     "title": "XML Formatter",
     "description": "Format and beautify XML code",
-    "inputXML": "Input XML",
-    "xmlPlaceholder": "Paste your XML code here...",
-    "formattedXML": "Formatted XML",
-    "formattedPlaceholder": "Formatted XML will appear here...",
+    "inputLabel": "Input XML",
+    "inputPlaceholder": "Paste your XML code here...",
+    "outputLabel": "Formatted XML",
+    "outputPlaceholder": "Formatted XML will appear here...",
     "indentSize": "Indent Size",
-    "formatting": "Formatting...",
-    "formatBtn": "Format XML",
-    "originalSize": "Original Size",
-    "resultSize": "Result Size",
-    "characters": "characters",
-    "bytes": "bytes"
+    "actionInProgress": "Formatting...",
+    "actionLabel": "Format XML",
+    "sizeOriginal": "Original Size",
+    "sizeResult": "Result Size",
+    "sizeUnit": "bytes"
   },
   "codeMinifier": {
     "title": "Code Minifier",
     "description": "Minify code in multiple languages (HTML, CSS, JS, JSON, XML)",
-    "inputCode": "Input Code",
-    "codePlaceholder": "Paste your code here...",
-    "minifiedCode": "Minified Code",
-    "minifiedPlaceholder": "Minified code will appear here...",
+    "inputLabel": "Input Code",
+    "inputPlaceholder": "Paste your code here...",
+    "outputLabel": "Minified Code",
+    "outputPlaceholder": "Minified code will appear here...",
     "languageLabel": "Language",
     "language": {
       "auto": "Auto-detect",
@@ -1243,90 +1239,93 @@
       "json": "JSON",
       "xml": "XML"
     },
-    "minifying": "Minifying...",
-    "minifyBtn": "Minify Code",
-    "originalSize": "Original Size",
-    "minifiedSize": "Minified Size",
+    "actionInProgress": "Minifying...",
+    "actionLabel": "Minify Code",
+    "sizeOriginal": "Original Size",
+    "sizeResult": "Minified Size",
     "compressionRatio": "Compression Ratio",
-    "characters": "characters",
-    "bytes": "bytes"
+    "sizeUnit": "bytes"
   },
   "htmlFormatter": {
     "title": "HTML Formatter",
     "description": "Format and beautify HTML code",
-    "inputHTML": "Input HTML",
-    "htmlPlaceholder": "Paste your HTML code here...",
-    "formattedHTML": "Formatted HTML",
-    "formattedPlaceholder": "Formatted HTML will appear here...",
+    "inputLabel": "Input HTML",
+    "inputPlaceholder": "Paste your HTML code here...",
+    "outputLabel": "Formatted HTML",
+    "outputPlaceholder": "Formatted HTML will appear here...",
     "indentSize": "Indent Size",
     "indentChar": "Indent Character",
     "space": "Space",
     "tab": "Tab",
-    "formatting": "Formatting...",
-    "formatBtn": "Format HTML",
-    "characters": "characters"
+    "actionInProgress": "Formatting...",
+    "actionLabel": "Format HTML",
+    "sizeUnit": "characters",
+    "sizeOriginal": "Original Size",
+    "sizeResult": "Result Size"
   },
   "htmlMinifier": {
     "title": "HTML Minifier",
     "description": "Minify HTML code to reduce file size",
-    "inputHTML": "Input HTML",
-    "htmlPlaceholder": "Paste your HTML code here...",
-    "minifiedHTML": "Minified HTML",
-    "minifiedPlaceholder": "Minified HTML will appear here...",
-    "minifying": "Minifying...",
-    "minifyBtn": "Minify HTML",
-    "originalSize": "Original Size",
-    "minifiedSize": "Minified Size",
+    "inputLabel": "Input HTML",
+    "inputPlaceholder": "Paste your HTML code here...",
+    "outputLabel": "Minified HTML",
+    "outputPlaceholder": "Minified HTML will appear here...",
+    "actionInProgress": "Minifying...",
+    "actionLabel": "Minify HTML",
+    "sizeOriginal": "Original Size",
+    "sizeResult": "Minified Size",
     "compressionRatio": "Compression Ratio",
-    "characters": "characters",
-    "bytes": "bytes"
+    "sizeUnit": "bytes"
   },
   "cssFormatter": {
     "title": "CSS Formatter",
     "description": "Format and beautify CSS code",
-    "inputCSS": "Input CSS",
-    "cssPlaceholder": "Paste your CSS code here...",
-    "formattedCSS": "Formatted CSS",
-    "formattedPlaceholder": "Formatted CSS will appear here...",
+    "inputLabel": "Input CSS",
+    "inputPlaceholder": "Paste your CSS code here...",
+    "outputLabel": "Formatted CSS",
+    "outputPlaceholder": "Formatted CSS will appear here...",
     "indentSize": "Indent Size",
     "indentChar": "Indent Character",
     "space": "Space",
     "tab": "Tab",
-    "formatting": "Formatting...",
-    "formatBtn": "Format CSS",
-    "characters": "characters"
+    "actionInProgress": "Formatting...",
+    "actionLabel": "Format CSS",
+    "sizeUnit": "characters",
+    "sizeOriginal": "Original Size",
+    "sizeResult": "Result Size"
   },
   "jsFormatter": {
     "title": "JavaScript Formatter",
     "description": "Format and beautify JavaScript code",
-    "inputCode": "Input JavaScript",
+    "inputLabel": "Input JavaScript",
     "codePlaceholder": "Paste your JavaScript code here...",
-    "formattedCode": "Formatted JavaScript",
-    "formattedPlaceholder": "Formatted JavaScript will appear here...",
+    "outputLabel": "Formatted JavaScript",
+    "outputPlaceholder": "Formatted JavaScript will appear here...",
     "indentSize": "Indent Size",
     "indentChar": "Indent Character",
     "space": "Space",
     "tab": "Tab",
     "wrapLineLength": "Wrap Line Length",
     "noWrap": "No wrap",
-    "formatting": "Formatting...",
-    "formatBtn": "Format JavaScript",
-    "characters": "characters"
+    "actionInProgress": "Formatting...",
+    "actionLabel": "Format JavaScript",
+    "sizeUnit": "characters",
+    "sizeOriginal": "Original Size",
+    "sizeResult": "Result Size"
   },
   "xmlMinifier": {
     "title": "XML Minifier",
     "description": "Minify XML code to reduce file size",
-    "inputXML": "Input XML",
-    "xmlPlaceholder": "Paste your XML code here...",
-    "minifiedXML": "Minified XML",
-    "minifiedPlaceholder": "Minified XML will appear here...",
-    "minifying": "Minifying...",
-    "minifyBtn": "Minify XML",
-    "originalSize": "Original Size",
-    "minifiedSize": "Minified Size",
+    "inputLabel": "Input XML",
+    "inputPlaceholder": "Paste your XML code here...",
+    "outputLabel": "Minified XML",
+    "outputPlaceholder": "Minified XML will appear here...",
+    "actionInProgress": "Minifying...",
+    "actionLabel": "Minify XML",
+    "sizeOriginal": "Original Size",
+    "sizeResult": "Minified Size",
     "compressionRatio": "Compression Ratio",
-    "characters": "characters",
-    "bytes": "bytes"
+    "sizeUnit": "bytes"
   },
   "categories": {
     "all": "All Tools",
@@ -1349,21 +1348,7 @@
     "convert": "Convert",
     "generators": "Generators",
     "text": "Text",
-    "more": "More Tools",
-    "implemented": "Available",
-    "comingSoon": "Coming Soon"
-  },
-  "placeholder": {
-    "comingSoon": "Coming Soon",
-    "comingSoonDesc": "This module is currently under development. We're working hard to bring you amazing features!",
-    "plannedFeatures": "Planned Features",
-    "feature1": "100% local processing",
-    "feature2": "Fast and intuitive interface",
-    "feature3": "Multiple file support",
-    "backToDashboard": "Back to Dashboard",
-    "moduleNotFound": "Module Not Found",
-    "moduleNotFoundDesc": "The requested module doesn't exist.",
-    "helpText": "Have suggestions? Let us know what features you'd like to see!"
+    "more": "More Tools"
   },
   "modules": {
     "video": {
@@ -1586,18 +1571,18 @@
         "title": "Hash Generator",
         "description": "Generate MD5, SHA1, SHA256 hashes"
       },
-    "base64": {
-      "title": "Base64 Encode/Decode",
-      "description": "Encode or decode text in Base64"
-    },
-    "base64Encode": {
-      "title": "Base64 Encoder",
-      "description": "Encode text to Base64"
-    },
-    "base64Decode": {
-      "title": "Base64 Decoder",
-      "description": "Decode Base64 to text"
-    },
+      "base64": {
+        "title": "Base64 Encode/Decode",
+        "description": "Encode or decode text in Base64"
+      },
+      "base64Encode": {
+        "title": "Base64 Encoder",
+        "description": "Encode text to Base64"
+      },
+      "base64Decode": {
+        "title": "Base64 Decoder",
+        "description": "Decode Base64 to text"
+      },
       "urlEncoder": {
         "title": "URL Encoder",
         "description": "Encode and decode URLs"
@@ -1799,8 +1784,7 @@
         "description": "Extract URLs from text"
       }
     },
-    "files": {
-    },
+    "files": {},
     "design": {
       "favicon": {
         "title": "Favicon Generator",
@@ -1870,4 +1854,3 @@
     }
   }
 }
-

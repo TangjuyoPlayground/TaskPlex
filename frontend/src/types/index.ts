@@ -21,6 +21,5 @@ export { toProcessingResult } from './api';
 export type {
   ModuleDefinition,
   ModuleCategory,
-  ModuleStatus,
 } from '../config/modules';
 

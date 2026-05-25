@@ -18,9 +18,9 @@ def test_minify_xml():
     assert response.status_code == 200
     data = response.json()
     assert data["success"] is True
-    assert "minified_xml" in data
+    assert "result" in data
     # Minified should be smaller or equal (sometimes formatting adds whitespace)
-    assert data["minified_length"] <= data["original_length"] or data["original_length"] < 100
+    assert data["result_size"] <= data["original_size"] or data["original_size"] < 100
 
 
 def test_minify_xml_empty():

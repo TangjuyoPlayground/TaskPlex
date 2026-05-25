@@ -16,7 +16,7 @@ class HTMLMinifierResponse(BaseModel):
 
     success: bool
     message: str
-    minified_html: str = None
-    original_length: int = None
-    minified_length: int = None
+    result: str = None
+    original_size: int = None
+    result_size: int = None
     compression_ratio: float = None

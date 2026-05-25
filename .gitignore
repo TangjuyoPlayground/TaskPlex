@@ -36,11 +36,6 @@ frontend/.env.development.local
 frontend/.env.test.local
 frontend/.env.production.local
 
-# Tauri
-frontend/src-tauri/target/
-frontend/src-tauri/binaries/
-frontend/src-tauri/gen/
-
 # Docker
 .docker/
 docker-compose.override.yml

@@ -35,13 +35,13 @@ def minify_code(code: str, language: str = "auto") -> CodeMinifierResponse:
         return CodeMinifierResponse(
             success=False,
             message="Code cannot be empty",
-            minified_code="",
-            original_length=0,
-            minified_length=0,
+            result="",
+            original_size=0,
+            result_size=0,
             compression_ratio=0.0,
         )
 
-    original_length = len(code)
+    original_size = len(code)
 
     try:
         # Auto-detect language if needed
@@ -59,9 +59,9 @@ def minify_code(code: str, language: str = "auto") -> CodeMinifierResponse:
                 return CodeMinifierResponse(
                     success=False,
                     message=f"Invalid JSON: {str(e)}",
-                    minified_code=code,
-                    original_length=original_length,
-                    minified_length=original_length,
+                    result=code,
+                    original_size=original_size,
+                    result_size=original_size,
                     compression_ratio=0.0,
                 )
 
@@ -78,9 +78,9 @@ def minify_code(code: str, language: str = "auto") -> CodeMinifierResponse:
                 return CodeMinifierResponse(
                     success=False,
                     message=f"Invalid XML: {str(e)}",
-                    minified_code=code,
-                    original_length=original_length,
-                    minified_length=original_length,
+                    result=code,
+                    original_size=original_size,
+                    result_size=original_size,
                     compression_ratio=0.0,
                 )
 
@@ -94,9 +94,9 @@ def minify_code(code: str, language: str = "auto") -> CodeMinifierResponse:
                 return CodeMinifierResponse(
                     success=False,
                     message="rcssmin not available. Please install: pip install rcssmin",
-                    minified_code=code,
-                    original_length=original_length,
-                    minified_length=original_length,
+                    result=code,
+                    original_size=original_size,
+                    result_size=original_size,
                     compression_ratio=0.0,
                 )
             minified = rcssmin.cssmin(code)
@@ -107,9 +107,9 @@ def minify_code(code: str, language: str = "auto") -> CodeMinifierResponse:
                 return CodeMinifierResponse(
                     success=False,
                     message="rjsmin not available. Please install: pip install rjsmin",
-                    minified_code=code,
-                    original_length=original_length,
-                    minified_length=original_length,
+                    result=code,
+                    original_size=original_size,
+                    result_size=original_size,
                     compression_ratio=0.0,
                 )
             minified = rjsmin.jsmin(code)
@@ -118,9 +118,9 @@ def minify_code(code: str, language: str = "auto") -> CodeMinifierResponse:
             return CodeMinifierResponse(
                 success=False,
                 message=f"Unsupported language: {language}",
-                minified_code=code,
-                original_length=original_length,
-                minified_length=original_length,
+                result=code,
+                original_size=original_size,
+                result_size=original_size,
                 compression_ratio=0.0,
             )
 
@@ -128,25 +128,25 @@ def minify_code(code: str, language: str = "auto") -> CodeMinifierResponse:
             return CodeMinifierResponse(
                 success=False,
                 message="Failed to minify code",
-                minified_code=code,
-                original_length=original_length,
-                minified_length=original_length,
+                result=code,
+                original_size=original_size,
+                result_size=original_size,
                 compression_ratio=0.0,
             )
 
-        minified_length = len(minified)
+        result_size = len(minified)
         compression_ratio = (
-            ((original_length - minified_length) / original_length * 100)
-            if original_length > 0
+            ((original_size - result_size) / original_size * 100)
+            if original_size > 0
             else 0.0
         )
 
         return CodeMinifierResponse(
             success=True,
             message="Code minified successfully",
-            minified_code=minified,
-            original_length=original_length,
-            minified_length=minified_length,
+            result=minified,
+            original_size=original_size,
+            result_size=result_size,
             compression_ratio=round(compression_ratio, 2),
         )
 
@@ -154,9 +154,9 @@ def minify_code(code: str, language: str = "auto") -> CodeMinifierResponse:
         return CodeMinifierResponse(
             success=False,
             message=f"Error minifying code: {str(e)}",
-            minified_code=code,
-            original_length=original_length,
-            minified_length=original_length,
+            result=code,
+            original_size=original_size,
+            result_size=original_size,
             compression_ratio=0.0,
         )
 

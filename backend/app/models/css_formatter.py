@@ -18,6 +18,6 @@ class CSSFormatterResponse(BaseModel):
 
     success: bool
     message: str
-    formatted_css: str = None
-    original_length: int = None
-    formatted_length: int = None
+    result: str = None
+    original_size: int = None
+    result_size: int = None

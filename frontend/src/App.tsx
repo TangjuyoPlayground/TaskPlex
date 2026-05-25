@@ -83,7 +83,6 @@ const Base64Screen = createLazyComponent(() => import('./pages/Base64Screen'), '
 const Base64EncodeScreen = createLazyComponent(() => import('./pages/Base64EncodeScreen'), 'Base64EncodeScreen');
 const Base64DecodeScreen = createLazyComponent(() => import('./pages/Base64DecodeScreen'), 'Base64DecodeScreen');
 const SettingsScreen = createLazyComponent(() => import('./pages/SettingsScreen'), 'SettingsScreen');
-const PlaceholderScreen = createLazyComponent(() => import('./pages/PlaceholderScreen'), 'PlaceholderScreen');
 const ColorConverterScreen = createLazyComponent(() => import('./pages/ColorConverterScreen'), 'ColorConverterScreen');
 const NumberConverterScreen = createLazyComponent(() => import('./pages/NumberConverterScreen'), 'NumberConverterScreen');
 const LoremIpsumScreen = createLazyComponent(() => import('./pages/LoremIpsumScreen'), 'LoremIpsumScreen');
@@ -235,8 +234,8 @@ function App() {
 
                       {/* Dynamically generate routes from module registry */}
                       {allModules.map((module) => {
-                        // Get the component for this module (either implemented or placeholder)
-                        const Component = componentMap[module.id] || PlaceholderScreen;
+                        const Component = componentMap[module.id];
+                        if (!Component) return null;
 
                         return (
                           <Route

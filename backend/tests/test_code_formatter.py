@@ -20,8 +20,8 @@ def test_format_json():
     assert response.status_code == 200
     data = response.json()
     assert data["success"] is True
-    assert "formatted_code" in data
-    assert "\n" in data["formatted_code"]  # Should be formatted with newlines
+    assert "result" in data
+    assert "\n" in data["result"]  # Should be formatted with newlines
 
 
 def test_format_json_invalid():
@@ -44,7 +44,7 @@ def test_format_xml():
     assert response.status_code == 200
     data = response.json()
     assert data["success"] is True
-    assert "formatted_code" in data
+    assert "result" in data
 
 
 def test_format_javascript():

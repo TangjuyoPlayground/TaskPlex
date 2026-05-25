@@ -10,7 +10,7 @@ def format_literal_newlines(text: str) -> TextFormatResponse:
     Replace literal escape sequences like '\\n' with real newlines.
     """
     try:
-        original_length = len(text)
+        original_size = len(text)
 
         normalized = text.replace("\\r\\n", "\\n")
         formatted = normalized.replace("\\n", "\n")
@@ -18,15 +18,15 @@ def format_literal_newlines(text: str) -> TextFormatResponse:
         return TextFormatResponse(
             success=True,
             message="Text formatted successfully",
-            formatted_text=formatted,
-            original_length=original_length,
-            formatted_length=len(formatted),
+            result=formatted,
+            original_size=original_size,
+            result_size=len(formatted),
         )
     except Exception as exc:
         return TextFormatResponse(
             success=False,
             message=f"Error formatting text: {exc}",
-            formatted_text=None,
-            original_length=None,
-            formatted_length=None,
+            result=None,
+            original_size=None,
+            result_size=None,
         )

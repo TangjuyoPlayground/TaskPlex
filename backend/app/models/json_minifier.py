@@ -16,7 +16,7 @@ class JSONMinifierResponse(BaseModel):
 
     success: bool
     message: str
-    minified_json: str = None
-    original_length: int = None
-    minified_length: int = None
+    result: str = None
+    original_size: int = None
+    result_size: int = None
     compression_ratio: float = None

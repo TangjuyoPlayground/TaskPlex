@@ -18,8 +18,8 @@ def test_minify_html():
     assert response.status_code == 200
     data = response.json()
     assert data["success"] is True
-    assert "minified_html" in data
-    assert data["minified_length"] <= data["original_length"]
+    assert "result" in data
+    assert data["result_size"] <= data["original_size"]
 
 
 def test_minify_html_empty():
@@ -40,4 +40,4 @@ def test_minify_html_with_comments():
     assert response.status_code == 200
     data = response.json()
     assert data["success"] is True
-    assert "<!--" not in data["minified_html"]
+    assert "<!--" not in data["result"]

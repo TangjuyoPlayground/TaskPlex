@@ -22,13 +22,13 @@ def minify_xml(xml_str: str) -> XMLMinifierResponse:
         return XMLMinifierResponse(
             success=False,
             message="XML cannot be empty",
-            minified_xml="",
-            original_length=0,
-            minified_length=0,
+            result="",
+            original_size=0,
+            result_size=0,
             compression_ratio=0.0,
         )
 
-    original_length = len(xml_str)
+    original_size = len(xml_str)
 
     try:
         # Parse XML to validate
@@ -42,20 +42,20 @@ def minify_xml(xml_str: str) -> XMLMinifierResponse:
         minified = re.sub(r"\s+", " ", minified)
         minified = minified.strip()
 
-        minified_length = len(minified)
+        result_size = len(minified)
 
         compression_ratio = (
-            ((original_length - minified_length) / original_length * 100)
-            if original_length > 0
+            ((original_size - result_size) / original_size * 100)
+            if original_size > 0
             else 0.0
         )
 
         return XMLMinifierResponse(
             success=True,
             message="XML minified successfully",
-            minified_xml=minified,
-            original_length=original_length,
-            minified_length=minified_length,
+            result=minified,
+            original_size=original_size,
+            result_size=result_size,
             compression_ratio=round(compression_ratio, 2),
         )
 
@@ -63,17 +63,17 @@ def minify_xml(xml_str: str) -> XMLMinifierResponse:
         return XMLMinifierResponse(
             success=False,
             message=f"Invalid XML: {str(e)}",
-            minified_xml=xml_str,
-            original_length=original_length,
-            minified_length=original_length,
+            result=xml_str,
+            original_size=original_size,
+            result_size=original_size,
             compression_ratio=0.0,
         )
     except Exception as e:
         return XMLMinifierResponse(
             success=False,
             message=f"Error minifying XML: {str(e)}",
-            minified_xml=xml_str,
-            original_length=original_length,
-            minified_length=original_length,
+            result=xml_str,
+            original_size=original_size,
+            result_size=original_size,
             compression_ratio=0.0,
         )

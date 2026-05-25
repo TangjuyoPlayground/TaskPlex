@@ -34,21 +34,21 @@ def format_javascript(
         return JSFormatterResponse(
             success=False,
             message="JavaScript cannot be empty",
-            formatted_js="",
-            original_length=0,
-            formatted_length=0,
+            result="",
+            original_size=0,
+            result_size=0,
         )
 
     if not BEAUTIFIER_AVAILABLE:
         return JSFormatterResponse(
             success=False,
             message="jsbeautifier not available. Please install: pip install jsbeautifier",
-            formatted_js=javascript,
-            original_length=len(javascript),
-            formatted_length=len(javascript),
+            result=javascript,
+            original_size=len(javascript),
+            result_size=len(javascript),
         )
 
-    original_length = len(javascript)
+    original_size = len(javascript)
 
     try:
         opts = jsbeautifier.default_options()
@@ -57,21 +57,21 @@ def format_javascript(
         opts.wrap_line_length = wrap_line_length if wrap_line_length > 0 else None
 
         formatted = jsbeautifier.beautify(javascript, opts)
-        formatted_length = len(formatted)
+        result_size = len(formatted)
 
         return JSFormatterResponse(
             success=True,
             message="JavaScript formatted successfully",
-            formatted_js=formatted,
-            original_length=original_length,
-            formatted_length=formatted_length,
+            result=formatted,
+            original_size=original_size,
+            result_size=result_size,
         )
 
     except Exception as e:
         return JSFormatterResponse(
             success=False,
             message=f"Error formatting JavaScript: {str(e)}",
-            formatted_js=javascript,
-            original_length=original_length,
-            formatted_length=original_length,
+            result=javascript,
+            original_size=original_size,
+            result_size=original_size,
         )

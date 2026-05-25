@@ -109,10 +109,7 @@ function calculateRelevance(module: ModuleDefinition, normalizedQuery: string, c
   
   // Match in description
   if (normalizedDescription.includes(normalizedQuery)) score += 10;
-  
-  // Implemented modules get a small boost
-  if (module.status === 'implemented') score += 5;
-  
+
   return score;
 }
 

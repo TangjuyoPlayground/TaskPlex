@@ -193,24 +193,24 @@ export interface JSONDataGeneratorResponse extends ApiResponse {
 
 // Code Formatter
 export interface CodeFormatterResponse extends ApiResponse {
-  formatted_code?: string;
-  original_length?: number;
-  formatted_length?: number;
+  result?: string;
+  original_size?: number;
+  result_size?: number;
 }
 
 // CSS Minifier
 export interface CSSMinifierResponse extends ApiResponse {
-  minified_css?: string;
+  result?: string;
   original_size?: number;
-  minified_size?: number;
+  result_size?: number;
   compression_ratio?: number;
 }
 
 // JS Minifier
 export interface JSMinifierResponse extends ApiResponse {
-  minified_js?: string;
+  result?: string;
   original_size?: number;
-  minified_size?: number;
+  result_size?: number;
   compression_ratio?: number;
 }
 
@@ -224,9 +224,9 @@ export interface JSONFormatterResponse extends ApiResponse {
 
 // JSON Minifier
 export interface JSONMinifierResponse extends ApiResponse {
-  minified_json?: string;
-  original_length?: number;
-  minified_length?: number;
+  result?: string;
+  original_size?: number;
+  result_size?: number;
   compression_ratio?: number;
 }
 
@@ -240,17 +240,17 @@ export interface XMLFormatterResponse extends ApiResponse {
 
 // Code Minifier
 export interface CodeMinifierResponse extends ApiResponse {
-  minified_code?: string;
-  original_length?: number;
-  minified_length?: number;
+  result?: string;
+  original_size?: number;
+  result_size?: number;
   compression_ratio?: number;
 }
 
 // HTML Formatter
 export interface HTMLFormatterResponse extends ApiResponse {
-  formatted_html?: string;
-  original_length?: number;
-  formatted_length?: number;
+  result?: string;
+  original_size?: number;
+  result_size?: number;
 }
 
 export interface HTMLErrorDetail {
@@ -443,39 +443,39 @@ export interface GradientGeneratorResponse extends ApiResponse {
 
 // HTML Minifier
 export interface HTMLMinifierResponse extends ApiResponse {
-  minified_html?: string;
-  original_length?: number;
-  minified_length?: number;
+  result?: string;
+  original_size?: number;
+  result_size?: number;
   compression_ratio?: number;
 }
 
 // CSS Formatter
 export interface CSSFormatterResponse extends ApiResponse {
-  formatted_css?: string;
-  original_length?: number;
-  formatted_length?: number;
+  result?: string;
+  original_size?: number;
+  result_size?: number;
 }
 
 // JS Formatter
 export interface JSFormatterResponse extends ApiResponse {
-  formatted_js?: string;
-  original_length?: number;
-  formatted_length?: number;
+  result?: string;
+  original_size?: number;
+  result_size?: number;
 }
 
 // XML Minifier
 export interface XMLMinifierResponse extends ApiResponse {
-  minified_xml?: string;
-  original_length?: number;
-  minified_length?: number;
+  result?: string;
+  original_size?: number;
+  result_size?: number;
   compression_ratio?: number;
 }
 
 // Text Formatter
 export interface TextFormatResponse extends ApiResponse {
-  formatted_text?: string;
-  original_length?: number;
-  formatted_length?: number;
+  result?: string;
+  original_size?: number;
+  result_size?: number;
 }
 
 export interface HashResponse extends ApiResponse {
