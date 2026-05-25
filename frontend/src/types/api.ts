@@ -253,7 +253,7 @@ export interface HTMLFormatterResponse extends ApiResponse {
   result_size?: number;
 }
 
-export interface HTMLErrorDetail {
+export interface ValidationErrorDetail {
   message: string;
   line?: number;
   column?: number;
@@ -262,56 +262,32 @@ export interface HTMLErrorDetail {
 
 export interface HTMLValidationResponse extends ApiResponse {
   valid: boolean;
-  errors: HTMLErrorDetail[];
+  errors: ValidationErrorDetail[];
   warnings?: string[];
 }
 
 // JSON Validator
-export interface JSONErrorDetail {
-  message: string;
-  line?: number;
-  column?: number;
-}
-
 export interface JSONValidationResponse extends ApiResponse {
   valid: boolean;
-  errors: JSONErrorDetail[];
+  errors: ValidationErrorDetail[];
 }
 
 // XML Validator
-export interface XMLErrorDetail {
-  message: string;
-  line?: number;
-  column?: number;
-}
-
 export interface XMLValidationResponse extends ApiResponse {
   valid: boolean;
-  errors: XMLErrorDetail[];
+  errors: ValidationErrorDetail[];
 }
 
 // JavaScript Validator
-export interface JSErrorDetail {
-  message: string;
-  line?: number;
-  column?: number;
-}
-
 export interface JSValidationResponse extends ApiResponse {
   valid: boolean;
-  errors: JSErrorDetail[];
+  errors: ValidationErrorDetail[];
 }
 
 // Python Validator
-export interface PyErrorDetail {
-  message: string;
-  line?: number;
-  column?: number;
-}
-
 export interface PyValidationResponse extends ApiResponse {
   valid: boolean;
-  errors: PyErrorDetail[];
+  errors: ValidationErrorDetail[];
 }
 
 // Lorem Ipsum Generator

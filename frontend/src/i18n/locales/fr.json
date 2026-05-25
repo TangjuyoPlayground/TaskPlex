@@ -25,6 +25,11 @@
     "themeDark": "Sombre",
     "themeSystem": "Système"
   },
+  "errorBoundary": {
+    "title": "Une erreur s’est produite",
+    "fallback": "Une erreur est survenue",
+    "reload": "Recharger la page"
+  },
   "download": {
     "inProgress": "Téléchargement...",
     "completed": "Téléchargement terminé",

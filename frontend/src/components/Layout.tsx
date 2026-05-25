@@ -1,9 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { NavLink, Outlet, Link } from 'react-router-dom';
-import { LayoutDashboard, Menu, Settings, Moon, Sun, X, FileText, Video, Image, Music, Code, Database, MoreHorizontal } from 'lucide-react';
+import { ChevronDown, LayoutDashboard, Menu, Settings, Moon, Sun, X, FileText, Video, Image, Music, Code, Database, MoreHorizontal } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../contexts/ThemeContext';
 import { getAllModules, type ModuleDefinition } from '../config/modules';
+import { getIcon, type IconName } from '../config/icons';
 import { NavDropdown } from './ui/NavDropdown';
 
 // Get all available modules from the registry
@@ -165,14 +167,32 @@ export const Layout: React.FC = () => {
             <div className="md:hidden border-t border-gray-200/50 dark:border-gray-700/50 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm py-4 px-4">
               <nav className="space-y-1">
                 <MobileNavLink to="/" label={t('common.dashboard')} icon={<LayoutDashboard size={20} />} onClick={() => setMobileMenuOpen(false)} />
-                <div className="pt-2 pb-1 px-3 text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
-                  {t('nav.categories') || 'Categories'}
-                </div>
-                <MobileNavLink to="/pdf/compress" label={t('nav.pdf')} icon={<FileText size={20} />} onClick={() => setMobileMenuOpen(false)} />
-                <MobileNavLink to="/video/compress" label={t('nav.video')} icon={<Video size={20} />} onClick={() => setMobileMenuOpen(false)} />
-                <MobileNavLink to="/image/compress" label={t('nav.image')} icon={<Image size={20} />} onClick={() => setMobileMenuOpen(false)} />
-                <MobileNavLink to="/audio/convert" label={t('nav.audio')} icon={<Music size={20} />} onClick={() => setMobileMenuOpen(false)} />
-                <MobileNavLink to="/dev/regex" label={t('nav.devTools')} icon={<Code size={20} />} onClick={() => setMobileMenuOpen(false)} />
+                {(
+                  [
+                    ['pdf', navGroups.pdf],
+                    ['video', navGroups.video],
+                    ['image', navGroups.image],
+                    ['audio', navGroups.audio],
+                    ['code', navGroups.code],
+                    ['convert', navGroups.convert],
+                    ['generators', navGroups.generators],
+                    ['text', navGroups.text],
+                  ] as const
+                ).map(([key, modules]) => (
+                  <MobileNavCategory
+                    key={key}
+                    label={t(`nav.${key}`)}
+                    icon={categoryIcons[key]}
+                    modules={modules}
+                    onItemClick={() => setMobileMenuOpen(false)}
+                  />
+                ))}
+                <MobileNavCategory
+                  label={t('nav.more')}
+                  icon={categoryIcons.more}
+                  modules={moreToolsModules}
+                  onItemClick={() => setMobileMenuOpen(false)}
+                />
                 <div className="pt-2 border-t border-gray-200 dark:border-gray-700 mt-2">
                   <MobileNavLink to="/settings" label={t('common.settings')} icon={<Settings size={20} />} onClick={() => setMobileMenuOpen(false)} />
                 </div>
@@ -214,3 +234,66 @@ const MobileNavLink: React.FC<MobileNavLinkProps> = ({ to, label, icon, onClick 
     <span>{label}</span>
   </NavLink>
 );
+
+interface MobileNavCategoryProps {
+  label: string;
+  icon: LucideIcon;
+  modules: ModuleDefinition[];
+  onItemClick: () => void;
+}
+
+const MobileNavCategory: React.FC<MobileNavCategoryProps> = ({
+  label,
+  icon: Icon,
+  modules,
+  onItemClick,
+}) => {
+  const { t } = useTranslation();
+  const [expanded, setExpanded] = useState(false);
+
+  if (modules.length === 0) return null;
+
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={() => setExpanded((v) => !v)}
+        className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-all duration-200"
+        aria-expanded={expanded}
+      >
+        <span className="flex items-center gap-3">
+          <Icon size={20} className="opacity-70" />
+          {label}
+        </span>
+        <ChevronDown
+          size={16}
+          className={`transition-transform duration-200 ${expanded ? 'rotate-180' : ''}`}
+        />
+      </button>
+      {expanded && (
+        <div className="ml-3 pl-3 border-l border-gray-200 dark:border-gray-700 mt-1 space-y-0.5">
+          {modules.map((module) => {
+            const ModuleIcon = getIcon(module.icon as IconName);
+            return (
+              <NavLink
+                key={module.id}
+                to={module.path}
+                onClick={onItemClick}
+                className={({ isActive }) =>
+                  `flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all duration-200 ${
+                    isActive
+                      ? 'bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/30 dark:to-blue-900/30 text-purple-700 dark:text-purple-400'
+                      : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50'
+                  }`
+                }
+              >
+                <ModuleIcon size={16} className={`${module.color} opacity-80`} />
+                <span>{t(module.labelKey)}</span>
+              </NavLink>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+};

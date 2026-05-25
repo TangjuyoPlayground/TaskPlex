@@ -25,6 +25,11 @@
     "themeDark": "Oscuro",
     "themeSystem": "Sistema"
   },
+  "errorBoundary": {
+    "title": "Algo salió mal",
+    "fallback": "Ocurrió un error",
+    "reload": "Recargar la página"
+  },
   "download": {
     "inProgress": "Descargando...",
     "completed": "Descarga completada",

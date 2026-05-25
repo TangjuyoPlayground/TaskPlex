@@ -1,5 +1,6 @@
 import { Component } from 'react';
 import type { ErrorInfo, ReactNode } from 'react';
+import i18n from '../i18n/config';
 
 interface Props {
   children: ReactNode;
@@ -30,13 +31,17 @@ export class ErrorBoundary extends Component<Props, State> {
         this.props.fallback || (
           <div className="flex items-center justify-center min-h-screen bg-gray-50">
             <div className="text-center p-8">
-              <h2 className="text-2xl font-bold text-red-600 mb-4">Something went wrong</h2>
-              <p className="text-gray-600 mb-4">{this.state.error?.message || 'An error occurred'}</p>
+              <h2 className="text-2xl font-bold text-red-600 mb-4">
+                {i18n.t('errorBoundary.title')}
+              </h2>
+              <p className="text-gray-600 mb-4">
+                {this.state.error?.message || i18n.t('errorBoundary.fallback')}
+              </p>
               <button
                 onClick={() => window.location.reload()}
                 className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
               >
-                Reload Page
+                {i18n.t('errorBoundary.reload')}
               </button>
             </div>
           </div>
@@ -47,4 +52,3 @@ export class ErrorBoundary extends Component<Props, State> {
     return this.props.children;
   }
 }
-
