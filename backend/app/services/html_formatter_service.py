@@ -2,8 +2,6 @@
 HTML formatting service
 """
 
-import re
-
 from app.models.html_formatter import HTMLFormatterResponse
 from app.services.code_formatter_service import _format_html
 

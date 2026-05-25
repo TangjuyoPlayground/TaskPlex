@@ -26,7 +26,7 @@ def csv_to_json(input_path: Path, output_path: Path | None = None) -> CSVToJSONR
         rows = []
 
         # Read CSV file
-        with open(input_path, "r", encoding="utf-8") as csvfile:
+        with open(input_path, encoding="utf-8") as csvfile:
             # Try to detect delimiter
             sample = csvfile.read(1024)
             csvfile.seek(0)
@@ -108,7 +108,7 @@ def json_to_csv(input_path: Path, output_path: Path | None = None) -> JSONToCSVR
     """
     try:
         # Read JSON file
-        with open(input_path, "r", encoding="utf-8") as jsonfile:
+        with open(input_path, encoding="utf-8") as jsonfile:
             data = json.load(jsonfile)
 
         # Ensure data is a list

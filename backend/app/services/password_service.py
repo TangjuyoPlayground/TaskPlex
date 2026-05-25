@@ -1,7 +1,6 @@
 import math
 import secrets
 import string
-from typing import Tuple
 
 from app.models.password import (
     PasswordCheckResponse,
@@ -53,7 +52,7 @@ def _entropy(password: str, charset_size: int) -> float:
     return round(len(password) * math.log2(charset_size), 2)
 
 
-def _analyze_charset(password: str) -> Tuple[bool, bool, bool, bool, int]:
+def _analyze_charset(password: str) -> tuple[bool, bool, bool, bool, int]:
     has_lower = any(c.islower() for c in password)
     has_upper = any(c.isupper() for c in password)
     has_digit = any(c.isdigit() for c in password)

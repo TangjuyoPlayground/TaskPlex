@@ -4,8 +4,6 @@ Unit tests for encryption service
 
 from pathlib import Path
 
-import pytest
-
 from app.services.encryption_service import decrypt_file, encrypt_file
 
 

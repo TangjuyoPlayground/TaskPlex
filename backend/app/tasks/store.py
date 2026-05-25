@@ -4,16 +4,19 @@ In production, this could be replaced with Redis or a database
 """
 
 import asyncio
+from collections.abc import AsyncGenerator
 from datetime import datetime, timedelta
-import threading
-from typing import AsyncGenerator, Dict, Optional
 
-from .models import Task, TaskProgress, TaskResult, TaskStatus
+from .models import Task, TaskResult, TaskStatus
 
 
 class TaskStore:
     """
-    Thread-safe in-memory store for managing background tasks
+    In-memory store for managing background tasks.
+
+    Everything happens on the asyncio event loop — there are no threads
+    here — so we don't need a thread lock. Mutating plain dicts inside
+    coroutine bodies is safe between awaits.
 
     Features:
     - Create and track tasks
@@ -23,27 +26,24 @@ class TaskStore:
     """
 
     def __init__(self, task_ttl_minutes: int = 30):
-        self._tasks: Dict[str, Task] = {}
-        self._subscribers: Dict[str, list] = {}  # task_id -> list of asyncio.Queue
-        self._lock = threading.Lock()
+        self._tasks: dict[str, Task] = {}
+        self._subscribers: dict[str, list] = {}  # task_id -> list of asyncio.Queue
         self._task_ttl = timedelta(minutes=task_ttl_minutes)
 
-    def create_task(self, task_type: str, metadata: Optional[dict] = None) -> Task:
+    def create_task(self, task_type: str, metadata: dict | None = None) -> Task:
         """Create a new task and return it"""
         task = Task(
             task_type=task_type,
             status=TaskStatus.PENDING,
             metadata=metadata or {},
         )
-        with self._lock:
-            self._tasks[task.id] = task
-            self._subscribers[task.id] = []
+        self._tasks[task.id] = task
+        self._subscribers[task.id] = []
         return task
 
-    def get_task(self, task_id: str) -> Optional[Task]:
+    def get_task(self, task_id: str) -> Task | None:
         """Get a task by ID"""
-        with self._lock:
-            return self._tasks.get(task_id)
+        return self._tasks.get(task_id)
 
     def update_progress(
         self, task_id: str, percent: float, message: str = "", stage: str = ""
@@ -52,87 +52,79 @@ class TaskStore:
         Update task progress and notify subscribers
         Returns True if task exists, False otherwise
         """
-        with self._lock:
-            task = self._tasks.get(task_id)
-            if not task:
-                return False
+        task = self._tasks.get(task_id)
+        if not task:
+            return False
 
-            task.status = TaskStatus.PROCESSING
-            task.update_progress(percent, message, stage)
+        task.status = TaskStatus.PROCESSING
+        task.update_progress(percent, message, stage)
 
-            # Notify all subscribers
-            self._notify_subscribers(
-                task_id,
-                {
-                    "event": "progress",
-                    "data": task.progress.to_dict(),
-                },
-            )
+        self._notify_subscribers(
+            task_id,
+            {
+                "event": "progress",
+                "data": task.progress.to_dict(),
+            },
+        )
 
-            return True
+        return True
 
     def complete_task(self, task_id: str, result: TaskResult) -> bool:
         """Mark task as completed with result"""
-        with self._lock:
-            task = self._tasks.get(task_id)
-            if not task:
-                return False
+        task = self._tasks.get(task_id)
+        if not task:
+            return False
 
-            task.complete(result)
+        task.complete(result)
 
-            # Notify all subscribers
-            self._notify_subscribers(
-                task_id,
-                {
-                    "event": "complete",
-                    "data": result.to_dict(),
-                },
-            )
+        self._notify_subscribers(
+            task_id,
+            {
+                "event": "complete",
+                "data": result.to_dict(),
+            },
+        )
 
-            return True
+        return True
 
     def fail_task(self, task_id: str, error: str) -> bool:
         """Mark task as failed with error"""
-        with self._lock:
-            task = self._tasks.get(task_id)
-            if not task:
-                return False
+        task = self._tasks.get(task_id)
+        if not task:
+            return False
 
-            task.fail(error)
+        task.fail(error)
 
-            # Notify all subscribers
-            self._notify_subscribers(
-                task_id,
-                {
-                    "event": "error",
-                    "data": {"message": error},
-                },
-            )
+        self._notify_subscribers(
+            task_id,
+            {
+                "event": "error",
+                "data": {"message": error},
+            },
+        )
 
-            return True
+        return True
 
     def cancel_task(self, task_id: str) -> bool:
         """Cancel a task"""
-        with self._lock:
-            task = self._tasks.get(task_id)
-            if not task:
-                return False
+        task = self._tasks.get(task_id)
+        if not task:
+            return False
 
-            task.cancel()
+        task.cancel()
 
-            # Notify all subscribers
-            self._notify_subscribers(
-                task_id,
-                {
-                    "event": "cancelled",
-                    "data": {"message": "Task cancelled"},
-                },
-            )
+        self._notify_subscribers(
+            task_id,
+            {
+                "event": "cancelled",
+                "data": {"message": "Task cancelled"},
+            },
+        )
 
-            return True
+        return True
 
     def _notify_subscribers(self, task_id: str, message: dict):
-        """Send message to all subscribers of a task (call within lock)"""
+        """Send message to all subscribers of a task."""
         subscribers = self._subscribers.get(task_id, [])
         for queue in subscribers:
             try:
@@ -147,31 +139,30 @@ class TaskStore:
         """
         queue: asyncio.Queue = asyncio.Queue(maxsize=100)
 
-        with self._lock:
-            task = self._tasks.get(task_id)
-            if not task:
-                yield {"event": "error", "data": {"message": "Task not found"}}
-                return
+        task = self._tasks.get(task_id)
+        if not task:
+            yield {"event": "error", "data": {"message": "Task not found"}}
+            return
 
-            # If task is already completed or failed, send final status immediately
-            if task.status == TaskStatus.COMPLETED:
-                yield {"event": "complete", "data": task.result.to_dict() if task.result else {}}
-                return
-            elif task.status == TaskStatus.FAILED:
-                yield {
-                    "event": "error",
-                    "data": {"message": task.result.error if task.result else "Task failed"},
-                }
-                return
-            elif task.status == TaskStatus.CANCELLED:
-                yield {"event": "cancelled", "data": {"message": "Task cancelled"}}
-                return
+        # If task is already completed or failed, send final status immediately
+        if task.status == TaskStatus.COMPLETED:
+            yield {"event": "complete", "data": task.result.to_dict() if task.result else {}}
+            return
+        elif task.status == TaskStatus.FAILED:
+            yield {
+                "event": "error",
+                "data": {"message": task.result.error if task.result else "Task failed"},
+            }
+            return
+        elif task.status == TaskStatus.CANCELLED:
+            yield {"event": "cancelled", "data": {"message": "Task cancelled"}}
+            return
 
-            # Send current progress
-            yield {"event": "progress", "data": task.progress.to_dict()}
+        # Send current progress
+        yield {"event": "progress", "data": task.progress.to_dict()}
 
-            # Add subscriber
-            self._subscribers[task_id].append(queue)
+        # Add subscriber
+        self._subscribers[task_id].append(queue)
 
         try:
             while True:
@@ -184,7 +175,7 @@ class TaskStore:
                     if message["event"] in ("complete", "error", "cancelled"):
                         break
 
-                except asyncio.TimeoutError:
+                except TimeoutError:
                     # Send keepalive
                     task = self.get_task(task_id)
                     if task and task.status == TaskStatus.PROCESSING:
@@ -194,31 +185,28 @@ class TaskStore:
 
         finally:
             # Remove subscriber
-            with self._lock:
-                if task_id in self._subscribers:
-                    try:
-                        self._subscribers[task_id].remove(queue)
-                    except ValueError:
-                        pass
+            if task_id in self._subscribers:
+                try:
+                    self._subscribers[task_id].remove(queue)
+                except ValueError:
+                    pass
 
     def cleanup_old_tasks(self):
         """Remove tasks older than TTL"""
         cutoff = datetime.now() - self._task_ttl
-        with self._lock:
-            old_task_ids = [
-                task_id for task_id, task in self._tasks.items() if task.updated_at < cutoff
-            ]
-            for task_id in old_task_ids:
-                del self._tasks[task_id]
-                if task_id in self._subscribers:
-                    del self._subscribers[task_id]
+        old_task_ids = [
+            task_id for task_id, task in self._tasks.items() if task.updated_at < cutoff
+        ]
+        for task_id in old_task_ids:
+            del self._tasks[task_id]
+            if task_id in self._subscribers:
+                del self._subscribers[task_id]
 
         return len(old_task_ids)
 
-    def get_all_tasks(self) -> Dict[str, Task]:
+    def get_all_tasks(self) -> dict[str, Task]:
         """Get all tasks (for debugging)"""
-        with self._lock:
-            return dict(self._tasks)
+        return dict(self._tasks)
 
 
 # Global task store instance

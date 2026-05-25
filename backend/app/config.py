@@ -38,11 +38,33 @@ API_DESCRIPTION = os.getenv(
     "API_DESCRIPTION", "Multi-purpose API for file processing and utilities"
 )
 
+# CORS: comma-separated origins, or "*" to allow any origin (credentials disabled in that case).
+# Defaults to common local dev ports when unset.
+_CORS_ORIGINS_RAW = os.getenv(
+    "CORS_ORIGINS",
+    "http://localhost:5173,http://localhost:3000,http://localhost",
+)
+CORS_ORIGINS = [origin.strip() for origin in _CORS_ORIGINS_RAW.split(",") if origin.strip()]
+# allow_credentials must be False when origin is "*" — the browser will reject the combination.
+CORS_ALLOW_CREDENTIALS = CORS_ORIGINS != ["*"]
+
 # Supported formats
 SUPPORTED_VIDEO_FORMATS = ["mp4", "avi", "mov", "mkv", "flv", "wmv"]
 SUPPORTED_IMAGE_FORMATS = ["jpg", "jpeg", "png", "gif", "bmp", "webp"]
 SUPPORTED_PDF_FORMAT = ["pdf"]
 SUPPORTED_DOCX_FORMAT = ["docx"]
+SUPPORTED_AUDIO_FORMATS = [
+    "mp3",
+    "wav",
+    "flac",
+    "ogg",
+    "aac",
+    "m4a",
+    "wma",
+    "opus",
+    "mp4",
+    "m4v",
+]
 
 # Video compression presets
 VIDEO_COMPRESSION_PRESETS = {

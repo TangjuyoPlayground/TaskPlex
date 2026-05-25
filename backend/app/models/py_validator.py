@@ -2,8 +2,6 @@
 Python validator models
 """
 
-from typing import List, Optional
-
 from pydantic import BaseModel, Field
 
 
@@ -11,8 +9,8 @@ class PyError(BaseModel):
     """Python validation error"""
 
     message: str
-    line: Optional[int] = None
-    column: Optional[int] = None
+    line: int | None = None
+    column: int | None = None
 
 
 class PyValidationRequest(BaseModel):
@@ -27,4 +25,4 @@ class PyValidationResponse(BaseModel):
     success: bool
     message: str
     valid: bool
-    errors: List[PyError] = []
+    errors: list[PyError] = []

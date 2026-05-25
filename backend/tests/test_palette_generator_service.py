@@ -2,8 +2,6 @@
 Tests for palette generator service
 """
 
-import pytest
-
 from app.models.palette_generator import PaletteGeneratorRequest, PaletteScheme
 from app.services.palette_generator_service import generate_palette
 

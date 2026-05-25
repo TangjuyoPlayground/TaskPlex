@@ -2,6 +2,7 @@
 CSV converter API endpoints
 """
 
+import asyncio
 from pathlib import Path
 
 from fastapi import APIRouter, File, HTTPException, UploadFile
@@ -46,7 +47,7 @@ async def csv_to_json_endpoint(
         output_path = TEMP_DIR / output_filename
 
         # Convert CSV to JSON
-        result = csv_to_json(input_path, output_path)
+        result = await asyncio.to_thread(csv_to_json, input_path, output_path)
 
         if not result.success:
             raise HTTPException(status_code=400, detail=result.message)
@@ -87,7 +88,7 @@ async def json_to_csv_endpoint(
         output_path = TEMP_DIR / output_filename
 
         # Convert JSON to CSV
-        result = json_to_csv(input_path, output_path)
+        result = await asyncio.to_thread(json_to_csv, input_path, output_path)
 
         if not result.success:
             raise HTTPException(status_code=400, detail=result.message)

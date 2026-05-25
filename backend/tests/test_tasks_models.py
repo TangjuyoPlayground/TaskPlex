@@ -4,8 +4,6 @@ Tests for task models
 
 from datetime import datetime
 
-import pytest
-
 from app.tasks.models import Task, TaskProgress, TaskResult, TaskStatus
 
 

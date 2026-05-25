@@ -2,8 +2,6 @@
 Tests for accent remover service
 """
 
-import pytest
-
 from app.models.accent_remover import AccentRemoverRequest
 from app.services.accent_remover_service import remove_accents
 

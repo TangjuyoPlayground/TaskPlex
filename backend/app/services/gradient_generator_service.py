@@ -2,12 +2,9 @@
 Gradient generator service
 """
 
-import io
 import math
-from pathlib import Path
-from typing import List, Tuple
 
-from PIL import Image, ImageDraw
+from PIL import Image
 
 from app.config import TEMP_DIR
 from app.models.gradient_generator import (
@@ -97,8 +94,8 @@ def generate_gradient(request: GradientGeneratorRequest) -> GradientGeneratorRes
 def _create_gradient_image(
     width: int,
     height: int,
-    rgb_colors: List[Tuple[int, int, int]],
-    stops: List[float],
+    rgb_colors: list[tuple[int, int, int]],
+    stops: list[float],
     gradient_type: GradientType,
     angle: int,
 ) -> Image.Image:
@@ -117,8 +114,8 @@ def _create_gradient_image(
 
 
 def _interpolate_color(
-    color1: Tuple[int, int, int], color2: Tuple[int, int, int], t: float
-) -> Tuple[int, int, int]:
+    color1: tuple[int, int, int], color2: tuple[int, int, int], t: float
+) -> tuple[int, int, int]:
     """Interpolate between two colors"""
     r = int(color1[0] + (color2[0] - color1[0]) * t)
     g = int(color1[1] + (color2[1] - color1[1]) * t)
@@ -130,8 +127,8 @@ def _fill_linear_gradient(
     pixels,
     width: int,
     height: int,
-    colors: List[Tuple[int, int, int]],
-    stops: List[float],
+    colors: list[tuple[int, int, int]],
+    stops: list[float],
     angle: int,
 ):
     """Fill image with linear gradient"""
@@ -164,7 +161,7 @@ def _fill_linear_gradient(
 
 
 def _fill_radial_gradient(
-    pixels, width: int, height: int, colors: List[Tuple[int, int, int]], stops: List[float]
+    pixels, width: int, height: int, colors: list[tuple[int, int, int]], stops: list[float]
 ):
     """Fill image with radial gradient"""
     center_x, center_y = width / 2, height / 2
@@ -186,8 +183,8 @@ def _fill_conic_gradient(
     pixels,
     width: int,
     height: int,
-    colors: List[Tuple[int, int, int]],
-    stops: List[float],
+    colors: list[tuple[int, int, int]],
+    stops: list[float],
     angle: int,
 ):
     """Fill image with conic gradient"""
@@ -209,8 +206,8 @@ def _fill_conic_gradient(
 
 
 def _get_color_at_position(
-    colors: List[Tuple[int, int, int]], stops: List[float], position: float
-) -> Tuple[int, int, int]:
+    colors: list[tuple[int, int, int]], stops: list[float], position: float
+) -> tuple[int, int, int]:
     """Get interpolated color at a given position (0.0 to 1.0)"""
     # Clamp position
     position = max(0, min(1, position))
@@ -230,7 +227,7 @@ def _get_color_at_position(
 
 
 def _generate_css_gradient(
-    colors: List[str], stops: List[float], gradient_type: GradientType, angle: int
+    colors: list[str], stops: list[float], gradient_type: GradientType, angle: int
 ) -> str:
     """Generate CSS gradient code"""
     color_stops = [f"{colors[i]} {stops[i] * 100:.1f}%" for i in range(len(colors))]
@@ -248,8 +245,8 @@ def _generate_css_gradient(
 def _generate_svg_gradient(
     width: int,
     height: int,
-    colors: List[str],
-    stops: List[float],
+    colors: list[str],
+    stops: list[float],
     gradient_type: GradientType,
     angle: int,
 ) -> str:

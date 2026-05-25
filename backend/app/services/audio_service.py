@@ -411,7 +411,7 @@ def extract_audio_metadata(input_path: Path) -> AudioMetadataResponse:
                 format_name = probe.get("format", {}).get("format_name", "")
                 if format_name:
                     metadata["format"] = format_name.split(",")[0]  # Get first format
-        except Exception as e:
+        except Exception:
             # If ffprobe fails, continue with mutagen metadata only
             pass
 
@@ -497,7 +497,7 @@ def extract_audio_metadata(input_path: Path) -> AudioMetadataResponse:
         except ID3NoHeaderError:
             # File has no ID3 tags, that's okay
             pass
-        except Exception as e:
+        except Exception:
             # If mutagen fails, continue with ffprobe data only
             pass
 

@@ -45,7 +45,7 @@ def remove_accents(request: AccentRemoverRequest) -> AccentRemoverResponse:
 
         return AccentRemoverResponse(
             success=True,
-            message=f"Successfully removed accents from text",
+            message="Successfully removed accents from text",
             original_text=original_text,
             result_text=result_text,
             removed_count=removed_count,

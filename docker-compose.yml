@@ -10,6 +10,7 @@ services:
     environment:
       - PYTHONDONTWRITEBYTECODE=1
       - CORS_ORIGINS=http://localhost:5173,http://localhost:3000,http://localhost
+      - TEMP_DIR=/app/temp_files
     restart: unless-stopped
 
   frontend:

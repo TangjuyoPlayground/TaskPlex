@@ -4,15 +4,11 @@ Tests for barcode generation service
 
 from pathlib import Path
 
-import pytest
-
 from app.services.barcode_service import generate_barcode
 
 
 def test_generate_barcode_code128_success(tmp_path: Path):
     """Test successful Code128 barcode generation"""
-    output_path = tmp_path / "barcode.png"
-
     result = generate_barcode(
         data="123456789012",
         barcode_type="code128",

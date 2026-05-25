@@ -136,9 +136,10 @@ def test_ocr_pdf(client, sample_pdf):
     """Test OCR text extraction from PDF"""
     import pytest
 
-    # Check if OCR dependencies are available
+    # Check if OCR dependencies are available — the imports themselves are
+    # the probe; F401 doesn't apply.
     try:
-        from pdf2image import convert_from_path
+        from pdf2image import convert_from_path  # noqa: F401
         import pytesseract
     except ImportError:
         pytest.skip("OCR dependencies (pytesseract, pdf2image) not installed")

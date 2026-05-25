@@ -2,7 +2,7 @@
 Number base conversion models
 """
 
-from typing import Literal, Optional
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
@@ -24,7 +24,7 @@ class NumberConversionResponse(BaseModel):
 
     success: bool
     message: str
-    original_number: Optional[str] = None
-    original_base: Optional[str] = None
-    converted_number: Optional[str] = None
-    converted_base: Optional[str] = None
+    original_number: str | None = None
+    original_base: str | None = None
+    converted_number: str | None = None
+    converted_base: str | None = None

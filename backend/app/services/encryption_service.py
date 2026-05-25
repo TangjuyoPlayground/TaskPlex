@@ -14,6 +14,11 @@ from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from app.models.encryption import EncryptionResponse
 from app.utils.file_handler import get_file_size
 
+# Iteration count for PBKDF2-SHA256. OWASP 2024+ recommends >=600k for this
+# combination. Files encrypted with earlier (100k) builds are NOT decryptable
+# by this version — there is no backward-compatibility shim.
+PBKDF2_ITERATIONS = 600_000
+
 
 def _derive_key_from_password(password: str, salt: bytes) -> bytes:
     """
@@ -30,7 +35,7 @@ def _derive_key_from_password(password: str, salt: bytes) -> bytes:
         algorithm=hashes.SHA256(),
         length=32,
         salt=salt,
-        iterations=100000,  # High iteration count for security
+        iterations=PBKDF2_ITERATIONS,
         backend=default_backend(),
     )
     key = kdf.derive(password.encode("utf-8"))
@@ -163,7 +168,7 @@ def decrypt_file(
                 message="Incorrect password. Please verify the password and try again.",
                 filename=output_path.name if output_path else None,
             )
-        except Exception as e:
+        except Exception:
             # For other exceptions (corrupted file, etc.)
             return EncryptionResponse(
                 success=False,

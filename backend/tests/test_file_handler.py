@@ -2,10 +2,9 @@
 Tests for file handler utilities
 """
 
-import asyncio
 from datetime import datetime, timedelta
 from io import BytesIO
-from unittest.mock import MagicMock
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
@@ -113,15 +112,21 @@ def test_calculate_compression_ratio():
     assert ratio == 0.0
 
 
+def _mock_upload(content: bytes, filename: str = "test.txt") -> MagicMock:
+    """Mock an UploadFile whose async .read() yields the given bytes, then EOF."""
+    mock_file = MagicMock()
+    mock_file.filename = filename
+    buffer = BytesIO(content)
+    mock_file.read = AsyncMock(side_effect=lambda size=-1: buffer.read(size))
+    return mock_file
+
+
 @pytest.mark.asyncio
 async def test_save_upload_file(tmp_path, monkeypatch):
     """Test saving uploaded file"""
     monkeypatch.setattr("app.utils.file_handler.TEMP_DIR", tmp_path)
 
-    # Create mock UploadFile
-    mock_file = MagicMock()
-    mock_file.filename = "test_upload.txt"
-    mock_file.file = BytesIO(b"test content")
+    mock_file = _mock_upload(b"test content", filename="test_upload.txt")
 
     result_path = await save_upload_file(mock_file)
 
@@ -135,14 +140,29 @@ async def test_save_upload_file_custom_filename(tmp_path, monkeypatch):
     """Test saving uploaded file with custom filename"""
     monkeypatch.setattr("app.utils.file_handler.TEMP_DIR", tmp_path)
 
-    mock_file = MagicMock()
-    mock_file.filename = "original.txt"
-    mock_file.file = BytesIO(b"custom content")
+    mock_file = _mock_upload(b"custom content", filename="original.txt")
 
     result_path = await save_upload_file(mock_file, custom_filename="custom.txt")
 
     assert result_path.name == "custom.txt"
     assert result_path.read_bytes() == b"custom content"
+
+
+@pytest.mark.asyncio
+async def test_save_upload_file_rejects_oversized(tmp_path, monkeypatch):
+    """Uploads that exceed MAX_FILE_SIZE raise 413 and are not persisted."""
+    from fastapi import HTTPException
+
+    monkeypatch.setattr("app.utils.file_handler.TEMP_DIR", tmp_path)
+    monkeypatch.setattr("app.utils.file_handler.MAX_FILE_SIZE", 10)
+
+    mock_file = _mock_upload(b"this payload is larger than ten bytes", filename="big.bin")
+
+    with pytest.raises(HTTPException) as excinfo:
+        await save_upload_file(mock_file)
+    assert excinfo.value.status_code == 413
+    # No partial file left behind
+    assert list(tmp_path.iterdir()) == []
 
 
 def test_cleanup_temp_files(tmp_path, monkeypatch):
@@ -195,8 +215,9 @@ def test_cleanup_temp_files_with_subdirectory(tmp_path, monkeypatch):
     assert subdir.exists()
 
 
-def test_cleanup_temp_files_handles_deletion_error(tmp_path, monkeypatch, capsys):
+def test_cleanup_temp_files_handles_deletion_error(tmp_path, monkeypatch, caplog):
     """Test cleanup handles file deletion errors gracefully"""
+    import logging
     import os
 
     monkeypatch.setattr("app.utils.file_handler.TEMP_DIR", tmp_path)
@@ -208,23 +229,21 @@ def test_cleanup_temp_files_handles_deletion_error(tmp_path, monkeypatch, capsys
     old_time = (datetime.now() - timedelta(hours=1)).timestamp()
     os.utime(old_file, (old_time, old_time))
 
-    # Make unlink fail by monkeypatching
-    original_unlink = old_file.unlink
-
     def fail_unlink(*args, **kwargs):
         raise PermissionError("Cannot delete")
 
     monkeypatch.setattr(type(old_file), "unlink", fail_unlink)
 
-    cleanup_temp_files()
+    with caplog.at_level(logging.ERROR, logger="app.utils.file_handler"):
+        cleanup_temp_files()
 
-    # Should print error message
-    captured = capsys.readouterr()
-    assert "Error deleting" in captured.out
+    assert any("Error deleting" in record.message for record in caplog.records)
 
 
-def test_delete_file_handles_error(tmp_path, monkeypatch, capsys):
+def test_delete_file_handles_error(tmp_path, monkeypatch, caplog):
     """Test delete_file handles errors gracefully"""
+    import logging
+
     test_file = tmp_path / "test.txt"
     test_file.write_text("test")
 
@@ -233,7 +252,7 @@ def test_delete_file_handles_error(tmp_path, monkeypatch, capsys):
 
     monkeypatch.setattr(type(test_file), "unlink", fail_unlink)
 
-    delete_file(test_file)
+    with caplog.at_level(logging.ERROR, logger="app.utils.file_handler"):
+        delete_file(test_file)
 
-    captured = capsys.readouterr()
-    assert "Error deleting" in captured.out
+    assert any("Error deleting" in record.message for record in caplog.records)

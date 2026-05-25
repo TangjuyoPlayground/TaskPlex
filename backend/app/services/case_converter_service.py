@@ -41,7 +41,7 @@ def convert_case(request: CaseConverterRequest) -> CaseConverterResponse:
             # Sentence case: First letter of first word in each sentence is capitalized
             sentences = re.split(r"([.!?]\s*)", original_text)
             result_text = ""
-            for i, sentence in enumerate(sentences):
+            for sentence in sentences:
                 if sentence.strip():
                     # Capitalize first letter of sentence
                     result_text += (

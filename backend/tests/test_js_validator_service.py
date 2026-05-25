@@ -2,7 +2,6 @@
 Tests for JavaScript validator service
 """
 
-from app.models.js_validator import JSValidationResponse
 from app.services.js_validator_service import validate_javascript
 
 

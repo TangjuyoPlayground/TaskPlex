@@ -43,7 +43,6 @@ def test_encrypt_file_empty_password(client, sample_text_file):
 
 def test_decrypt_file_success(client, tmp_path):
     """Test decrypting a file via API"""
-    from pathlib import Path
 
     from app.services.encryption_service import encrypt_file
 

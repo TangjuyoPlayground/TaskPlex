@@ -13,6 +13,12 @@ from app.models.json_data_generator import JSONDataGeneratorResponse
 # Pattern to match {{regex:pattern}} in strings
 REGEX_PATTERN = re.compile(r"\{\{regex:([^}]+)\}\}")
 
+# Bounds to mitigate DoS via expensive regex expansion. The iteration cap is
+# also enforced at the model layer; this is the in-service backstop.
+MAX_TEMPLATE_LENGTH = 50_000
+MAX_REGEX_PATTERN_LENGTH = 200
+MAX_PLACEHOLDERS_PER_STRING = 20
+
 
 def generate_json_data(template: str, iterations: int) -> JSONDataGeneratorResponse:
     """
@@ -25,6 +31,12 @@ def generate_json_data(template: str, iterations: int) -> JSONDataGeneratorRespo
     Returns:
         JSONDataGeneratorResponse with generated data
     """
+    if len(template) > MAX_TEMPLATE_LENGTH:
+        return JSONDataGeneratorResponse(
+            success=False,
+            message=f"Template too large (max {MAX_TEMPLATE_LENGTH} characters)",
+        )
+
     try:
         # Parse the template JSON
         try:
@@ -91,11 +103,18 @@ def process_string(value: str) -> str:
     if not matches:
         return value
 
+    if len(matches) > MAX_PLACEHOLDERS_PER_STRING:
+        return f"[ERROR: too many regex placeholders (max {MAX_PLACEHOLDERS_PER_STRING})]"
+
     # Replace each match
     result = value
     for match in reversed(matches):  # Reverse to maintain indices
-        full_match = match.group(0)
         regex_pattern = match.group(1)
+
+        if len(regex_pattern) > MAX_REGEX_PATTERN_LENGTH:
+            replacement = f"[ERROR: regex pattern too long (max {MAX_REGEX_PATTERN_LENGTH})]"
+            result = result[: match.start()] + replacement + result[match.end() :]
+            continue
 
         try:
             # Generate a random string matching the regex pattern

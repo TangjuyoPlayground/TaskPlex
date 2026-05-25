@@ -5,6 +5,7 @@ FastAPI application with multi-purpose file processing endpoints
 
 import asyncio
 from contextlib import asynccontextmanager
+import logging
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -61,27 +62,34 @@ from app.config import (
     API_DESCRIPTION,
     API_TITLE,
     API_VERSION,
+    CORS_ALLOW_CREDENTIALS,
+    CORS_ORIGINS,
     DEBUG,
     HOST,
+    MAX_FILE_SIZE,
     PORT,
     TEMP_DIR,
 )
-from app.tasks import tasks_router
+from app.tasks import task_store, tasks_router
 from app.utils.file_handler import cleanup_temp_files
+
+logger = logging.getLogger(__name__)
 
 
 # Background task for periodic cleanup
 async def periodic_cleanup():
     """
     Background task that runs every 5 minutes to clean up old temporary files
+    and stale in-memory task records.
     """
     while True:
         await asyncio.sleep(300)  # Wait 5 minutes
         try:
             cleanup_temp_files()
-            print("🧹 Periodic cleanup: Old temporary files removed")
-        except Exception as e:
-            print(f"❌ Error during periodic cleanup: {e}")
+            removed = task_store.cleanup_old_tasks()
+            logger.info("Periodic cleanup: temp files swept, %d stale tasks removed", removed)
+        except Exception:
+            logger.exception("Error during periodic cleanup")
 
 
 @asynccontextmanager
@@ -89,26 +97,23 @@ async def lifespan(app: FastAPI):
     """
     Lifespan context manager for startup and shutdown events
     """
-    # Startup: Clean up any old temp files
-    print("🚀 Starting AnyTools API...")
+    logger.info("Starting AnyTools API...")
     cleanup_temp_files()
-    print("✅ Temporary files cleaned up (files older than 10 minutes removed)")
+    logger.info("Temporary files cleaned up (older than %s minutes)", 10)
 
-    # Start background cleanup task
     cleanup_task = asyncio.create_task(periodic_cleanup())
-    print("🔄 Periodic cleanup task started (runs every 5 minutes)")
+    logger.info("Periodic cleanup task started (every 5 minutes)")
 
     yield
 
-    # Shutdown: Cancel background task and clean up temp files
-    print("🛑 Shutting down AnyTools API...")
+    logger.info("Shutting down AnyTools API...")
     cleanup_task.cancel()
     try:
         await cleanup_task
     except asyncio.CancelledError:
         pass
     cleanup_temp_files()
-    print("✅ Cleanup completed")
+    logger.info("Cleanup completed")
 
 
 # Initialize FastAPI app
@@ -121,14 +126,40 @@ app = FastAPI(
     redoc_url="/redoc",
 )
 
-# Configure CORS
+# Configure CORS (origins come from CORS_ORIGINS env var; see config.py)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # In production, specify allowed origins
-    allow_credentials=True,
+    allow_origins=CORS_ORIGINS,
+    allow_credentials=CORS_ALLOW_CREDENTIALS,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def enforce_max_upload_size(request: Request, call_next):
+    """
+    Reject requests whose Content-Length exceeds MAX_FILE_SIZE before reading
+    the body. Multipart overhead is counted, but it's small enough that the
+    bound stays effective.
+    """
+    content_length = request.headers.get("content-length")
+    if content_length is not None:
+        try:
+            if int(content_length) > MAX_FILE_SIZE:
+                return JSONResponse(
+                    status_code=413,
+                    content={
+                        "success": False,
+                        "message": (
+                            f"Request body too large. Maximum size is "
+                            f"{MAX_FILE_SIZE // (1024 * 1024)} MB."
+                        ),
+                    },
+                )
+        except ValueError:
+            pass  # malformed header — let the framework return 400 later
+    return await call_next(request)
 
 
 # Health check endpoint
@@ -242,29 +273,52 @@ async def download_file(filename: str):
     """
     Download a processed file from temporary storage
     """
-    file_path = TEMP_DIR / filename
-    if not file_path.exists():
+    temp_root = TEMP_DIR.resolve()
+    try:
+        file_path = (temp_root / filename).resolve()
+    except (OSError, RuntimeError):
         return JSONResponse(
             status_code=404, content={"success": False, "message": "File not found"}
         )
-    return FileResponse(path=file_path, filename=filename, media_type="application/octet-stream")
+
+    # Reject any path that escapes TEMP_DIR via .. or symlinks
+    if not file_path.is_relative_to(temp_root):
+        return JSONResponse(
+            status_code=404, content={"success": False, "message": "File not found"}
+        )
+
+    if not file_path.is_file():
+        return JSONResponse(
+            status_code=404, content={"success": False, "message": "File not found"}
+        )
+
+    return FileResponse(
+        path=file_path, filename=file_path.name, media_type="application/octet-stream"
+    )
 
 
 # Global exception handler
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
     """
-    Global exception handler for unexpected errors
+    Global exception handler for unexpected errors.
+
+    The exception is logged server-side with full traceback; clients only
+    receive a generic message so internal details aren't disclosed.
     """
+    logger.exception("Unhandled exception on %s %s", request.method, request.url.path)
     return JSONResponse(
         status_code=500,
         content={
             "success": False,
-            "message": f"Internal server error: {str(exc)}",
-            "path": str(request.url),
+            "message": "Internal server error",
         },
     )
 
 
 if __name__ == "__main__":
+    logging.basicConfig(
+        level=logging.DEBUG if DEBUG else logging.INFO,
+        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+    )
     uvicorn.run("app.main:app", host=HOST, port=PORT, reload=DEBUG)

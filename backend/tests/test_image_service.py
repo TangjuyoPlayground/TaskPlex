@@ -1,9 +1,7 @@
-import io
 from pathlib import Path
 from unittest.mock import patch
 
 from PIL import Image
-import pytest
 
 from app.services.image_service import (
     compress_image,

@@ -2,8 +2,6 @@
 Tests for slug generator service
 """
 
-import pytest
-
 from app.models.slug import SlugRequest
 from app.services.slug_service import generate_slug
 

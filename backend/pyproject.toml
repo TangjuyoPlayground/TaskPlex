@@ -1,12 +1,23 @@
 [tool.ruff]
 # Configuration Ruff
 line-length = 100
-target-version = "py311"
+target-version = "py312"
 
 [tool.ruff.lint]
-# Activer isort intégré dans ruff
-select = ["I"]  # Import sorting
-ignore = []
+# I=isort, E/W=pycodestyle, F=pyflakes, B=bugbear, UP=pyupgrade
+select = ["I", "E", "W", "F", "B", "UP"]
+# Pragmatic ignores:
+# E501  line-length: ruff format handles this; comments may legitimately exceed.
+# B008  function call in default arg: FastAPI Depends/File/Form patterns require this.
+# UP007 prefer X | Y over Union[X, Y]: keep both styles; codebase mixes them.
+# E741  ambiguous variable `l`: legitimate in color code (HSL lightness).
+ignore = ["E501", "B008", "UP007", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+# pdf_service.py guards optional OCR imports with a top-level try/except.
+"app/services/pdf_service.py" = ["E402"]
+# code_minifier_service.py guards optional minifier imports similarly.
+"app/services/code_minifier_service.py" = ["E402"]
 
 [tool.ruff.lint.isort]
 # Configuration isort intégrée dans ruff

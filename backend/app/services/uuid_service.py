@@ -1,4 +1,3 @@
-from typing import List
 import uuid
 
 from app.models.uuid_generator import UUIDGenerateResponse
@@ -19,7 +18,7 @@ def generate_uuids(version: str = "v4", count: int = 1) -> UUIDGenerateResponse:
             uuids=[],
         )
 
-    generated: List[str] = [str(uuid.uuid4()) for _ in range(count)]
+    generated: list[str] = [str(uuid.uuid4()) for _ in range(count)]
 
     return UUIDGenerateResponse(
         success=True,

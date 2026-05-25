@@ -25,7 +25,16 @@ def cleanup_tasks():
 class TestGetAvailableH264Encoder:
     """Tests for encoder detection"""
 
-    @patch("app.services.video_service_async.subprocess.run")
+    @pytest.fixture(autouse=True)
+    def _clear_encoder_cache(self):
+        """The helper is lru_cached — wipe state between tests."""
+        from app.services._ffmpeg import get_available_h264_encoder
+
+        get_available_h264_encoder.cache_clear()
+        yield
+        get_available_h264_encoder.cache_clear()
+
+    @patch("app.services._ffmpeg.subprocess.run")
     def test_libx264_available(self, mock_run):
         """Test when libx264 is available"""
         from app.services.video_service_async import get_available_h264_encoder
@@ -34,7 +43,7 @@ class TestGetAvailableH264Encoder:
         result = get_available_h264_encoder()
         assert result == "libx264"
 
-    @patch("app.services.video_service_async.subprocess.run")
+    @patch("app.services._ffmpeg.subprocess.run")
     def test_libopenh264_fallback(self, mock_run):
         """Test fallback to libopenh264"""
         from app.services.video_service_async import get_available_h264_encoder
@@ -43,7 +52,7 @@ class TestGetAvailableH264Encoder:
         result = get_available_h264_encoder()
         assert result == "libopenh264"
 
-    @patch("app.services.video_service_async.subprocess.run")
+    @patch("app.services._ffmpeg.subprocess.run")
     def test_no_encoder_available(self, mock_run):
         """Test when no encoder is available"""
         from app.services.video_service_async import get_available_h264_encoder
@@ -52,7 +61,7 @@ class TestGetAvailableH264Encoder:
         result = get_available_h264_encoder()
         assert result is None
 
-    @patch("app.services.video_service_async.subprocess.run")
+    @patch("app.services._ffmpeg.subprocess.run")
     def test_subprocess_error(self, mock_run):
         """Test handling subprocess error"""
         from app.services.video_service_async import get_available_h264_encoder

@@ -3,13 +3,20 @@ Regex validation service
 """
 
 import re
-from typing import List
 
 from app.models.regex import RegexMatch, RegexValidationResponse
 
+# Bounds to mitigate ReDoS: Python's `re` has no built-in timeout, so we cap
+# the inputs aggressively. A pathological pattern can still be slow within
+# these limits, which is why the router layer also wraps execution in
+# `asyncio.wait_for` to bound request latency.
+MAX_PATTERN_LENGTH = 1000
+MAX_TEST_STRING_LENGTH = 10_000
+MAX_TEST_STRINGS = 50
+
 
 def validate_regex(
-    pattern: str, test_strings: List[str], flags: str = None
+    pattern: str, test_strings: list[str], flags: str = None
 ) -> RegexValidationResponse:
     """
     Validate a regex pattern against test strings
@@ -22,6 +29,34 @@ def validate_regex(
     Returns:
         RegexValidationResponse with results
     """
+    if len(pattern) > MAX_PATTERN_LENGTH:
+        return RegexValidationResponse(
+            success=False,
+            message=f"Pattern too long (max {MAX_PATTERN_LENGTH} characters)",
+            pattern=pattern,
+            results=[],
+            valid_pattern=False,
+        )
+
+    if len(test_strings) > MAX_TEST_STRINGS:
+        return RegexValidationResponse(
+            success=False,
+            message=f"Too many test strings (max {MAX_TEST_STRINGS})",
+            pattern=pattern,
+            results=[],
+            valid_pattern=False,
+        )
+
+    for test_string in test_strings:
+        if len(test_string) > MAX_TEST_STRING_LENGTH:
+            return RegexValidationResponse(
+                success=False,
+                message=f"Test string too long (max {MAX_TEST_STRING_LENGTH} characters)",
+                pattern=pattern,
+                results=[],
+                valid_pattern=False,
+            )
+
     try:
         # Parse flags
         regex_flags = 0

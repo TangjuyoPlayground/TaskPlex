@@ -2,6 +2,8 @@
 JSON data generator API endpoints
 """
 
+import asyncio
+
 from fastapi import APIRouter, HTTPException
 
 from app.models.json_data_generator import (
@@ -11,6 +13,10 @@ from app.models.json_data_generator import (
 from app.services.json_data_generator_service import generate_json_data
 
 router = APIRouter(prefix="/json-data-generator", tags=["JSON Data Generator"])
+
+# Hard wall-clock cap for generation; protects against `rstr.xeger` hanging
+# on pathological patterns even with per-pattern length caps.
+_GENERATION_TIMEOUT_SECONDS = 5.0
 
 
 @router.post("/generate", response_model=JSONDataGeneratorResponse)
@@ -34,10 +40,16 @@ async def generate_json_data_endpoint(request: JSONDataGeneratorRequest):
     The {{regex:pattern}} syntax allows you to specify regex patterns that will be
     used to generate random values for each iteration.
     """
-    result = generate_json_data(
-        template=request.template,
-        iterations=request.iterations,
-    )
+    try:
+        result = await asyncio.wait_for(
+            asyncio.to_thread(generate_json_data, request.template, request.iterations),
+            timeout=_GENERATION_TIMEOUT_SECONDS,
+        )
+    except TimeoutError:
+        raise HTTPException(
+            status_code=400,
+            detail="Generation timed out — template patterns are too expensive.",
+        ) from None
 
     if not result.success:
         raise HTTPException(status_code=400, detail=result.message)

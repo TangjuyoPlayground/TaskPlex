@@ -2,13 +2,12 @@
 Lorem Ipsum generator models
 """
 
-from enum import Enum
-from typing import Optional
+from enum import StrEnum
 
 from pydantic import BaseModel, Field
 
 
-class LoremIpsumType(str, Enum):
+class LoremIpsumType(StrEnum):
     """Type of Lorem Ipsum generation"""
 
     PARAGRAPHS = "paragraphs"
@@ -31,6 +30,6 @@ class LoremIpsumResponse(BaseModel):
 
     success: bool
     message: str
-    text: Optional[str] = None
-    type: Optional[str] = None
-    count: Optional[int] = None
+    text: str | None = None
+    type: str | None = None
+    count: int | None = None

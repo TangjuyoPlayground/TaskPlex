@@ -2,8 +2,6 @@
 JSON validator models
 """
 
-from typing import List, Optional
-
 from pydantic import BaseModel, Field
 
 
@@ -11,8 +9,8 @@ class JSONError(BaseModel):
     """JSON validation error"""
 
     message: str
-    line: Optional[int] = None
-    column: Optional[int] = None
+    line: int | None = None
+    column: int | None = None
 
 
 class JSONValidationRequest(BaseModel):
@@ -27,4 +25,4 @@ class JSONValidationResponse(BaseModel):
     success: bool
     message: str
     valid: bool
-    errors: List[JSONError] = []
+    errors: list[JSONError] = []

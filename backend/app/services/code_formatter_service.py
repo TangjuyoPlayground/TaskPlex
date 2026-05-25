@@ -213,7 +213,6 @@ def _format_html(html: str, indent_size: int, indent_char: str) -> str:
         level = 0
         formatted_lines = []
         i = 0
-        in_tag = False
         tag_buffer = ""
 
         while i < len(html):
@@ -279,7 +278,7 @@ def _format_html(html: str, indent_size: int, indent_char: str) -> str:
         result = re.sub(r"\n{3,}", "\n\n", result)
         return result
 
-    except Exception as e:
+    except Exception:
         # Fallback: simple formatting with line breaks
         import re
 
@@ -347,6 +346,6 @@ def _format_css(css: str, indent_size: int, indent_char: str) -> str:
         result = re.sub(r"\n{3,}", "\n\n", result)
         return result.strip()
 
-    except Exception as e:
+    except Exception:
         # Fallback: return original
         return css

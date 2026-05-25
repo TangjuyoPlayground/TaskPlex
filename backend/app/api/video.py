@@ -4,9 +4,8 @@ Video processing API endpoints
 
 import asyncio
 from pathlib import Path
-from typing import List
 
-from fastapi import APIRouter, BackgroundTasks, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 
 from app.config import TEMP_DIR
 from app.models.video import VideoProcessingResponse
@@ -61,8 +60,8 @@ async def compress_video_endpoint(
         output_filename = generate_unique_filename(f"compressed_{file.filename}")
         output_path = TEMP_DIR / output_filename
 
-        # Compress video
-        result = compress_video(input_path, output_path, quality)
+        # Compress video (FFmpeg subprocess is blocking — offload it)
+        result = await asyncio.to_thread(compress_video, input_path, output_path, quality)
 
         if not result.success:
             raise HTTPException(status_code=500, detail=result.message)
@@ -109,7 +108,9 @@ async def convert_video_endpoint(
         output_path = TEMP_DIR / output_filename
 
         # Convert video
-        result = convert_video(input_path, output_path, output_format, quality)
+        result = await asyncio.to_thread(
+            convert_video, input_path, output_path, output_format, quality
+        )
 
         if not result.success:
             raise HTTPException(status_code=500, detail=result.message)
@@ -155,7 +156,7 @@ async def rotate_video_endpoint(
         output_path = TEMP_DIR / output_filename
 
         # Rotate video
-        result = rotate_video(input_path, output_path, angle)
+        result = await asyncio.to_thread(rotate_video, input_path, output_path, angle)
 
         if not result.success:
             raise HTTPException(status_code=500, detail=result.message)
@@ -209,14 +210,15 @@ async def video_to_gif_endpoint(
         output_path = TEMP_DIR / output_filename
 
         # Convert video to GIF
-        result = video_to_gif(
-            input_path=input_path,
-            output_path=output_path,
-            start_time=start_time,
-            duration=duration,
-            width=width,
-            fps=fps,
-            loop=loop,
+        result = await asyncio.to_thread(
+            video_to_gif,
+            input_path,
+            output_path,
+            start_time,
+            duration,
+            width,
+            fps,
+            loop,
         )
 
         if not result.success:
@@ -257,11 +259,8 @@ async def extract_audio_endpoint(
         output_filename = generate_unique_filename(f"{base_name}_audio.{output_format}")
         output_path = TEMP_DIR / output_filename
 
-        result = extract_audio(
-            input_path=input_path,
-            output_path=output_path,
-            output_format=output_format,
-            bitrate=bitrate,
+        result = await asyncio.to_thread(
+            extract_audio, input_path, output_path, output_format, bitrate
         )
 
         if not result.success:
@@ -276,7 +275,7 @@ async def extract_audio_endpoint(
 
 @router.post("/merge", response_model=VideoProcessingResponse)
 async def merge_videos_endpoint(
-    files: List[UploadFile] = File(..., description="Video files to merge (in order)"),
+    files: list[UploadFile] = File(..., description="Video files to merge (in order)"),
     output_format: str = Form("mp4", description="Output format (mp4, avi, mov, etc.)"),
     quality: str = Form("medium", description="Output quality (low, medium, high)"),
     merge_mode: str = Form(
@@ -327,7 +326,9 @@ async def merge_videos_endpoint(
         output_path = TEMP_DIR / output_filename
 
         # Merge videos
-        result = merge_videos(input_paths, output_path, output_format, quality, merge_mode)
+        result = await asyncio.to_thread(
+            merge_videos, input_paths, output_path, output_format, quality, merge_mode
+        )
 
         if not result.success:
             raise HTTPException(status_code=500, detail=result.message)
@@ -387,7 +388,6 @@ async def run_merge_task(
 
 @router.post("/compress/async")
 async def compress_video_async(
-    background_tasks: BackgroundTasks,
     file: UploadFile = File(..., description="Video file to compress"),
     quality: str = Form("medium", description="Compression quality (low, medium, high)"),
 ):
@@ -428,7 +428,6 @@ async def compress_video_async(
 
 @router.post("/convert/async")
 async def convert_video_async(
-    background_tasks: BackgroundTasks,
     file: UploadFile = File(..., description="Video file to convert"),
     output_format: str = Form(..., description="Target format (mp4, avi, mov, etc.)"),
     quality: str = Form("medium", description="Conversion quality (low, medium, high)"),
@@ -472,8 +471,7 @@ async def convert_video_async(
 
 @router.post("/merge/async")
 async def merge_videos_async(
-    background_tasks: BackgroundTasks,
-    files: List[UploadFile] = File(..., description="Video files to merge (in order)"),
+    files: list[UploadFile] = File(..., description="Video files to merge (in order)"),
     output_format: str = Form("mp4", description="Output format (mp4, avi, mov, etc.)"),
     quality: str = Form("medium", description="Output quality (low, medium, high)"),
     merge_mode: str = Form(

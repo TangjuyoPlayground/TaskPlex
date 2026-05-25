@@ -1,23 +1,21 @@
-from typing import List, Optional
-
 from pydantic import BaseModel
 
 
 class PDFProcessingResponse(BaseModel):
     success: bool
     message: str
-    filename: Optional[str] = None
-    download_url: Optional[str] = None
-    download_urls: Optional[List[str]] = None
-    total_pages: Optional[int] = None
-    original_size: Optional[int] = None
-    processed_size: Optional[int] = None
-    filenames: Optional[List[str]] = None
+    filename: str | None = None
+    download_url: str | None = None
+    download_urls: list[str] | None = None
+    total_pages: int | None = None
+    original_size: int | None = None
+    processed_size: int | None = None
+    filenames: list[str] | None = None
 
 
 class PDFSplitRequest(BaseModel):
-    pages: Optional[str] = None
-    page_ranges: Optional[str] = None
+    pages: str | None = None
+    page_ranges: str | None = None
 
 
 class PDFReorganizeRequest(BaseModel):
@@ -29,4 +27,4 @@ class PDFInfoResponse(BaseModel):
     page_count: int
     file_size: int
     encrypted: bool
-    metadata: Optional[dict] = None
+    metadata: dict | None = None

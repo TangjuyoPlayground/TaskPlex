@@ -4,7 +4,6 @@ Text extractor service for keywords, emails, and URLs
 
 from collections import Counter
 import re
-from typing import List
 
 from app.models.text_extractor import (
     EmailExtractorResponse,
@@ -105,13 +104,8 @@ def extract_keywords(request: TextExtractorRequest) -> KeywordExtractorResponse:
             "avec",
             "sans",
             "el",
-            "la",
-            "de",
-            "que",
             "y",
-            "a",
             "en",
-            "un",
             "ser",
             "se",
             "no",
@@ -123,7 +117,6 @@ def extract_keywords(request: TextExtractorRequest) -> KeywordExtractorResponse:
             "como",
             "estar",
             "tener",
-            "le",
             "lo",
         }
 

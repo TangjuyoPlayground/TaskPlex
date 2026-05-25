@@ -20,35 +20,42 @@ from app.services.video_service import (
 class TestGetAvailableH264Encoder:
     """Tests for encoder detection"""
 
-    @patch("app.services.video_service.subprocess.run")
+    @pytest.fixture(autouse=True)
+    def _clear_encoder_cache(self):
+        """The helper is lru_cached — wipe state between tests."""
+        get_available_h264_encoder.cache_clear()
+        yield
+        get_available_h264_encoder.cache_clear()
+
+    @patch("app.services._ffmpeg.subprocess.run")
     def test_libx264_available(self, mock_run):
         """Test detection of libx264"""
         mock_run.return_value = MagicMock(stdout="V..... libx264 H.264 encoder")
         result = get_available_h264_encoder()
         assert result == "libx264"
 
-    @patch("app.services.video_service.subprocess.run")
+    @patch("app.services._ffmpeg.subprocess.run")
     def test_libopenh264_fallback(self, mock_run):
         """Test fallback to libopenh264"""
         mock_run.return_value = MagicMock(stdout="V..... libopenh264")
         result = get_available_h264_encoder()
         assert result == "libopenh264"
 
-    @patch("app.services.video_service.subprocess.run")
+    @patch("app.services._ffmpeg.subprocess.run")
     def test_h264_vaapi_fallback(self, mock_run):
         """Test fallback to h264_vaapi"""
         mock_run.return_value = MagicMock(stdout="V..... h264_vaapi")
         result = get_available_h264_encoder()
         assert result == "h264_vaapi"
 
-    @patch("app.services.video_service.subprocess.run")
+    @patch("app.services._ffmpeg.subprocess.run")
     def test_no_encoder_available(self, mock_run):
         """Test when no encoder is available"""
         mock_run.return_value = MagicMock(stdout="no encoders")
         result = get_available_h264_encoder()
         assert result is None
 
-    @patch("app.services.video_service.subprocess.run")
+    @patch("app.services._ffmpeg.subprocess.run")
     def test_subprocess_exception(self, mock_run):
         """Test handling subprocess exception"""
         mock_run.side_effect = Exception("Command failed")

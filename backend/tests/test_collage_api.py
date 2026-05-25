@@ -3,7 +3,6 @@ Tests for collage API endpoint
 """
 
 import io
-from pathlib import Path
 
 from fastapi.testclient import TestClient
 from PIL import Image

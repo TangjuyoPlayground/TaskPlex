@@ -3,8 +3,6 @@ Palette generator service
 """
 
 import colorsys
-import math
-from typing import List, Tuple
 
 from app.models.palette_generator import (
     ColorInfo,
@@ -30,7 +28,7 @@ def generate_palette(request: PaletteGeneratorRequest) -> PaletteGeneratorRespon
         (r, g, b), _ = detect_and_parse(request.base_color)
         h, s, l = rgb_to_hsl(r, g, b)
 
-        colors: List[ColorInfo] = []
+        colors: list[ColorInfo] = []
         base_hex = f"#{r:02x}{g:02x}{b:02x}"
 
         if request.scheme == PaletteScheme.MONOCHROMATIC:
@@ -81,7 +79,7 @@ def generate_palette(request: PaletteGeneratorRequest) -> PaletteGeneratorRespon
         )
 
 
-def _hsl_to_rgb_hex(h: float, s: float, l: float) -> Tuple[str, str, str]:
+def _hsl_to_rgb_hex(h: float, s: float, l: float) -> tuple[str, str, str]:
     """Convert HSL to RGB and return hex, rgb, hsl strings"""
     r_f, g_f, b_f = colorsys.hls_to_rgb(h / 360, l / 100, s / 100)
     r = int(max(0, min(255, round(r_f * 255))))
@@ -93,7 +91,7 @@ def _hsl_to_rgb_hex(h: float, s: float, l: float) -> Tuple[str, str, str]:
     return hex_value, rgb_value, hsl_value
 
 
-def _generate_monochromatic(h: float, s: float, l: float, count: int) -> List[ColorInfo]:
+def _generate_monochromatic(h: float, s: float, l: float, count: int) -> list[ColorInfo]:
     """Generate monochromatic palette (same hue, varying saturation/lightness)"""
     colors = []
     for i in range(count):
@@ -105,7 +103,7 @@ def _generate_monochromatic(h: float, s: float, l: float, count: int) -> List[Co
     return colors
 
 
-def _generate_complementary(h: float, s: float, l: float, count: int) -> List[ColorInfo]:
+def _generate_complementary(h: float, s: float, l: float, count: int) -> list[ColorInfo]:
     """Generate complementary palette (base + opposite color)"""
     colors = []
     # Base color variations
@@ -124,7 +122,7 @@ def _generate_complementary(h: float, s: float, l: float, count: int) -> List[Co
     return colors
 
 
-def _generate_triadic(h: float, s: float, l: float, count: int) -> List[ColorInfo]:
+def _generate_triadic(h: float, s: float, l: float, count: int) -> list[ColorInfo]:
     """Generate triadic palette (three colors 120° apart)"""
     colors = []
     hues = [h, (h + 120) % 360, (h + 240) % 360]
@@ -139,7 +137,7 @@ def _generate_triadic(h: float, s: float, l: float, count: int) -> List[ColorInf
     return colors[:count]
 
 
-def _generate_analogous(h: float, s: float, l: float, count: int) -> List[ColorInfo]:
+def _generate_analogous(h: float, s: float, l: float, count: int) -> list[ColorInfo]:
     """Generate analogous palette (adjacent colors ±30°)"""
     colors = []
     step = 30 / (count - 1) if count > 1 else 0
@@ -153,7 +151,7 @@ def _generate_analogous(h: float, s: float, l: float, count: int) -> List[ColorI
     return colors
 
 
-def _generate_split_complementary(h: float, s: float, l: float, count: int) -> List[ColorInfo]:
+def _generate_split_complementary(h: float, s: float, l: float, count: int) -> list[ColorInfo]:
     """Generate split complementary palette (base + two colors adjacent to complement)"""
     colors = []
     # Base color
@@ -183,7 +181,7 @@ def _generate_split_complementary(h: float, s: float, l: float, count: int) -> L
     return colors[:count]
 
 
-def _generate_tetradic(h: float, s: float, l: float, count: int) -> List[ColorInfo]:
+def _generate_tetradic(h: float, s: float, l: float, count: int) -> list[ColorInfo]:
     """Generate tetradic palette (four colors forming a rectangle)"""
     colors = []
     # Four hues: base, base+90°, base+180°, base+270°
