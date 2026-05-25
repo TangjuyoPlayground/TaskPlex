@@ -160,3 +160,4 @@ export const QRCodeReaderScreen: React.FC = () => {
   );
 };
 
+export default QRCodeReaderScreen;

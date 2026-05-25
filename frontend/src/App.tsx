@@ -12,107 +12,92 @@ import { HotkeysProvider } from './contexts/HotkeysContext';
 import { DownloadNotifications } from './components/ui';
 import { getAllModules } from './config/modules';
 
-// Helper function to create lazy components with better error handling
-const createLazyComponent = <T extends React.ComponentType<Record<string, unknown>>>(
-  importFn: () => Promise<{ [K: string]: T }>,
-  componentName: string
-) => {
-  return lazy(async () => {
-    try {
-      const module = await importFn();
-      const component = module[componentName];
-      if (!component) {
-        throw new Error(`Component ${componentName} not found in module. Available exports: ${Object.keys(module).join(', ')}`);
-      }
-      return { default: component };
-    } catch (error) {
-      console.error(`Failed to load component ${componentName}:`, error);
-      throw error;
-    }
-  });
-};
+const HomeDashboard = lazy(() => import('./pages/HomeDashboard'));
+const SettingsScreen = lazy(() => import('./pages/SettingsScreen'));
 
-// Lazy load all page components for code splitting
-const HomeDashboard = createLazyComponent(() => import('./pages/HomeDashboard'), 'HomeDashboard');
-const VideoScreen = createLazyComponent(() => import('./pages/VideoScreen'), 'VideoScreen');
-const RotateVideoScreen = createLazyComponent(() => import('./pages/RotateVideoScreen'), 'RotateVideoScreen');
-const ExtractAudioScreen = createLazyComponent(() => import('./pages/ExtractAudioScreen'), 'ExtractAudioScreen');
-const VideoToGIFScreen = createLazyComponent(() => import('./pages/VideoToGIFScreen'), 'VideoToGIFScreen');
-const VideoMergeScreen = createLazyComponent(() => import('./pages/VideoMergeScreen'), 'VideoMergeScreen');
-const ImageScreen = createLazyComponent(() => import('./pages/ImageScreen'), 'ImageScreen');
-const RotateImageScreen = createLazyComponent(() => import('./pages/RotateImageScreen'), 'RotateImageScreen');
-const FlipImageScreen = createLazyComponent(() => import('./pages/FlipImageScreen'), 'FlipImageScreen');
-const ImageToIconScreen = createLazyComponent(() => import('./pages/ImageToIconScreen'), 'ImageToIconScreen');
-const AdjustImageScreen = createLazyComponent(() => import('./pages/AdjustImageScreen'), 'AdjustImageScreen');
-const ExtractColorsScreen = createLazyComponent(() => import('./pages/ExtractColorsScreen'), 'ExtractColorsScreen');
-const ResizeImageScreen = createLazyComponent(() => import('./pages/ResizeImageScreen'), 'ResizeImageScreen');
-const RegexScreen = createLazyComponent(() => import('./pages/RegexScreen'), 'RegexScreen');
-const UnitsScreen = createLazyComponent(() => import('./pages/UnitsScreen'), 'UnitsScreen');
-const QRCodeScreen = createLazyComponent(() => import('./pages/QRCodeScreen'), 'QRCodeScreen');
-const QRCodeReaderScreen = createLazyComponent(() => import('./pages/QRCodeReaderScreen'), 'QRCodeReaderScreen');
-const BarcodeGeneratorScreen = createLazyComponent(() => import('./pages/BarcodeGeneratorScreen'), 'BarcodeGeneratorScreen');
-const CodeFormatterScreen = createLazyComponent(() => import('./pages/CodeFormatterScreen'), 'CodeFormatterScreen');
-const CSSMinifierScreen = createLazyComponent(() => import('./pages/CSSMinifierScreen'), 'CSSMinifierScreen');
-const JSMinifierScreen = createLazyComponent(() => import('./pages/JSMinifierScreen'), 'JSMinifierScreen');
-const JSONFormatterScreen = createLazyComponent(() => import('./pages/JSONFormatterScreen'), 'JSONFormatterScreen');
-const JSONMinifierScreen = createLazyComponent(() => import('./pages/JSONMinifierScreen'), 'JSONMinifierScreen');
-const JSONDataGeneratorScreen = createLazyComponent(() => import('./pages/JSONDataGeneratorScreen'), 'JSONDataGeneratorScreen');
-const XMLFormatterScreen = createLazyComponent(() => import('./pages/XMLFormatterScreen'), 'XMLFormatterScreen');
-const CodeMinifierScreen = createLazyComponent(() => import('./pages/CodeMinifierScreen'), 'CodeMinifierScreen');
-const HTMLFormatterScreen = createLazyComponent(() => import('./pages/HTMLFormatterScreen'), 'HTMLFormatterScreen');
-const HTMLValidatorScreen = createLazyComponent(() => import('./pages/HTMLValidatorScreen'), 'HTMLValidatorScreen');
-const JSONValidatorScreen = createLazyComponent(() => import('./pages/JSONValidatorScreen'), 'JSONValidatorScreen');
-const XMLValidatorScreen = createLazyComponent(() => import('./pages/XMLValidatorScreen'), 'XMLValidatorScreen');
-const JSValidatorScreen = createLazyComponent(() => import('./pages/JSValidatorScreen'), 'JSValidatorScreen');
-const PyValidatorScreen = createLazyComponent(() => import('./pages/PyValidatorScreen'), 'PyValidatorScreen');
-const HTMLMinifierScreen = createLazyComponent(() => import('./pages/HTMLMinifierScreen'), 'HTMLMinifierScreen');
-const CSSFormatterScreen = createLazyComponent(() => import('./pages/CSSFormatterScreen'), 'CSSFormatterScreen');
-const JSFormatterScreen = createLazyComponent(() => import('./pages/JSFormatterScreen'), 'JSFormatterScreen');
-const XMLMinifierScreen = createLazyComponent(() => import('./pages/XMLMinifierScreen'), 'XMLMinifierScreen');
-const TextFormatterScreen = createLazyComponent(() => import('./pages/TextFormatterScreen'), 'TextFormatterScreen');
-const FilterImageScreen = createLazyComponent(() => import('./pages/FilterImageScreen'), 'FilterImageScreen');
-const CreateCollageScreen = createLazyComponent(() => import('./pages/CreateCollageScreen'), 'CreateCollageScreen');
-const HashGeneratorScreen = createLazyComponent(() => import('./pages/HashGeneratorScreen'), 'HashGeneratorScreen');
-const PasswordGeneratorScreen = createLazyComponent(() => import('./pages/PasswordGeneratorScreen'), 'PasswordGeneratorScreen');
-const PasswordCheckerScreen = createLazyComponent(() => import('./pages/PasswordCheckerScreen'), 'PasswordCheckerScreen');
-const FileEncryptionScreen = createLazyComponent(() => import('./pages/FileEncryptionScreen'), 'FileEncryptionScreen');
-const FileHashScreen = createLazyComponent(() => import('./pages/FileHashScreen'), 'FileHashScreen');
-const UUIDGeneratorScreen = createLazyComponent(() => import('./pages/UUIDGeneratorScreen'), 'UUIDGeneratorScreen');
-const URLEncoderScreen = createLazyComponent(() => import('./pages/URLEncoderScreen'), 'URLEncoderScreen');
-const Base64Screen = createLazyComponent(() => import('./pages/Base64Screen'), 'Base64Screen');
-const Base64EncodeScreen = createLazyComponent(() => import('./pages/Base64EncodeScreen'), 'Base64EncodeScreen');
-const Base64DecodeScreen = createLazyComponent(() => import('./pages/Base64DecodeScreen'), 'Base64DecodeScreen');
-const SettingsScreen = createLazyComponent(() => import('./pages/SettingsScreen'), 'SettingsScreen');
-const ColorConverterScreen = createLazyComponent(() => import('./pages/ColorConverterScreen'), 'ColorConverterScreen');
-const NumberConverterScreen = createLazyComponent(() => import('./pages/NumberConverterScreen'), 'NumberConverterScreen');
-const LoremIpsumScreen = createLazyComponent(() => import('./pages/LoremIpsumScreen'), 'LoremIpsumScreen');
-const WordCounterScreen = createLazyComponent(() => import('./pages/WordCounterScreen'), 'WordCounterScreen');
-const AccentRemoverScreen = createLazyComponent(() => import('./pages/AccentRemoverScreen'), 'AccentRemoverScreen');
-const CaseConverterScreen = createLazyComponent(() => import('./pages/CaseConverterScreen'), 'CaseConverterScreen');
-const SlugGeneratorScreen = createLazyComponent(() => import('./pages/SlugGeneratorScreen'), 'SlugGeneratorScreen');
-const KeywordExtractorScreen = createLazyComponent(() => import('./pages/KeywordExtractorScreen'), 'KeywordExtractorScreen');
-const EmailExtractorScreen = createLazyComponent(() => import('./pages/EmailExtractorScreen'), 'EmailExtractorScreen');
-const URLExtractorScreen = createLazyComponent(() => import('./pages/URLExtractorScreen'), 'URLExtractorScreen');
-const PaletteGeneratorScreen = createLazyComponent(() => import('./pages/PaletteGeneratorScreen'), 'PaletteGeneratorScreen');
-const GradientGeneratorScreen = createLazyComponent(() => import('./pages/GradientGeneratorScreen'), 'GradientGeneratorScreen');
-const CSVToJSONScreen = createLazyComponent(() => import('./pages/CSVToJSONScreen'), 'CSVToJSONScreen');
-const JSONToCSVScreen = createLazyComponent(() => import('./pages/JSONToCSVScreen'), 'JSONToCSVScreen');
-const AudioConvertScreen = createLazyComponent(() => import('./pages/AudioConvertScreen'), 'AudioConvertScreen');
-const AudioCompressScreen = createLazyComponent(() => import('./pages/AudioCompressScreen'), 'AudioCompressScreen');
-const AudioMergeScreen = createLazyComponent(() => import('./pages/AudioMergeScreen'), 'AudioMergeScreen');
-const AudioMetadataScreen = createLazyComponent(() => import('./pages/AudioMetadataScreen'), 'AudioMetadataScreen');
+const VideoScreen = lazy(() => import('./pages/VideoScreen'));
+const RotateVideoScreen = lazy(() => import('./pages/RotateVideoScreen'));
+const ExtractAudioScreen = lazy(() => import('./pages/ExtractAudioScreen'));
+const VideoToGIFScreen = lazy(() => import('./pages/VideoToGIFScreen'));
+const VideoMergeScreen = lazy(() => import('./pages/VideoMergeScreen'));
 
-// PDF Module - lazy loaded (heavy dependencies like react-pdf)
-const PDFCompress = createLazyComponent(() => import('./pages/pdf/PDFCompress'), 'PDFCompress');
-const PDFMerge = createLazyComponent(() => import('./pages/pdf/PDFMerge'), 'PDFMerge');
-const PDFSplit = createLazyComponent(() => import('./pages/pdf/PDFSplit'), 'PDFSplit');
-const PDFReorganize = createLazyComponent(() => import('./pages/pdf/PDFReorganize'), 'PDFReorganize');
-const PDFOCR = createLazyComponent(() => import('./pages/pdf/PDFOCR'), 'PDFOCR');
-const PDFPassword = createLazyComponent(() => import('./pages/pdf/PDFPassword'), 'PDFPassword');
-const PDFToImages = createLazyComponent(() => import('./pages/pdf/PDFToImagesScreen'), 'PDFToImagesScreen');
-const ImagesToPDF = createLazyComponent(() => import('./pages/pdf/ImagesToPDFScreen'), 'ImagesToPDFScreen');
+const ImageScreen = lazy(() => import('./pages/ImageScreen'));
+const RotateImageScreen = lazy(() => import('./pages/RotateImageScreen'));
+const FlipImageScreen = lazy(() => import('./pages/FlipImageScreen'));
+const ImageToIconScreen = lazy(() => import('./pages/ImageToIconScreen'));
+const AdjustImageScreen = lazy(() => import('./pages/AdjustImageScreen'));
+const FilterImageScreen = lazy(() => import('./pages/FilterImageScreen'));
+const ExtractColorsScreen = lazy(() => import('./pages/ExtractColorsScreen'));
+const ResizeImageScreen = lazy(() => import('./pages/ResizeImageScreen'));
+const CreateCollageScreen = lazy(() => import('./pages/CreateCollageScreen'));
 
-// Map module IDs to their corresponding React components
+const AudioConvertScreen = lazy(() => import('./pages/AudioConvertScreen'));
+const AudioCompressScreen = lazy(() => import('./pages/AudioCompressScreen'));
+const AudioMergeScreen = lazy(() => import('./pages/AudioMergeScreen'));
+const AudioMetadataScreen = lazy(() => import('./pages/AudioMetadataScreen'));
+
+const PDFCompress = lazy(() => import('./pages/pdf/PDFCompress'));
+const PDFMerge = lazy(() => import('./pages/pdf/PDFMerge'));
+const PDFSplit = lazy(() => import('./pages/pdf/PDFSplit'));
+const PDFReorganize = lazy(() => import('./pages/pdf/PDFReorganize'));
+const PDFOCR = lazy(() => import('./pages/pdf/PDFOCR'));
+const PDFPassword = lazy(() => import('./pages/pdf/PDFPassword'));
+const PDFToImages = lazy(() => import('./pages/pdf/PDFToImagesScreen'));
+const ImagesToPDF = lazy(() => import('./pages/pdf/ImagesToPDFScreen'));
+
+const RegexScreen = lazy(() => import('./pages/RegexScreen'));
+const UnitsScreen = lazy(() => import('./pages/UnitsScreen'));
+const QRCodeScreen = lazy(() => import('./pages/QRCodeScreen'));
+const QRCodeReaderScreen = lazy(() => import('./pages/QRCodeReaderScreen'));
+const BarcodeGeneratorScreen = lazy(() => import('./pages/BarcodeGeneratorScreen'));
+const ColorConverterScreen = lazy(() => import('./pages/ColorConverterScreen'));
+const NumberConverterScreen = lazy(() => import('./pages/NumberConverterScreen'));
+const LoremIpsumScreen = lazy(() => import('./pages/LoremIpsumScreen'));
+const WordCounterScreen = lazy(() => import('./pages/WordCounterScreen'));
+const AccentRemoverScreen = lazy(() => import('./pages/AccentRemoverScreen'));
+const CaseConverterScreen = lazy(() => import('./pages/CaseConverterScreen'));
+const SlugGeneratorScreen = lazy(() => import('./pages/SlugGeneratorScreen'));
+const KeywordExtractorScreen = lazy(() => import('./pages/KeywordExtractorScreen'));
+const EmailExtractorScreen = lazy(() => import('./pages/EmailExtractorScreen'));
+const URLExtractorScreen = lazy(() => import('./pages/URLExtractorScreen'));
+const PaletteGeneratorScreen = lazy(() => import('./pages/PaletteGeneratorScreen'));
+const GradientGeneratorScreen = lazy(() => import('./pages/GradientGeneratorScreen'));
+const JSONDataGeneratorScreen = lazy(() => import('./pages/JSONDataGeneratorScreen'));
+const CSVToJSONScreen = lazy(() => import('./pages/CSVToJSONScreen'));
+const JSONToCSVScreen = lazy(() => import('./pages/JSONToCSVScreen'));
+const TextFormatterScreen = lazy(() => import('./pages/TextFormatterScreen'));
+
+const CodeFormatterScreen = lazy(() => import('./pages/CodeFormatterScreen'));
+const CodeMinifierScreen = lazy(() => import('./pages/CodeMinifierScreen'));
+const JSONFormatterScreen = lazy(() => import('./pages/JSONFormatterScreen'));
+const JSONMinifierScreen = lazy(() => import('./pages/JSONMinifierScreen'));
+const XMLFormatterScreen = lazy(() => import('./pages/XMLFormatterScreen'));
+const XMLMinifierScreen = lazy(() => import('./pages/XMLMinifierScreen'));
+const HTMLFormatterScreen = lazy(() => import('./pages/HTMLFormatterScreen'));
+const HTMLMinifierScreen = lazy(() => import('./pages/HTMLMinifierScreen'));
+const CSSFormatterScreen = lazy(() => import('./pages/CSSFormatterScreen'));
+const CSSMinifierScreen = lazy(() => import('./pages/CSSMinifierScreen'));
+const JSFormatterScreen = lazy(() => import('./pages/JSFormatterScreen'));
+const JSMinifierScreen = lazy(() => import('./pages/JSMinifierScreen'));
+
+const HTMLValidatorScreen = lazy(() => import('./pages/HTMLValidatorScreen'));
+const JSONValidatorScreen = lazy(() => import('./pages/JSONValidatorScreen'));
+const XMLValidatorScreen = lazy(() => import('./pages/XMLValidatorScreen'));
+const JSValidatorScreen = lazy(() => import('./pages/JSValidatorScreen'));
+const PyValidatorScreen = lazy(() => import('./pages/PyValidatorScreen'));
+
+const HashGeneratorScreen = lazy(() => import('./pages/HashGeneratorScreen'));
+const FileHashScreen = lazy(() => import('./pages/FileHashScreen'));
+const FileEncryptionScreen = lazy(() => import('./pages/FileEncryptionScreen'));
+const PasswordGeneratorScreen = lazy(() => import('./pages/PasswordGeneratorScreen'));
+const PasswordCheckerScreen = lazy(() => import('./pages/PasswordCheckerScreen'));
+const UUIDGeneratorScreen = lazy(() => import('./pages/UUIDGeneratorScreen'));
+const URLEncoderScreen = lazy(() => import('./pages/URLEncoderScreen'));
+const Base64Screen = lazy(() => import('./pages/Base64Screen'));
+const Base64EncodeScreen = lazy(() => import('./pages/Base64EncodeScreen'));
+const Base64DecodeScreen = lazy(() => import('./pages/Base64DecodeScreen'));
+
+// Map module IDs to their corresponding lazy-loaded components
 const componentMap: Record<string, React.LazyExoticComponent<React.ComponentType<Record<string, unknown>>>> = {
   // Video
   'video-compress': VideoScreen,
@@ -120,12 +105,14 @@ const componentMap: Record<string, React.LazyExoticComponent<React.ComponentType
   'video-rotate': RotateVideoScreen,
   'video-extract-audio': ExtractAudioScreen,
   'video-to-gif': VideoToGIFScreen,
+  'video-merge': VideoMergeScreen,
+
+  // Audio
   'audio-convert': AudioConvertScreen,
   'audio-compress': AudioCompressScreen,
   'audio-merge': AudioMergeScreen,
   'audio-metadata': AudioMetadataScreen,
-  'video-merge': VideoMergeScreen,
-  
+
   // Image
   'image-compress': ImageScreen,
   'image-convert': ImageScreen,
@@ -137,7 +124,7 @@ const componentMap: Record<string, React.LazyExoticComponent<React.ComponentType
   'image-extract-colors': ExtractColorsScreen,
   'image-collage': CreateCollageScreen,
   'image-resize': ResizeImageScreen,
-  
+
   // PDF
   'pdf-compress': PDFCompress,
   'pdf-merge': PDFMerge,
@@ -147,7 +134,7 @@ const componentMap: Record<string, React.LazyExoticComponent<React.ComponentType
   'pdf-password': PDFPassword,
   'pdf-to-images': PDFToImages,
   'pdf-images-to-pdf': ImagesToPDF,
-  
+
   // Developer
   'regex': RegexScreen,
   'units': UnitsScreen,
@@ -163,22 +150,19 @@ const componentMap: Record<string, React.LazyExoticComponent<React.ComponentType
   'slug-generator': SlugGeneratorScreen,
   'keyword-extractor': KeywordExtractorScreen,
   'email-extractor': EmailExtractorScreen,
-    'url-extractor': URLExtractorScreen,
-    'palette-generator': PaletteGeneratorScreen,
-    'gradient-generator': GradientGeneratorScreen,
-    'fake-data-generator': JSONDataGeneratorScreen,
-    
-    // Data
-    'csv-to-json': CSVToJSONScreen,
-    'json-to-csv': JSONToCSVScreen,
+  'url-extractor': URLExtractorScreen,
+  'palette-generator': PaletteGeneratorScreen,
+  'gradient-generator': GradientGeneratorScreen,
+  'fake-data-generator': JSONDataGeneratorScreen,
+
+  // Data
+  'csv-to-json': CSVToJSONScreen,
+  'json-to-csv': JSONToCSVScreen,
+
+  // Format / minify
   'code-formatter': CodeFormatterScreen,
   'code-minifier': CodeMinifierScreen,
   'html-formatter': HTMLFormatterScreen,
-  'html-validator': HTMLValidatorScreen,
-  'json-validator': JSONValidatorScreen,
-  'xml-validator': XMLValidatorScreen,
-  'js-validator': JSValidatorScreen,
-  'py-validator': PyValidatorScreen,
   'html-minifier': HTMLMinifierScreen,
   'css-formatter': CSSFormatterScreen,
   'css-minifier': CSSMinifierScreen,
@@ -189,6 +173,15 @@ const componentMap: Record<string, React.LazyExoticComponent<React.ComponentType
   'xml-formatter': XMLFormatterScreen,
   'xml-minifier': XMLMinifierScreen,
   'text-format': TextFormatterScreen,
+
+  // Validators
+  'html-validator': HTMLValidatorScreen,
+  'json-validator': JSONValidatorScreen,
+  'xml-validator': XMLValidatorScreen,
+  'js-validator': JSValidatorScreen,
+  'py-validator': PyValidatorScreen,
+
+  // Security
   'hash-generator': HashGeneratorScreen,
   'password-generator': PasswordGeneratorScreen,
   'password-checker': PasswordCheckerScreen,
@@ -201,7 +194,6 @@ const componentMap: Record<string, React.LazyExoticComponent<React.ComponentType
   'base64-only-decode': Base64DecodeScreen,
 };
 
-// Create a client
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -216,7 +208,6 @@ const queryClient = new QueryClient({
 });
 
 function App() {
-  // Get all modules and generate routes dynamically
   const allModules = getAllModules();
 
   return (
@@ -265,4 +256,3 @@ function App() {
 }
 
 export default App;
-

@@ -199,3 +199,5 @@ export const RegexScreen: React.FC = () => {
     </div>
   );
 };
+
+export default RegexScreen;

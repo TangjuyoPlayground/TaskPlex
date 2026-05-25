@@ -133,3 +133,4 @@ export const AudioCompressScreen: React.FC = () => {
   );
 };
 
+export default AudioCompressScreen;

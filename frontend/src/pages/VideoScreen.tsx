@@ -254,3 +254,5 @@ export const VideoScreen: React.FC = () => {
     </div>
   );
 };
+
+export default VideoScreen;

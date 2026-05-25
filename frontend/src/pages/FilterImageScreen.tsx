@@ -172,4 +172,4 @@ export const FilterImageScreen: React.FC = () => {
   );
 };
 
-
+export default FilterImageScreen;

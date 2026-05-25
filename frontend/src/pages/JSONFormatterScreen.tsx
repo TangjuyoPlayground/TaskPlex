@@ -20,3 +20,5 @@ export const JSONFormatterScreen: React.FC = () => {
     />
   );
 };
+
+export default JSONFormatterScreen;

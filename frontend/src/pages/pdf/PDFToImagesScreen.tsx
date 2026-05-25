@@ -166,3 +166,4 @@ export const PDFToImagesScreen: React.FC = () => {
   );
 };
 
+export default PDFToImagesScreen;

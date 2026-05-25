@@ -197,3 +197,5 @@ export const HomeDashboard: React.FC = () => {
     </div>
   );
 };
+
+export default HomeDashboard;

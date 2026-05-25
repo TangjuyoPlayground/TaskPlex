@@ -129,3 +129,4 @@ export const KeywordExtractorScreen: React.FC = () => {
   );
 };
 
+export default KeywordExtractorScreen;

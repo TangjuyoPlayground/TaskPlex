@@ -152,3 +152,4 @@ export const SlugGeneratorScreen: React.FC = () => {
   );
 };
 
+export default SlugGeneratorScreen;

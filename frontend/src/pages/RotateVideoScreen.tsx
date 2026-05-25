@@ -177,3 +177,4 @@ export const RotateVideoScreen: React.FC = () => {
   );
 };
 
+export default RotateVideoScreen;

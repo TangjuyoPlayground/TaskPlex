@@ -171,3 +171,5 @@ export const PDFSplit: React.FC = () => {
     </div>
   );
 };
+
+export default PDFSplit;

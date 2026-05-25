@@ -215,4 +215,4 @@ export const AdjustImageScreen: React.FC = () => {
   );
 };
 
-
+export default AdjustImageScreen;

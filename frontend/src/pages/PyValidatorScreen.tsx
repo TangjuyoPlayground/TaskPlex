@@ -15,3 +15,5 @@ export const PyValidatorScreen: React.FC = () => {
     />
   );
 };
+
+export default PyValidatorScreen;

@@ -15,3 +15,5 @@ export const HTMLValidatorScreen: React.FC = () => {
     />
   );
 };
+
+export default HTMLValidatorScreen;

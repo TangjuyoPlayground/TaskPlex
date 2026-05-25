@@ -149,4 +149,4 @@ export const TextFormatterScreen: React.FC = () => {
   );
 };
 
-
+export default TextFormatterScreen;

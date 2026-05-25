@@ -202,4 +202,4 @@ export const ExtractColorsScreen: React.FC = () => {
   );
 };
 
-
+export default ExtractColorsScreen;

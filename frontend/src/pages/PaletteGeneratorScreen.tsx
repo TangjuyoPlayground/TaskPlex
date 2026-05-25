@@ -293,3 +293,4 @@ export const PaletteGeneratorScreen: React.FC = () => {
   );
 };
 
+export default PaletteGeneratorScreen;

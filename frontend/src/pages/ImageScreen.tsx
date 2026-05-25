@@ -207,3 +207,5 @@ export const ImageScreen: React.FC = () => {
     </div>
   );
 };
+
+export default ImageScreen;

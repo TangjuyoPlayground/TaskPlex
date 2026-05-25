@@ -15,3 +15,5 @@ export const JSValidatorScreen: React.FC = () => {
     />
   );
 };
+
+export default JSValidatorScreen;

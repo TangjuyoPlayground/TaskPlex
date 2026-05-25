@@ -48,3 +48,5 @@ export const CodeFormatterScreen: React.FC = () => {
     />
   );
 };
+
+export default CodeFormatterScreen;

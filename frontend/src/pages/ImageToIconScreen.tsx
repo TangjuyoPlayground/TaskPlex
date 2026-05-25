@@ -176,3 +176,4 @@ export const ImageToIconScreen: React.FC = () => {
   );
 };
 
+export default ImageToIconScreen;

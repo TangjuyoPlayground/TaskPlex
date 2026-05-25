@@ -20,3 +20,5 @@ export const XMLMinifierScreen: React.FC = () => {
     />
   );
 };
+
+export default XMLMinifierScreen;

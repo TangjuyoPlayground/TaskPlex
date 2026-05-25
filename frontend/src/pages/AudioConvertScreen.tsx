@@ -145,3 +145,4 @@ export const AudioConvertScreen: React.FC = () => {
   );
 };
 
+export default AudioConvertScreen;

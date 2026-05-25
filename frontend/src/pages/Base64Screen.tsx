@@ -127,3 +127,4 @@ export const Base64Screen: React.FC = () => {
   );
 };
 
+export default Base64Screen;

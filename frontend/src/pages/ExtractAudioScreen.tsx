@@ -135,3 +135,4 @@ export const ExtractAudioScreen: React.FC = () => {
   );
 };
 
+export default ExtractAudioScreen;

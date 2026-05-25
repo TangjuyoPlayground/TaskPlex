@@ -208,3 +208,4 @@ export const PDFOCR: React.FC = () => {
   );
 };
 
+export default PDFOCR;

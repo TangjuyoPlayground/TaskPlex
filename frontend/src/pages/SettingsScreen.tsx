@@ -263,3 +263,5 @@ export const SettingsScreen: React.FC = () => {
     </div>
   );
 };
+
+export default SettingsScreen;

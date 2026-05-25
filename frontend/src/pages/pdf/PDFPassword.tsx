@@ -223,3 +223,4 @@ export const PDFPassword: React.FC = () => {
   );
 };
 
+export default PDFPassword;

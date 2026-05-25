@@ -15,3 +15,5 @@ export const XMLValidatorScreen: React.FC = () => {
     />
   );
 };
+
+export default XMLValidatorScreen;

@@ -266,3 +266,4 @@ export const VideoMergeScreen: React.FC = () => {
   );
 };
 
+export default VideoMergeScreen;

@@ -123,3 +123,5 @@ export const PDFCompress: React.FC = () => {
     </div>
   );
 };
+
+export default PDFCompress;

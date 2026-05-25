@@ -20,3 +20,5 @@ export const CSSMinifierScreen: React.FC = () => {
     />
   );
 };
+
+export default CSSMinifierScreen;

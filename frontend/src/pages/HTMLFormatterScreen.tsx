@@ -25,3 +25,5 @@ export const HTMLFormatterScreen: React.FC = () => {
     />
   );
 };
+
+export default HTMLFormatterScreen;

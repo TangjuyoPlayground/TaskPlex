@@ -139,3 +139,4 @@ export const WordCounterScreen: React.FC = () => {
   );
 };
 
+export default WordCounterScreen;

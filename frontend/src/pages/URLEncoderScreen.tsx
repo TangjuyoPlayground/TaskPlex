@@ -134,3 +134,4 @@ export const URLEncoderScreen: React.FC = () => {
   );
 };
 
+export default URLEncoderScreen;

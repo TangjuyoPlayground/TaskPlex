@@ -43,3 +43,5 @@ export const CodeMinifierScreen: React.FC = () => {
     />
   );
 };
+
+export default CodeMinifierScreen;

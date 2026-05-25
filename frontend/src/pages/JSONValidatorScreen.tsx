@@ -15,3 +15,5 @@ export const JSONValidatorScreen: React.FC = () => {
     />
   );
 };
+
+export default JSONValidatorScreen;

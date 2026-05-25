@@ -20,3 +20,5 @@ export const XMLFormatterScreen: React.FC = () => {
     />
   );
 };
+
+export default XMLFormatterScreen;

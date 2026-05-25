@@ -439,3 +439,4 @@ export const CreateCollageScreen: React.FC = () => {
   );
 };
 
+export default CreateCollageScreen;

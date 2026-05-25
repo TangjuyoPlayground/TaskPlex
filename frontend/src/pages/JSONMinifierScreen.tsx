@@ -20,3 +20,5 @@ export const JSONMinifierScreen: React.FC = () => {
     />
   );
 };
+
+export default JSONMinifierScreen;
