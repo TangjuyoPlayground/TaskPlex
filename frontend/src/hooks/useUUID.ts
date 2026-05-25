@@ -1,12 +1,8 @@
 import { useMutation } from '@tanstack/react-query';
 import { ApiService } from '../services/api';
-import type { UUIDGenerateRequest, UUIDGenerateResponse } from '../types/api';
+import type { UUIDGenerateRequest } from '../types/api';
 
-export const useGenerateUUIDs = () => {
-  return useMutation<UUIDGenerateResponse, Error, UUIDGenerateRequest>({
-    mutationFn: async (payload) => {
-      return ApiService.generateUUIDs(payload);
-    },
+export const useGenerateUUIDs = () =>
+  useMutation({
+    mutationFn: (payload: UUIDGenerateRequest) => ApiService.generateUUIDs(payload),
   });
-};
-
