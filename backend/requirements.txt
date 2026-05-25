@@ -21,7 +21,7 @@ ffmpeg-python>=0.2.0
 mutagen>=1.47.0
 
 # Unit conversion
-pint>=0.23
+pint>=0.25.3
 
 # QR Code generation
 qrcode[pil]>=8.0
