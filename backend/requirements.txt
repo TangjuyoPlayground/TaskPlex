@@ -40,7 +40,7 @@ rstr>=3.2.2
 lorem>=0.1.1
 
 # Environment variables
-python-dotenv>=1.0.0
+python-dotenv>=1.2.2
 
 # File encryption
 cryptography>=48.0.0
